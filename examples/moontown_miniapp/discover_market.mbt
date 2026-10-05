@@ -10,6 +10,7 @@ fn discover_panel(projection : MiniTownProjection) -> @bunnia.Node {
       marketplace_autocomplete(),
       marketplace_discover_filters(),
       marketplace_request_states(),
+      orderlist_panel(),
       marketplace_shared_with_me(),
       marketplace_recommendations(projection),
       marketplace_organic_results(projection),

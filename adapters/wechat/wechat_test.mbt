@@ -80,6 +80,11 @@ test "wechat request adapter maps backend result states" {
   assert_true(js.contains("__bunniaRetryRequest"))
   assert_true(js.contains("__bunniaCancelRequest"))
   assert_true(js.contains("const __bk='runId reviewId decision"))
+  assert_true(
+    js.contains(
+      "title description deliverable acceptanceCriteria tags evidenceRefs",
+    ),
+  )
   assert_true(js.contains("requestId expectedVersion requestMessage"))
   assert_true(
     js.contains(

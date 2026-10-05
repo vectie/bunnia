@@ -34,6 +34,11 @@ fn tile_marketplace_wxss() -> String {
   ".moontown-request-board-head,.moontown-request-board-title,.moontown-policy-ceiling { display:flex; align-items:center; gap:12rpx; }\n" +
   ".moontown-request-board-head { justify-content:space-between; }\n" +
   ".moontown-marketplace-request-list { display:grid; gap:14rpx; margin-top:16rpx; }\n" +
+  ".moontown-orderlist { margin-top:24rpx; }\n" +
+  ".moontown-orderlist-form { display:grid; gap:10rpx; margin-top:14rpx; }\n" +
+  ".moontown-orderlist-form input { min-height:68rpx; padding:12rpx 16rpx; border:2rpx solid var(--mt-line,#d7ccb8); border-radius:12rpx; background:#fff; }\n" +
+  ".moontown-orderlist-row .mt-meta { margin-top:8rpx; }\n" +
+  ".moontown-orderlist .moontown-market-state.empty { display:block; line-height:1.4; }\n" +
   ".moontown-marketplace-request { padding:18rpx; border:2rpx solid var(--mt-line,#d7ccb8); border-radius:18rpx; background:var(--mt-paper,#fffaf0); }\n" +
   ".moontown-request-message,.moontown-request-result { margin-top:10rpx; line-height:1.55; }\n" +
   ".moontown-request-decision { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10rpx; margin-top:14rpx; }\n" +

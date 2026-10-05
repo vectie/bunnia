@@ -43,6 +43,16 @@ fn add_marketplace_event_patches(
       ]),
     )
   }
+  for
+    id in [
+      "load-orders", "publish-order", "fulfill-order", "decide-order", "cancel-order",
+    ] {
+    patches.push(
+      @bunnia.wechat_event_patch(id, [
+        @bunnia.set_string("ui.feedback", "orderlist"),
+      ]),
+    )
+  }
   patches.push(
     @bunnia.wechat_event_patch("notification-channel-requests", [
       @bunnia.set_string("messages.channel", "requests"),

@@ -159,7 +159,7 @@ pub fn project_page_with_wxss(
   page : WechatProjectPage,
   wxss : String,
 ) -> WechatProjectPage {
-  { ..page, page: page_with_wxss(page.page, wxss) }
+  { ..page, page: page_with_wxss(page.page, wxss), }
 }
 
 ///|
@@ -631,7 +631,7 @@ fn backend_has_reachable_event(
 
 ///|
 pub fn default_runtime() -> WechatRuntime {
-  { initial_data_json: "{}", event_patches: [], page_methods_js: "" }
+  { initial_data_json: "{}", event_patches: [], page_methods_js: "", }
 }
 
 ///|
@@ -640,7 +640,7 @@ pub fn runtime(
   event_patches? : Array[WechatEventPatch] = [],
   page_methods_js? : String = "",
 ) -> WechatRuntime {
-  { initial_data_json, event_patches, page_methods_js }
+  { initial_data_json, event_patches, page_methods_js, }
 }
 
 ///|
@@ -648,7 +648,7 @@ pub fn event_patch(
   message : String,
   patches : Array[@core.Patch],
 ) -> WechatEventPatch {
-  { message, patches }
+  { message, patches, }
 }
 
 ///|
@@ -664,7 +664,7 @@ pub fn generate_runtime_js() -> String {
 ///|
 pub fn generate_request_adapter(contract : @effects.BackendContract) -> String {
   "const __bunniaBackend = \{backend_contract_object(contract)}\n" +
-  "const __bk='runId reviewId decision buildingId bookId agentId targetUserId noticeId noticeKind targetRef discoveryAction discoveryId discoveryKind query filter kind channel status visibility sensitivity title workspaceId buildingListingId agentListingId memberPrincipalIds limit cursor placeableOnly includeAlerts outcomeSubmission summary guidance instruction parentRunId targetRunId listingId listingKind actionId message channelId messageId mentions audiencePrincipalIds notificationId subscriptionId topicKind topicId enabled targetState targetPrincipalId grantId permission expiresAt expiresAtMs requestId expectedVersion requestMessage decisionSummary reviewSummary claimCeiling maxCostMicroUsd maxRuntimeMs maxTokens maxArtifacts webSearch'.split(' ')\n" +
+  "const __bk='runId reviewId decision buildingId bookId agentId targetUserId noticeId noticeKind targetRef discoveryAction discoveryId discoveryKind query filter kind channel status visibility sensitivity title description deliverable acceptanceCriteria tags evidenceRefs workspaceId buildingListingId agentListingId memberPrincipalIds limit cursor placeableOnly includeAlerts outcomeSubmission summary guidance instruction parentRunId targetRunId listingId listingKind actionId message channelId messageId mentions audiencePrincipalIds notificationId subscriptionId topicKind topicId enabled targetState targetPrincipalId grantId permission expiresAt expiresAtMs requestId expectedVersion requestMessage decisionSummary reviewSummary claimCeiling maxCostMicroUsd maxRuntimeMs maxTokens maxArtifacts webSearch'.split(' ')\n" +
   "const __bunniaSessionStorageKey='__bunnia_session__'+(__bunniaBackend.s||'default')\n" +
   "\n" +
   "function __bunniaRequest(page, endpointId, payload, settled) {\n" +
@@ -781,7 +781,7 @@ pub fn generate_request_adapter(contract : @effects.BackendContract) -> String {
 
 ///|
 fn wechat_file(path : String, content : String) -> WechatFile {
-  { path, content }
+  { path, content, }
 }
 
 ///|

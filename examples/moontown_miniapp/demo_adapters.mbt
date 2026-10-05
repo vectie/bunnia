@@ -129,6 +129,10 @@ fn demo_initial_data_json_for_tab(tab_id : String) -> String {
       new="\"marketplaceActionRequestQuery\":{},\"marketplaceActionRequests\":{\"remote\":false,\"items\":[]},\"marketplaceActionDecision\":{\"requestId\":\"\",\"expectedVersion\":1,\"decision\":\"accept\",\"instruction\":\"\",\"decisionSummary\":\"\"},\"marketplaceActionRetry\":{\"requestId\":\"\",\"expectedVersion\":1},\"notifications\":{\"remote\":false,\"items\":[],\"unreadCount\":0},\"marketplaceSubscription\":{",
     )
     .replace(
+      old="\"marketplaceActionRequestQuery\":{}",
+      new="\"orderlistQuery\":{\"q\":\"\"},\"orderlist\":{\"remote\":false,\"items\":[]},\"orderDraft\":{},\"orderFulfillment\":{},\"orderDecision\":{},\"orderCancel\":{},\"marketplaceActionRequestQuery\":{}",
+    )
+    .replace(
       old="\"placementDraft\":{\"buildingId\":\"published-agent-lab\",\"x\":401,\"y\":388}",
       new="\"placementDraft\":{\"buildingId\":\"published-agent-lab\",\"x\":740,\"y\":363}",
     )
