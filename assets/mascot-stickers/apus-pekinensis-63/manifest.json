@@ -1,0 +1,397 @@
+{
+  "name": "Apus Pekinensis Swift Girl Chinese Reaction Stickers",
+  "count": 63,
+  "format": "PNG",
+  "dimensions": "1254x1254",
+  "style": "large chibi mascot, oversized handwritten Chinese speech bubble, foreground overlap, clean white background",
+  "categories": {
+    "greetings": 9,
+    "work_progress": 9,
+    "thinking_questions": 9,
+    "success_approval": 9,
+    "error_recovery": 9,
+    "emotions": 9,
+    "system_states": 9
+  },
+  "items": [
+    {
+      "id": 1,
+      "text_zh": "欢迎回来",
+      "category": "greetings",
+      "file": "01-welcome-back.png"
+    },
+    {
+      "id": 2,
+      "text_zh": "早上好",
+      "category": "greetings",
+      "file": "02-good-morning.png"
+    },
+    {
+      "id": 3,
+      "text_zh": "中午好",
+      "category": "greetings",
+      "file": "03-good-noon.png"
+    },
+    {
+      "id": 4,
+      "text_zh": "晚上好",
+      "category": "greetings",
+      "file": "04-good-evening.png"
+    },
+    {
+      "id": 5,
+      "text_zh": "你好呀",
+      "category": "greetings",
+      "file": "05-hello.png"
+    },
+    {
+      "id": 6,
+      "text_zh": "好久不见",
+      "category": "greetings",
+      "file": "06-long-time-no-see.png"
+    },
+    {
+      "id": 7,
+      "text_zh": "再见啦",
+      "category": "greetings",
+      "file": "07-goodbye.png"
+    },
+    {
+      "id": 8,
+      "text_zh": "晚安",
+      "category": "greetings",
+      "file": "08-good-night.png"
+    },
+    {
+      "id": 9,
+      "text_zh": "明天见",
+      "category": "greetings",
+      "file": "09-see-you-tomorrow.png"
+    },
+    {
+      "id": 10,
+      "text_zh": "努力中",
+      "category": "work_progress",
+      "file": "10-working-hard.png"
+    },
+    {
+      "id": 11,
+      "text_zh": "开始干活",
+      "category": "work_progress",
+      "file": "11-start-working.png"
+    },
+    {
+      "id": 12,
+      "text_zh": "正在处理",
+      "category": "work_progress",
+      "file": "12-processing.png"
+    },
+    {
+      "id": 13,
+      "text_zh": "马上就好",
+      "category": "work_progress",
+      "file": "13-almost-done.png"
+    },
+    {
+      "id": 14,
+      "text_zh": "稍等一下",
+      "category": "work_progress",
+      "file": "14-please-wait.png"
+    },
+    {
+      "id": 15,
+      "text_zh": "继续加油",
+      "category": "work_progress",
+      "file": "15-keep-going.png"
+    },
+    {
+      "id": 16,
+      "text_zh": "全力以赴",
+      "category": "work_progress",
+      "file": "16-all-out.png"
+    },
+    {
+      "id": 17,
+      "text_zh": "专心工作",
+      "category": "work_progress",
+      "file": "17-focus-work.png"
+    },
+    {
+      "id": 18,
+      "text_zh": "正在检查",
+      "category": "work_progress",
+      "file": "18-checking.png"
+    },
+    {
+      "id": 19,
+      "text_zh": "让我想想",
+      "category": "thinking_questions",
+      "file": "19-let-me-think.png"
+    },
+    {
+      "id": 20,
+      "text_zh": "我看看",
+      "category": "thinking_questions",
+      "file": "20-let-me-see.png"
+    },
+    {
+      "id": 21,
+      "text_zh": "为什么呢",
+      "category": "thinking_questions",
+      "file": "21-why.png"
+    },
+    {
+      "id": 22,
+      "text_zh": "原来如此",
+      "category": "thinking_questions",
+      "file": "22-i-see.png"
+    },
+    {
+      "id": 23,
+      "text_zh": "真的吗",
+      "category": "thinking_questions",
+      "file": "23-really.png"
+    },
+    {
+      "id": 24,
+      "text_zh": "你确定吗",
+      "category": "thinking_questions",
+      "file": "24-are-you-sure.png"
+    },
+    {
+      "id": 25,
+      "text_zh": "有道理",
+      "category": "thinking_questions",
+      "file": "25-makes-sense.png"
+    },
+    {
+      "id": 26,
+      "text_zh": "我懂了",
+      "category": "thinking_questions",
+      "file": "26-understood.png"
+    },
+    {
+      "id": 27,
+      "text_zh": "不太明白",
+      "category": "thinking_questions",
+      "file": "27-dont-understand.png"
+    },
+    {
+      "id": 28,
+      "text_zh": "搞定啦",
+      "category": "success_approval",
+      "file": "28-done.png"
+    },
+    {
+      "id": 29,
+      "text_zh": "太棒了",
+      "category": "success_approval",
+      "file": "29-awesome.png"
+    },
+    {
+      "id": 30,
+      "text_zh": "做得好",
+      "category": "success_approval",
+      "file": "30-well-done.png"
+    },
+    {
+      "id": 31,
+      "text_zh": "没问题",
+      "category": "success_approval",
+      "file": "31-no-problem.png"
+    },
+    {
+      "id": 32,
+      "text_zh": "收到啦",
+      "category": "success_approval",
+      "file": "32-received.png"
+    },
+    {
+      "id": 33,
+      "text_zh": "可以可以",
+      "category": "success_approval",
+      "file": "33-yes-yes.png"
+    },
+    {
+      "id": 34,
+      "text_zh": "完美",
+      "category": "success_approval",
+      "file": "34-perfect.png"
+    },
+    {
+      "id": 35,
+      "text_zh": "同意",
+      "category": "success_approval",
+      "file": "35-agree.png"
+    },
+    {
+      "id": 36,
+      "text_zh": "稳了",
+      "category": "success_approval",
+      "file": "36-secured.png"
+    },
+    {
+      "id": 37,
+      "text_zh": "对不起",
+      "category": "error_recovery",
+      "file": "37-sorry.png"
+    },
+    {
+      "id": 38,
+      "text_zh": "我的错",
+      "category": "error_recovery",
+      "file": "38-my-fault.png"
+    },
+    {
+      "id": 39,
+      "text_zh": "出问题了",
+      "category": "error_recovery",
+      "file": "39-problem.png"
+    },
+    {
+      "id": 40,
+      "text_zh": "再试一次",
+      "category": "error_recovery",
+      "file": "40-try-again.png"
+    },
+    {
+      "id": 41,
+      "text_zh": "救命啊",
+      "category": "error_recovery",
+      "file": "41-help.png"
+    },
+    {
+      "id": 42,
+      "text_zh": "不要啊",
+      "category": "error_recovery",
+      "file": "42-no.png"
+    },
+    {
+      "id": 43,
+      "text_zh": "我崩溃了",
+      "category": "error_recovery",
+      "file": "43-meltdown.png"
+    },
+    {
+      "id": 44,
+      "text_zh": "好难啊",
+      "category": "error_recovery",
+      "file": "44-too-hard.png"
+    },
+    {
+      "id": 45,
+      "text_zh": "请原谅我",
+      "category": "error_recovery",
+      "file": "45-forgive-me.png"
+    },
+    {
+      "id": 46,
+      "text_zh": "好开心",
+      "category": "emotions",
+      "file": "46-so-happy.png"
+    },
+    {
+      "id": 47,
+      "text_zh": "好喜欢",
+      "category": "emotions",
+      "file": "47-love-it.png"
+    },
+    {
+      "id": 48,
+      "text_zh": "爱你哟",
+      "category": "emotions",
+      "file": "48-love-you.png"
+    },
+    {
+      "id": 49,
+      "text_zh": "哇塞",
+      "category": "emotions",
+      "file": "49-wow.png"
+    },
+    {
+      "id": 50,
+      "text_zh": "震惊",
+      "category": "emotions",
+      "file": "50-shocked.png"
+    },
+    {
+      "id": 51,
+      "text_zh": "害羞",
+      "category": "emotions",
+      "file": "51-shy.png"
+    },
+    {
+      "id": 52,
+      "text_zh": "生气了",
+      "category": "emotions",
+      "file": "52-angry.png"
+    },
+    {
+      "id": 53,
+      "text_zh": "委屈",
+      "category": "emotions",
+      "file": "53-wronged.png"
+    },
+    {
+      "id": 54,
+      "text_zh": "呜呜呜",
+      "category": "emotions",
+      "file": "54-crying.png"
+    },
+    {
+      "id": 55,
+      "text_zh": "正在连接",
+      "category": "system_states",
+      "file": "55-connecting.png"
+    },
+    {
+      "id": 56,
+      "text_zh": "加载中",
+      "category": "system_states",
+      "file": "56-loading.png"
+    },
+    {
+      "id": 57,
+      "text_zh": "搜索中",
+      "category": "system_states",
+      "file": "57-searching.png"
+    },
+    {
+      "id": 58,
+      "text_zh": "分析中",
+      "category": "system_states",
+      "file": "58-analyzing.png"
+    },
+    {
+      "id": 59,
+      "text_zh": "生成中",
+      "category": "system_states",
+      "file": "59-generating.png"
+    },
+    {
+      "id": 60,
+      "text_zh": "已保存",
+      "category": "system_states",
+      "file": "60-saved.png"
+    },
+    {
+      "id": 61,
+      "text_zh": "已更新",
+      "category": "system_states",
+      "file": "61-updated.png"
+    },
+    {
+      "id": 62,
+      "text_zh": "任务完成",
+      "category": "system_states",
+      "file": "62-task-complete.png"
+    },
+    {
+      "id": 63,
+      "text_zh": "休息一下",
+      "category": "system_states",
+      "file": "63-take-a-break.png"
+    }
+  ]
+}
+
