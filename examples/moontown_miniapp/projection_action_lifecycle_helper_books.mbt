@@ -8,7 +8,7 @@ fn update_book_lifecycle(
   let output : Array[MiniTownBook] = []
   for book in books {
     if book.building_id == building_id {
-      output.push({ ..book, visibility, status })
+      output.push({ ..book, visibility, status, })
     } else {
       output.push(book)
     }
@@ -26,7 +26,7 @@ fn update_book_profile(
   let output : Array[MiniTownBook] = []
   for book in books {
     if book.building_id == building_id {
-      output.push({ ..book, title, summary })
+      output.push({ ..book, title, summary, })
     } else {
       output.push(book)
     }
@@ -40,7 +40,7 @@ fn update_book_lifecycle_with_review_delta(
   building_id : String,
   visibility : String,
   status : String,
-  review_delta : Int,
+  review_delta : Int32,
 ) -> Array[MiniTownBook] {
   let output : Array[MiniTownBook] = []
   for book in books {
@@ -82,7 +82,7 @@ fn decrement_book_pending_review(
 }
 
 ///|
-fn clamp_pending_review(value : Int) -> Int {
+fn clamp_pending_review(value : Int32) -> Int32 {
   if value < 0 {
     0
   } else {

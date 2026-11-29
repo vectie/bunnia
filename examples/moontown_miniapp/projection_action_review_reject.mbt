@@ -14,7 +14,7 @@ pub fn reject_review(
         target_building_id = item.building_id
       }
       target_run_id = item.run_id
-      reviews.push({ ..item, status: "rejected" })
+      reviews.push({ ..item, status: "rejected", })
     } else {
       reviews.push(item)
     }

@@ -1,115 +1,119 @@
 ///|
+#derive(Debug, Eq)
 pub struct RouteInspection {
   route : String
   status : String
-  diagnostics : Int
-  first_screen_bytes : Int
-  update_payload_bytes : Int
-  update_operation_count : Int
-  node_count : Int
-  event_count : Int
-  unwindowed_list_child_count : Int
-  unkeyed_list_child_count : Int
-  duplicate_list_key_count : Int
-  backend_event_count : Int
-  backend_stream_count : Int
-  backend_review_count : Int
-  backend_cancel_count : Int
-  backend_retry_count : Int
-  scene_marker_count : Int
-  scene_visible_marker_count : Int
-  scene_region_count : Int
-  scene_visible_region_count : Int
-  scene_asset_count : Int
-  scene_remote_asset_count : Int
-  scene_package_bytes : Int
-  risk_score : Int
+  diagnostics : Int32
+  first_screen_bytes : Int32
+  update_payload_bytes : Int32
+  update_operation_count : Int32
+  node_count : Int32
+  event_count : Int32
+  unwindowed_list_child_count : Int32
+  unkeyed_list_child_count : Int32
+  duplicate_list_key_count : Int32
+  backend_event_count : Int32
+  backend_stream_count : Int32
+  backend_review_count : Int32
+  backend_cancel_count : Int32
+  backend_retry_count : Int32
+  scene_marker_count : Int32
+  scene_visible_marker_count : Int32
+  scene_region_count : Int32
+  scene_visible_region_count : Int32
+  scene_asset_count : Int32
+  scene_remote_asset_count : Int32
+  scene_package_bytes : Int32
+  risk_score : Int32
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct ProjectInspection {
   target : String
   example : String
-  route_count : Int
+  route_count : Int32
   routes : Array[RouteInspection]
   top_route : String
-  total_diagnostics : Int
-  max_first_screen_bytes : Int
-  max_update_payload_bytes : Int
-  max_update_operation_count : Int
-  max_unwindowed_list_child_count : Int
-  max_unkeyed_list_child_count : Int
-  max_duplicate_list_key_count : Int
-  max_backend_event_count : Int
-  max_backend_stream_count : Int
-  max_backend_review_count : Int
-  max_backend_cancel_count : Int
-  max_backend_retry_count : Int
-  max_scene_marker_count : Int
-  max_scene_region_count : Int
-  max_scene_asset_count : Int
-  max_scene_remote_asset_count : Int
-  max_scene_package_bytes : Int
-  risk_score : Int
+  total_diagnostics : Int32
+  max_first_screen_bytes : Int32
+  max_update_payload_bytes : Int32
+  max_update_operation_count : Int32
+  max_unwindowed_list_child_count : Int32
+  max_unkeyed_list_child_count : Int32
+  max_duplicate_list_key_count : Int32
+  max_backend_event_count : Int32
+  max_backend_stream_count : Int32
+  max_backend_review_count : Int32
+  max_backend_cancel_count : Int32
+  max_backend_retry_count : Int32
+  max_scene_marker_count : Int32
+  max_scene_region_count : Int32
+  max_scene_asset_count : Int32
+  max_scene_remote_asset_count : Int32
+  max_scene_package_bytes : Int32
+  risk_score : Int32
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct ProjectInspectionBudget {
-  max_route_risk_score : Int
-  max_update_payload_bytes : Int
-  max_update_operations : Int
-  max_unwindowed_list_children : Int
-  max_unkeyed_list_children : Int
-  max_duplicate_list_keys : Int
-  max_backend_events : Int
-  max_backend_streams : Int
-  max_backend_reviews : Int
-  max_backend_cancels : Int
-  max_backend_retries : Int
-  max_scene_assets : Int
-  max_scene_remote_assets : Int
-  max_scene_package_bytes : Int
-} derive(Debug, Eq)
+  max_route_risk_score : Int32
+  max_update_payload_bytes : Int32
+  max_update_operations : Int32
+  max_unwindowed_list_children : Int32
+  max_unkeyed_list_children : Int32
+  max_duplicate_list_keys : Int32
+  max_backend_events : Int32
+  max_backend_streams : Int32
+  max_backend_reviews : Int32
+  max_backend_cancels : Int32
+  max_backend_retries : Int32
+  max_scene_assets : Int32
+  max_scene_remote_assets : Int32
+  max_scene_package_bytes : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct ProjectInspectionGate {
   budget_profile : String
-  max_route_risk_score : Int
-  max_update_payload_bytes : Int
-  max_update_operations : Int
-  max_unwindowed_list_children : Int
-  max_unkeyed_list_children : Int
-  max_duplicate_list_keys : Int
-  max_backend_events : Int
-  max_backend_streams : Int
-  max_backend_reviews : Int
-  max_backend_cancels : Int
-  max_backend_retries : Int
-  max_scene_assets : Int
-  max_scene_remote_assets : Int
-  max_scene_package_bytes : Int
+  max_route_risk_score : Int32
+  max_update_payload_bytes : Int32
+  max_update_operations : Int32
+  max_unwindowed_list_children : Int32
+  max_unkeyed_list_children : Int32
+  max_duplicate_list_keys : Int32
+  max_backend_events : Int32
+  max_backend_streams : Int32
+  max_backend_reviews : Int32
+  max_backend_cancels : Int32
+  max_backend_retries : Int32
+  max_scene_assets : Int32
+  max_scene_remote_assets : Int32
+  max_scene_package_bytes : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn inspection_budget(
-  max_route_risk_score~ : Int,
-  max_update_payload_bytes~ : Int,
-  max_update_operations~ : Int,
-  max_unwindowed_list_children~ : Int,
-  max_unkeyed_list_children~ : Int,
-  max_duplicate_list_keys~ : Int,
-  max_backend_events~ : Int,
-  max_backend_streams~ : Int,
-  max_backend_reviews~ : Int,
-  max_backend_cancels~ : Int,
-  max_backend_retries~ : Int,
-  max_scene_assets~ : Int,
-  max_scene_remote_assets~ : Int,
-  max_scene_package_bytes~ : Int,
+  max_route_risk_score~ : Int32,
+  max_update_payload_bytes~ : Int32,
+  max_update_operations~ : Int32,
+  max_unwindowed_list_children~ : Int32,
+  max_unkeyed_list_children~ : Int32,
+  max_duplicate_list_keys~ : Int32,
+  max_backend_events~ : Int32,
+  max_backend_streams~ : Int32,
+  max_backend_reviews~ : Int32,
+  max_backend_cancels~ : Int32,
+  max_backend_retries~ : Int32,
+  max_scene_assets~ : Int32,
+  max_scene_remote_assets~ : Int32,
+  max_scene_package_bytes~ : Int32,
 ) -> ProjectInspectionBudget {
   {
     max_route_risk_score,
@@ -133,7 +137,7 @@ pub fn inspection_budget(
 pub fn gate_project_inspection(
   inspection : ProjectInspection,
   budget : ProjectInspectionBudget,
-  budget_profile? : String = "custom",
+  budget_profile~ : String = "custom",
 ) -> ProjectInspectionGate {
   let diagnostics : Array[String] = []
   if inspection.risk_score > budget.max_route_risk_score {
@@ -335,7 +339,7 @@ pub fn inspect_wechat_project(
 fn report_only_diagnostic_count(
   project : @wechat.WechatProject,
   report : @wechat.WechatBuildReport,
-) -> Int {
+) -> Int32 {
   let count = report.diagnostics.length() - project.manifest.diagnostic_count
   if count < 0 {
     0
@@ -380,7 +384,7 @@ fn inspect_route(page : @wechat.WechatManifestPage) -> RouteInspection {
 }
 
 ///|
-fn route_risk_score(page : @wechat.WechatManifestPage) -> Int {
+fn route_risk_score(page : @wechat.WechatManifestPage) -> Int32 {
   page.diagnostic_count * 1000000 +
   page.first_screen_bytes +
   page.update_payload_bytes * 4 +
@@ -399,7 +403,7 @@ fn route_risk_score(page : @wechat.WechatManifestPage) -> Int {
 }
 
 ///|
-fn route_backend_pressure_score(page : @wechat.WechatManifestPage) -> Int {
+fn route_backend_pressure_score(page : @wechat.WechatManifestPage) -> Int32 {
   page.backend_event_count * 96 +
   page.backend_stream_count * 192 +
   page.backend_review_count * 160 +
@@ -408,12 +412,12 @@ fn route_backend_pressure_score(page : @wechat.WechatManifestPage) -> Int {
 }
 
 ///|
-fn route_scene_asset_count(page : @wechat.WechatManifestPage) -> Int {
+fn route_scene_asset_count(page : @wechat.WechatManifestPage) -> Int32 {
   page.scene_assets.length()
 }
 
 ///|
-fn route_scene_remote_asset_count(page : @wechat.WechatManifestPage) -> Int {
+fn route_scene_remote_asset_count(page : @wechat.WechatManifestPage) -> Int32 {
   let mut total = 0
   for asset in page.scene_assets {
     if asset.remote {
@@ -424,7 +428,7 @@ fn route_scene_remote_asset_count(page : @wechat.WechatManifestPage) -> Int {
 }
 
 ///|
-fn route_scene_package_bytes(page : @wechat.WechatManifestPage) -> Int {
+fn route_scene_package_bytes(page : @wechat.WechatManifestPage) -> Int32 {
   let mut total = 0
   for asset in page.scene_assets {
     if !asset.remote {

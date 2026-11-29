@@ -1,6 +1,6 @@
 ///|
 test "generic miniapp generator lowers alipay component and event names" {
-  let page = generate_alipay_page(
+  let page = @miniapp.generate_alipay_page(
     "Adapter Smoke",
     @core.page([
       @core.view([
@@ -20,7 +20,7 @@ test "generic miniapp generator lowers alipay component and event names" {
 
 ///|
 test "generic miniapp generator lowers tiktok component and event names" {
-  let page = generate_tiktok_page(
+  let page = @miniapp.generate_tiktok_page(
     "Adapter Smoke",
     @core.page([
       @core.view([
@@ -39,7 +39,7 @@ test "generic miniapp generator lowers tiktok component and event names" {
 
 ///|
 test "generic miniapp generator escapes repeated markup characters" {
-  let page = generate_page(
+  let page = @miniapp.generate_page(
     "Markup Escape",
     @core.page([
       @core.node(
@@ -60,7 +60,7 @@ test "generic miniapp generator escapes repeated markup characters" {
 
 ///|
 test "generic miniapp project packages platform file extensions" {
-  let project = generate_alipay_project(
+  let project = @miniapp.generate_alipay_project(
     name="Adapter Smoke",
     root=@core.page([@core.button("Open", "open")]),
   )
@@ -91,7 +91,10 @@ test "generic miniapp project packages platform file extensions" {
 }
 
 ///|
-fn miniapp_test_has_file(files : Array[MiniappFile], path : String) -> Bool {
+fn miniapp_test_has_file(
+  files : Array[@miniapp.MiniappFile],
+  path : String,
+) -> Bool {
   for item in files {
     if item.path == path {
       return true
@@ -102,7 +105,7 @@ fn miniapp_test_has_file(files : Array[MiniappFile], path : String) -> Bool {
 
 ///|
 fn miniapp_test_file_content(
-  files : Array[MiniappFile],
+  files : Array[@miniapp.MiniappFile],
   path : String,
 ) -> String {
   for item in files {

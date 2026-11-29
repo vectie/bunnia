@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum AgentDeltaKind {
   AppendMessage
   AppendCommunication
@@ -6,24 +7,26 @@ pub(all) enum AgentDeltaKind {
   SetStreamChunk
   SetRunStatus
   SetReviewState
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct AgentDelta {
   id : String
   kind : AgentDeltaKind
   target_path : String
   patches : Array[@core.Patch]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct AgentDeltaPlan {
   deltas : Array[AgentDelta]
   patch_plan : @core.PatchPlan
-  duplicate_stream_chunk_count : Int
+  duplicate_stream_chunk_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn append_message_delta(target_path : String, item : Message) -> AgentDelta {
@@ -53,7 +56,7 @@ pub fn append_stream_chunk_delta(
   target_path : String,
   chunk_id : String,
   text : String,
-  status? : RunStatus = Running,
+  status~ : RunStatus = Running,
 ) -> AgentDelta {
   agent_delta(
     id="append-stream-chunk:\{chunk_id}",
@@ -70,7 +73,7 @@ pub fn set_stream_chunk_delta(
   target_path : String,
   chunk_id : String,
   text : String,
-  status? : RunStatus = Running,
+  status~ : RunStatus = Running,
 ) -> AgentDelta {
   agent_delta(
     id="set-stream-chunk:\{chunk_id}",
@@ -160,7 +163,7 @@ pub fn agent_delta_kind_id(kind : AgentDeltaKind) -> String {
 }
 
 ///|
-fn duplicate_append_stream_chunk_count(deltas : Array[AgentDelta]) -> Int {
+fn duplicate_append_stream_chunk_count(deltas : Array[AgentDelta]) -> Int32 {
   let mut total = 0
   for i in 0..<deltas.length() {
     let current = deltas[i]
@@ -189,7 +192,7 @@ fn agent_delta(
   target_path~ : String,
   patches~ : Array[@core.Patch],
 ) -> AgentDelta {
-  { id, kind, target_path, patches }
+  { id, kind, target_path, patches, }
 }
 
 ///|

@@ -1,23 +1,26 @@
 ///|
+#derive(Debug, Eq)
 pub struct CivicBuilding {
   id : String
   name : String
   status : String
   summary : String
-  x : Int
-  y : Int
+  x : Int32
+  y : Int32
   asset_ref : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct DashboardMetric {
   id : String
   label : String
   value : String
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WenyuProjection {
   id : String
   title : String
@@ -25,7 +28,7 @@ pub struct WenyuProjection {
   selected_building : String
   buildings : Array[CivicBuilding]
   metrics : Array[DashboardMetric]
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn civic_building(
@@ -33,11 +36,11 @@ pub fn civic_building(
   name~ : String,
   status~ : String,
   summary~ : String,
-  x~ : Int,
-  y~ : Int,
-  asset_ref? : String = "",
+  x~ : Int32,
+  y~ : Int32,
+  asset_ref~ : String = "",
 ) -> CivicBuilding {
-  { id, name, status, summary, x, y, asset_ref }
+  { id, name, status, summary, x, y, asset_ref, }
 }
 
 ///|
@@ -47,7 +50,7 @@ pub fn dashboard_metric(
   value~ : String,
   status~ : String,
 ) -> DashboardMetric {
-  { id, label, value, status }
+  { id, label, value, status, }
 }
 
 ///|
@@ -59,7 +62,7 @@ pub fn wenyu_projection(
   buildings~ : Array[CivicBuilding],
   metrics~ : Array[DashboardMetric],
 ) -> WenyuProjection {
-  { id, title, status, selected_building, buildings, metrics }
+  { id, title, status, selected_building, buildings, metrics, }
 }
 
 ///|
@@ -131,7 +134,7 @@ pub fn demo_projection() -> WenyuProjection {
 }
 
 ///|
-pub fn large_projection(building_count : Int) -> WenyuProjection {
+pub fn large_projection(building_count : Int32) -> WenyuProjection {
   let buildings : Array[CivicBuilding] = []
   for i in 0..<building_count {
     buildings.push(

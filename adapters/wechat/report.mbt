@@ -1,40 +1,42 @@
 ///|
+#derive(Debug, Eq)
 pub struct WechatBuildBudget {
-  max_pages : Int
-  max_files : Int
-  max_total_bytes : Int
-  max_wxml_bytes : Int
-  max_wxss_bytes : Int
-  max_js_bytes : Int
-  max_initial_data_bytes : Int
-  max_event_patch_bytes : Int
-  max_event_patch_operations : Int
-  max_page_first_screen_bytes : Int
-  max_page_update_payload_bytes : Int
-  max_page_update_operations : Int
-} derive(Debug, Eq)
+  max_pages : Int32
+  max_files : Int32
+  max_total_bytes : Int32
+  max_wxml_bytes : Int32
+  max_wxss_bytes : Int32
+  max_js_bytes : Int32
+  max_initial_data_bytes : Int32
+  max_event_patch_bytes : Int32
+  max_event_patch_operations : Int32
+  max_page_first_screen_bytes : Int32
+  max_page_update_payload_bytes : Int32
+  max_page_update_operations : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WechatBuildReport {
-  page_count : Int
-  file_count : Int
-  total_bytes : Int
-  wxml_bytes : Int
-  wxss_bytes : Int
-  js_bytes : Int
-  initial_data_bytes : Int
-  event_patch_bytes : Int
-  event_patch_operation_count : Int
-  missing_event_patch_count : Int
-  orphan_event_patch_count : Int
-  max_page_first_screen_bytes : Int
-  max_page_update_payload_bytes : Int
-  max_page_update_operation_count : Int
-  recommended_main_package_bytes : Int
+  page_count : Int32
+  file_count : Int32
+  total_bytes : Int32
+  wxml_bytes : Int32
+  wxss_bytes : Int32
+  js_bytes : Int32
+  initial_data_bytes : Int32
+  event_patch_bytes : Int32
+  event_patch_operation_count : Int32
+  missing_event_patch_count : Int32
+  orphan_event_patch_count : Int32
+  max_page_first_screen_bytes : Int32
+  max_page_update_payload_bytes : Int32
+  max_page_update_operation_count : Int32
+  recommended_main_package_bytes : Int32
   package_size_advisory : String
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn default_build_budget() -> WechatBuildBudget {
@@ -56,18 +58,18 @@ pub fn default_build_budget() -> WechatBuildBudget {
 
 ///|
 pub fn build_budget(
-  max_pages~ : Int,
-  max_files~ : Int,
-  max_total_bytes~ : Int,
-  max_wxml_bytes~ : Int,
-  max_wxss_bytes~ : Int,
-  max_js_bytes~ : Int,
-  max_initial_data_bytes~ : Int,
-  max_event_patch_bytes~ : Int,
-  max_event_patch_operations~ : Int,
-  max_page_first_screen_bytes~ : Int,
-  max_page_update_payload_bytes~ : Int,
-  max_page_update_operations~ : Int,
+  max_pages~ : Int32,
+  max_files~ : Int32,
+  max_total_bytes~ : Int32,
+  max_wxml_bytes~ : Int32,
+  max_wxss_bytes~ : Int32,
+  max_js_bytes~ : Int32,
+  max_initial_data_bytes~ : Int32,
+  max_event_patch_bytes~ : Int32,
+  max_event_patch_operations~ : Int32,
+  max_page_first_screen_bytes~ : Int32,
+  max_page_update_payload_bytes~ : Int32,
+  max_page_update_operations~ : Int32,
 ) -> WechatBuildBudget {
   {
     max_pages,
@@ -226,7 +228,7 @@ fn report_files(
 }
 
 ///|
-fn recommended_main_package_bytes(budget : WechatBuildBudget) -> Int {
+fn recommended_main_package_bytes(budget : WechatBuildBudget) -> Int32 {
   let wechat_recommended = 1536 * 1024
   if budget.max_total_bytes < wechat_recommended {
     budget.max_total_bytes
@@ -237,9 +239,9 @@ fn recommended_main_package_bytes(budget : WechatBuildBudget) -> Int {
 
 ///|
 fn package_size_advisory(
-  total : Int,
-  hard_limit : Int,
-  recommended_limit : Int,
+  total : Int32,
+  hard_limit : Int32,
+  recommended_limit : Int32,
 ) -> String {
   if total > hard_limit {
     "over-hard-limit"
@@ -265,7 +267,7 @@ fn push_page_manifest_diagnostics(
 ///|
 fn count_runtime_event_diagnostics(
   pages : Array[WechatProjectPage],
-) -> (Int, Int) {
+) -> (Int32, Int32) {
   let mut missing_count = 0
   let mut orphan_count = 0
   for page in pages {
@@ -284,7 +286,7 @@ fn count_runtime_event_diagnostics(
 }
 
 ///|
-fn event_patch_operation_count(pages : Array[WechatProjectPage]) -> Int {
+fn event_patch_operation_count(pages : Array[WechatProjectPage]) -> Int32 {
   let mut total = 0
   for page in pages {
     total += report_page_update_operation_count(page)
@@ -318,7 +320,7 @@ fn push_page_performance_diagnostics(
   files : Array[WechatFile],
   pages : Array[WechatProjectPage],
   budget : WechatBuildBudget,
-) -> (Int, Int, Int) {
+) -> (Int32, Int32, Int32) {
   let mut max_first_screen = 0
   let mut max_update_payload = 0
   let mut max_update_operations = 0
@@ -364,14 +366,17 @@ fn push_page_performance_diagnostics(
 fn page_first_screen_bytes(
   page : WechatProjectPage,
   files : Array[WechatFile],
-) -> Int {
+) -> Int32 {
   route_file_bytes(page.route, files) +
   shared_first_screen_bytes(page.route, files) +
   page.runtime.initial_data_json.length()
 }
 
 ///|
-fn shared_first_screen_bytes(route : String, files : Array[WechatFile]) -> Int {
+fn shared_first_screen_bytes(
+  route : String,
+  files : Array[WechatFile],
+) -> Int32 {
   let mut total = 0
   for file in files {
     if file.path == "app.wxss" || file.path == "bunnia.runtime.js" {
@@ -395,12 +400,12 @@ fn route_requires_backend(route : String, files : Array[WechatFile]) -> Bool {
 }
 
 ///|
-fn page_update_payload_bytes(page : WechatProjectPage) -> Int {
+fn page_update_payload_bytes(page : WechatProjectPage) -> Int32 {
   page_event_patch_bytes(page)
 }
 
 ///|
-fn report_page_update_operation_count(page : WechatProjectPage) -> Int {
+fn report_page_update_operation_count(page : WechatProjectPage) -> Int32 {
   let mut total = 0
   for item in page.runtime.event_patches {
     if page.page.plan.event_messages.contains(item.message) {
@@ -411,7 +416,7 @@ fn report_page_update_operation_count(page : WechatProjectPage) -> Int {
 }
 
 ///|
-fn initial_data_bytes(items : Array[WechatProjectPage]) -> Int {
+fn initial_data_bytes(items : Array[WechatProjectPage]) -> Int32 {
   let mut total = 0
   for item in items {
     total += item.runtime.initial_data_json.length()
@@ -420,7 +425,7 @@ fn initial_data_bytes(items : Array[WechatProjectPage]) -> Int {
 }
 
 ///|
-fn event_patch_bytes(pages : Array[WechatProjectPage]) -> Int {
+fn event_patch_bytes(pages : Array[WechatProjectPage]) -> Int32 {
   let mut total = 0
   for page in pages {
     total += page_event_patch_bytes(page)
@@ -432,8 +437,8 @@ fn event_patch_bytes(pages : Array[WechatProjectPage]) -> Int {
 fn push_over_budget(
   diagnostics : Array[String],
   label : String,
-  actual : Int,
-  limit : Int,
+  actual : Int32,
+  limit : Int32,
 ) -> Unit {
   if actual > limit {
     diagnostics.push("\{label}:\{actual}/\{limit}")
@@ -445,8 +450,8 @@ fn push_page_over_budget(
   diagnostics : Array[String],
   label : String,
   route : String,
-  actual : Int,
-  limit : Int,
+  actual : Int32,
+  limit : Int32,
 ) -> Unit {
   if actual > limit {
     diagnostics.push("\{label}:\{route}:\{actual}/\{limit}")

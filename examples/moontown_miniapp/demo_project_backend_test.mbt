@@ -1,6 +1,6 @@
 ///|
 test "moontown generated project keeps backend request contract and hidden runtime labels" {
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   assert_true(
     file_content(project.files, "bunnia.backend.js").contains(
       "/miniapp/buildings/query",
@@ -98,28 +98,28 @@ test "moontown generated project keeps backend request contract and hidden runti
   )
   assert_true(
     backend_contract_contains(
-      demo_backend_contract(),
+      @moontown_miniapp.demo_backend_contract(),
       "share-private-building",
       "/miniapp/buildings/share",
     ),
   )
   assert_true(
     backend_contract_contains(
-      demo_backend_contract(),
+      @moontown_miniapp.demo_backend_contract(),
       "update-private-building",
       "/miniapp/buildings/update",
     ),
   )
   assert_true(
     backend_contract_contains(
-      demo_backend_contract(),
+      @moontown_miniapp.demo_backend_contract(),
       "archive-private-building",
       "/miniapp/buildings/archive",
     ),
   )
   assert_true(
     backend_contract_contains(
-      demo_backend_contract(),
+      @moontown_miniapp.demo_backend_contract(),
       "restore-archived-building",
       "/miniapp/buildings/restore",
     ),

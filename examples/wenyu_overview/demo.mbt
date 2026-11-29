@@ -179,7 +179,9 @@ pub fn demo_communication_plan() -> @bunnia.CommunicationPlan {
 }
 
 ///|
-pub fn large_scene_render_plan(building_count : Int) -> @bunnia.SceneRenderPlan {
+pub fn large_scene_render_plan(
+  building_count : Int32,
+) -> @bunnia.SceneRenderPlan {
   @bunnia.plan_scene_render_viewport(
     large_scene(building_count),
     demo_viewport(),
@@ -244,7 +246,7 @@ fn building_list(buildings : Array[CivicBuilding]) -> @bunnia.Node {
 ///|
 fn visible_buildings(
   buildings : Array[CivicBuilding],
-  limit : Int,
+  limit : Int32,
 ) -> Array[CivicBuilding] {
   let output : Array[CivicBuilding] = []
   let stop = if buildings.length() < limit { buildings.length() } else { limit }
@@ -306,7 +308,7 @@ fn demo_scene(input : WenyuProjection) -> @bunnia.Scene {
 }
 
 ///|
-fn large_scene(building_count : Int) -> @bunnia.Scene {
+fn large_scene(building_count : Int32) -> @bunnia.Scene {
   demo_scene(large_projection(building_count))
 }
 

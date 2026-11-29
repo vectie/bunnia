@@ -40,15 +40,15 @@ pub fn keyed(String, Node) -> Node
 
 pub fn[Item] list(Array[Item], (Item) -> Node) -> Node
 
-pub fn max_depth(Node) -> Int
+pub fn max_depth(Node) -> Int32
 
-pub fn node(kind~ : String, key? : String, attrs? : Array[Attr], events? : Array[EventBinding], children? : Array[Node], text? : String, list_total_count? : Int, list_visible_count? : Int) -> Node
+pub fn node(kind~ : String, key? : String, attrs? : Array[Attr], events? : Array[EventBinding], children? : Array[Node], text? : String, list_total_count? : Int32, list_visible_count? : Int32) -> Node
 
-pub fn node_count(Node) -> Int
+pub fn node_count(Node) -> Int32
 
 pub fn page(Array[Node]) -> Node
 
-pub fn patch_budget(max_patches~ : Int, max_patch_bytes~ : Int) -> PatchBudget
+pub fn patch_budget(max_patches~ : Int32, max_patch_bytes~ : Int32) -> PatchBudget
 
 pub fn plan(Node, Platform) -> RenderPlan
 
@@ -70,7 +70,7 @@ pub fn platform_label(Platform) -> String
 
 pub fn remove_path(String) -> Patch
 
-pub fn render_budget(max_nodes~ : Int, max_depth~ : Int, max_events~ : Int, max_initial_data_bytes~ : Int, max_unwindowed_list_children? : Int, max_scene_markers? : Int, max_scene_regions? : Int, max_scene_assets? : Int, max_degraded_scenes? : Int) -> RenderBudget
+pub fn render_budget(max_nodes~ : Int32, max_depth~ : Int32, max_events~ : Int32, max_initial_data_bytes~ : Int32, max_unwindowed_list_children? : Int32, max_scene_markers? : Int32, max_scene_regions? : Int32, max_scene_assets? : Int32, max_degraded_scenes? : Int32) -> RenderBudget
 
 pub fn scroll_view(Array[Node]) -> Node
 
@@ -112,23 +112,26 @@ pub fn view_with_attrs(Array[Attr], Array[Node]) -> Node
 
 pub fn when(Bool, Node) -> Node
 
-pub fn[Item] windowed_list(Array[Item], total_count~ : Int, offset? : Int, render~ : (Item) -> Node) -> Node
+pub fn[Item] windowed_list(Array[Item], total_count~ : Int32, offset? : Int32, render~ : (Item) -> Node) -> Node
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct Attr {
   name : String
   value : String
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for Attr
 
+#derive(Eq, @debug.Debug)
 pub struct EventBinding {
   event : String
   message : String
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for EventBinding
 
+#derive(Eq, @debug.Debug)
 pub struct Node {
   kind : String
   key : String
@@ -136,43 +139,49 @@ pub struct Node {
   events : Array[EventBinding]
   children : Array[Node]
   text : String
-  list_total_count : Int
-  list_visible_count : Int
-} derive(Eq, @debug.Debug)
+  list_total_count : Int32
+  list_visible_count : Int32
+}
 pub impl Show for Node
 
+#derive(Eq, @debug.Debug)
 pub struct Patch {
   kind : PatchKind
   path : String
   value_json : String
-  estimated_bytes : Int
-} derive(Eq, @debug.Debug)
+  estimated_bytes : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct PatchBudget {
-  max_patches : Int
-  max_patch_bytes : Int
-} derive(Eq, @debug.Debug)
+  max_patches : Int32
+  max_patch_bytes : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PatchKind {
   Set
   Append
   Remove
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct PatchPlan {
   patches : Array[Patch]
-  total_estimated_bytes : Int
+  total_estimated_bytes : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Platform {
   Wechat
   Alipay
   TikTok
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for Platform
 
+#derive(Eq, @debug.Debug)
 pub struct PlatformAdapter {
   platform : Platform
   id : String
@@ -186,56 +195,60 @@ pub struct PlatformAdapter {
   supports_canvas : Bool
   supports_cloud : Bool
   supports_stream : Bool
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for PlatformAdapter
 
+#derive(Eq, @debug.Debug)
 pub struct RenderBudget {
-  max_nodes : Int
-  max_depth : Int
-  max_events : Int
-  max_initial_data_bytes : Int
-  max_unwindowed_list_children : Int
-  max_scene_markers : Int
-  max_scene_regions : Int
-  max_scene_assets : Int
-  max_degraded_scenes : Int
-} derive(Eq, @debug.Debug)
+  max_nodes : Int32
+  max_depth : Int32
+  max_events : Int32
+  max_initial_data_bytes : Int32
+  max_unwindowed_list_children : Int32
+  max_scene_markers : Int32
+  max_scene_regions : Int32
+  max_scene_assets : Int32
+  max_degraded_scenes : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct RenderPlan {
   platform : Platform
   adapter : PlatformAdapter
   root_kind : String
-  node_count : Int
-  depth : Int
-  windowed_list_count : Int
-  list_total_count : Int
-  list_visible_count : Int
-  unwindowed_list_child_count : Int
-  unkeyed_list_child_count : Int
-  duplicate_list_key_count : Int
-  canvas_count : Int
-  unsupported_canvas_count : Int
-  scene_count : Int
-  scene_marker_count : Int
-  scene_visible_marker_count : Int
-  scene_region_count : Int
-  scene_visible_region_count : Int
-  scene_asset_count : Int
-  degraded_scene_count : Int
+  node_count : Int32
+  depth : Int32
+  windowed_list_count : Int32
+  list_total_count : Int32
+  list_visible_count : Int32
+  unwindowed_list_child_count : Int32
+  unkeyed_list_child_count : Int32
+  duplicate_list_key_count : Int32
+  canvas_count : Int32
+  unsupported_canvas_count : Int32
+  scene_count : Int32
+  scene_marker_count : Int32
+  scene_visible_marker_count : Int32
+  scene_region_count : Int32
+  scene_visible_region_count : Int32
+  scene_asset_count : Int32
+  degraded_scene_count : Int32
   component_kinds : Array[String]
   event_messages : Array[String]
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for RenderPlan
 
+#derive(Eq, @debug.Debug)
 pub struct SurfaceStatus {
   kind : SurfaceStatusKind
   label : String
   detail : String
   action_message : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SurfaceStatusKind {
   SurfaceLoading
   SurfaceReady
@@ -244,9 +257,8 @@ pub(all) enum SurfaceStatusKind {
   SurfaceRetry
   SurfaceCancelled
   SurfaceDegraded
-} derive(Eq, @debug.Debug)
+}
 
 // Type aliases
 
 // Traits
-

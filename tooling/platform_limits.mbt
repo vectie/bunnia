@@ -1,35 +1,41 @@
 ///|
+#derive(Debug, Eq)
 pub struct PlatformComponentMapping {
   bunnia_kind : String
   platform_component : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct PlatformEventMapping {
   bunnia_event : String
   platform_event : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct PlatformLifecycleMapping {
   bunnia_lifecycle : String
   platform_lifecycle : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct PlatformRequestMapping {
   bunnia_request : String
   platform_api : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum PlatformGeneratorStatus {
   GeneratorAvailable
   GeneratorDeferred
   TargetUnknown
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct PlatformTargetSupport {
   target : String
   label : String
@@ -40,7 +46,7 @@ pub struct PlatformTargetSupport {
   generator_available : Bool
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn platform_generator_status_id(status : PlatformGeneratorStatus) -> String {
@@ -58,7 +64,7 @@ pub fn platform_generator_available(status : PlatformGeneratorStatus) -> Bool {
 
 ///|
 pub fn platform_target_support(
-  target? : String = "wechat",
+  target~ : String = "wechat",
 ) -> PlatformTargetSupport {
   let (adapter, label, known) = adapter_for_target(target)
   let generator_status = generator_status_for_target(known, known)
@@ -70,7 +76,7 @@ pub fn platform_target_support(
 ///|
 pub fn platform_target_support_for_adapter(
   adapter : @core.PlatformAdapter,
-  generator_available? : Bool = false,
+  generator_available~ : Bool = false,
 ) -> PlatformTargetSupport {
   let target = adapter.id
   let label = @core.platform_label(adapter.platform)
@@ -114,6 +120,7 @@ fn platform_target_support_from_parts(
 }
 
 ///|
+#derive(Debug, Eq)
 pub struct PlatformLimitsReport {
   target : String
   label : String
@@ -130,10 +137,10 @@ pub struct PlatformLimitsReport {
   supports_stream : Bool
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
-pub fn platform_limits(target? : String = "wechat") -> PlatformLimitsReport {
+pub fn platform_limits(target~ : String = "wechat") -> PlatformLimitsReport {
   platform_limits_from_support(platform_target_support(target~))
 }
 
@@ -144,7 +151,7 @@ fn platform_limits_from_support(
   let adapter = support.adapter
   let component_mappings = platform_component_mappings(adapter)
   let event_mappings = [
-    { bunnia_event: "tap", platform_event: adapter.tap_event },
+    { bunnia_event: "tap", platform_event: adapter.tap_event, },
   ]
   let lifecycle_mappings = [
     {
@@ -161,7 +168,7 @@ fn platform_limits_from_support(
     },
   ]
   let request_mappings = [
-    { bunnia_request: "http-request", platform_api: adapter.request_api },
+    { bunnia_request: "http-request", platform_api: adapter.request_api, },
   ]
   {
     target: support.target,
@@ -185,7 +192,7 @@ fn platform_limits_from_support(
 ///|
 pub fn platform_limits_for_adapter(
   adapter : @core.PlatformAdapter,
-  generator_available? : Bool = false,
+  generator_available~ : Bool = false,
 ) -> PlatformLimitsReport {
   platform_limits_from_support(
     platform_target_support_for_adapter(adapter, generator_available~),
@@ -253,7 +260,7 @@ fn component_mapping(
   bunnia_kind : String,
   platform_component : String,
 ) -> PlatformComponentMapping {
-  { bunnia_kind, platform_component }
+  { bunnia_kind, platform_component, }
 }
 
 ///|

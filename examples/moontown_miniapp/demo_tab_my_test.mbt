@@ -1,6 +1,6 @@
 ///|
 test "moontown miniapp renders My inventory workbench tab surface" {
-  let projection = demo_projection()
+  let projection = @moontown_miniapp.demo_projection()
   let mine = tab_page(projection, "my")
   assert_true(has_no_forbidden_ordinary_copy(mine.wxml))
   assert_true(mine.wxml.contains("data-active-tab=\"my\""))

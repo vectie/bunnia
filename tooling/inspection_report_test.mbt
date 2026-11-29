@@ -23,7 +23,7 @@ test "project inspection identifies the heaviest clean route" {
     ),
   ])
   let report = project.report
-  let inspection = inspect_wechat_project(
+  let inspection = @tooling.inspect_wechat_project(
     target="wechat",
     example="inspection_fixture",
     project,
@@ -90,7 +90,7 @@ test "project inspection ranks and gates repeated list pressure" {
       ]),
     ),
   ])
-  let inspection = inspect_wechat_project(
+  let inspection = @tooling.inspect_wechat_project(
     target="wechat",
     example="inspection_lists",
     project,
@@ -115,9 +115,9 @@ test "project inspection ranks and gates repeated list pressure" {
   )
   assert_true(inspection.routes[1].summary.contains("unkeyed_list_children=2"))
   assert_true(inspection.routes[1].summary.contains("duplicate_list_keys=1"))
-  let relaxed = gate_project_inspection(
+  let relaxed = @tooling.gate_project_inspection(
     inspection,
-    inspection_budget(
+    @tooling.inspection_budget(
       max_route_risk_score=5000000,
       max_update_payload_bytes=2048,
       max_update_operations=4,
@@ -135,9 +135,9 @@ test "project inspection ranks and gates repeated list pressure" {
     ),
     budget_profile="list-relaxed",
   )
-  let strict = gate_project_inspection(
+  let strict = @tooling.gate_project_inspection(
     inspection,
-    inspection_budget(
+    @tooling.inspection_budget(
       max_route_risk_score=100000,
       max_update_payload_bytes=2048,
       max_update_operations=4,
@@ -207,7 +207,7 @@ test "project inspection reports backend recovery pressure" {
     pages=[page],
     backend_contract=contract,
   )
-  let inspection = inspect_wechat_project(
+  let inspection = @tooling.inspect_wechat_project(
     target="wechat",
     example="inspection_backend_ops",
     project,
@@ -240,9 +240,9 @@ test "project inspection reports backend recovery pressure" {
   assert_true(inspection.summary.contains("max_update_ops=2"))
   assert_true(inspection.summary.contains("max_backend_cancels=1"))
   assert_true(inspection.summary.contains("max_backend_retries=1"))
-  let relaxed = gate_project_inspection(
+  let relaxed = @tooling.gate_project_inspection(
     inspection,
-    inspection_budget(
+    @tooling.inspection_budget(
       max_route_risk_score=100000,
       max_update_payload_bytes=2048,
       max_update_operations=4,
@@ -260,9 +260,9 @@ test "project inspection reports backend recovery pressure" {
     ),
     budget_profile="agent-relaxed",
   )
-  let strict = gate_project_inspection(
+  let strict = @tooling.gate_project_inspection(
     inspection,
-    inspection_budget(
+    @tooling.inspection_budget(
       max_route_risk_score=100000,
       max_update_payload_bytes=1,
       max_update_operations=1,
@@ -345,7 +345,7 @@ test "project inspection scores viewported maps by visible geometry" {
       ),
     ],
   )
-  let inspection = inspect_wechat_project(
+  let inspection = @tooling.inspect_wechat_project(
     target="wechat",
     example="inspection_scene_visibility",
     project,
@@ -419,7 +419,7 @@ test "project inspection reports route scene asset pressure" {
       ),
     ],
   )
-  let inspection = inspect_wechat_project(
+  let inspection = @tooling.inspect_wechat_project(
     target="wechat",
     example="inspection_scene_assets",
     project,
@@ -441,9 +441,9 @@ test "project inspection reports route scene asset pressure" {
   assert_true(inspection.summary.contains("max_scene_package_bytes=4096"))
   assert_true(inspection.routes[1].summary.contains("scene_remote_assets=2"))
   assert_true(inspection.routes[0].summary.contains("scene_package_bytes=4096"))
-  let relaxed = gate_project_inspection(
+  let relaxed = @tooling.gate_project_inspection(
     inspection,
-    inspection_budget(
+    @tooling.inspection_budget(
       max_route_risk_score=100000,
       max_update_payload_bytes=4096,
       max_update_operations=4,
@@ -461,9 +461,9 @@ test "project inspection reports route scene asset pressure" {
     ),
     budget_profile="relaxed",
   )
-  let strict = gate_project_inspection(
+  let strict = @tooling.gate_project_inspection(
     inspection,
-    inspection_budget(
+    @tooling.inspection_budget(
       max_route_risk_score=1,
       max_update_payload_bytes=1,
       max_update_operations=1,
@@ -542,7 +542,7 @@ test "project inspection prioritizes diagnostic routes before clean payload pres
       ),
     ],
   )
-  let inspection = inspect_wechat_project(
+  let inspection = @tooling.inspect_wechat_project(
     target="wechat",
     example="inspection_diagnostics",
     project,

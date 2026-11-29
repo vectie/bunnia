@@ -1,63 +1,68 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum SceneAssetKind {
   Image
   Sprite
   Tile
   RemoteImage
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneAsset {
   id : String
   kind : SceneAssetKind
   src : String
-  estimated_bytes : Int
+  estimated_bytes : Int32
   remote : Bool
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneAssetBudget {
-  max_assets : Int
-  max_package_bytes : Int
-  max_remote_assets : Int
-} derive(Debug, Eq)
+  max_assets : Int32
+  max_package_bytes : Int32
+  max_remote_assets : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneAssetPolicy {
   approved_remote_domains : Array[String]
   require_https : Bool
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneAssetPlan {
   assets : Array[SceneAsset]
-  package_bytes : Int
-  remote_assets : Int
-  insecure_remote_asset_count : Int
-  unapproved_remote_asset_count : Int
+  package_bytes : Int32
+  remote_assets : Int32
+  insecure_remote_asset_count : Int32
+  unapproved_remote_asset_count : Int32
   unapproved_remote_asset_ids : Array[String]
-  deferred_asset_count : Int
+  deferred_asset_count : Int32
   deferred_asset_ids : Array[String]
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn scene_asset(
   id~ : String,
   kind~ : SceneAssetKind,
   src~ : String,
-  estimated_bytes? : Int = 0,
-  remote? : Bool = false,
+  estimated_bytes~ : Int32 = 0,
+  remote~ : Bool = false,
 ) -> SceneAsset {
-  { id, kind, src, estimated_bytes, remote }
+  { id, kind, src, estimated_bytes, remote, }
 }
 
 ///|
 pub fn image_asset(
   id : String,
   src : String,
-  estimated_bytes : Int,
+  estimated_bytes : Int32,
 ) -> SceneAsset {
   scene_asset(id~, kind=Image, src~, estimated_bytes~)
 }
@@ -66,7 +71,7 @@ pub fn image_asset(
 pub fn sprite_asset(
   id : String,
   src : String,
-  estimated_bytes : Int,
+  estimated_bytes : Int32,
 ) -> SceneAsset {
   scene_asset(id~, kind=Sprite, src~, estimated_bytes~)
 }
@@ -75,7 +80,7 @@ pub fn sprite_asset(
 pub fn tile_asset(
   id : String,
   src : String,
-  estimated_bytes : Int,
+  estimated_bytes : Int32,
 ) -> SceneAsset {
   scene_asset(id~, kind=Tile, src~, estimated_bytes~)
 }
@@ -87,29 +92,29 @@ pub fn remote_image_asset(id : String, src : String) -> SceneAsset {
 
 ///|
 pub fn scene_asset_budget(
-  max_assets~ : Int,
-  max_package_bytes~ : Int,
-  max_remote_assets~ : Int,
+  max_assets~ : Int32,
+  max_package_bytes~ : Int32,
+  max_remote_assets~ : Int32,
 ) -> SceneAssetBudget {
-  { max_assets, max_package_bytes, max_remote_assets }
+  { max_assets, max_package_bytes, max_remote_assets, }
 }
 
 ///|
 pub fn default_scene_asset_budget() -> SceneAssetBudget {
-  { max_assets: 64, max_package_bytes: 1024 * 1024, max_remote_assets: 16 }
+  { max_assets: 64, max_package_bytes: 1024 * 1024, max_remote_assets: 16, }
 }
 
 ///|
 pub fn scene_asset_policy(
   approved_remote_domains~ : Array[String],
-  require_https? : Bool = true,
+  require_https~ : Bool = true,
 ) -> SceneAssetPolicy {
-  { approved_remote_domains, require_https }
+  { approved_remote_domains, require_https, }
 }
 
 ///|
 pub fn default_scene_asset_policy() -> SceneAssetPolicy {
-  { approved_remote_domains: [], require_https: true }
+  { approved_remote_domains: [], require_https: true, }
 }
 
 ///|
@@ -237,7 +242,7 @@ fn remote_asset_domain(src : String) -> String {
       break
     }
   }
-  src.sub(start~, end~).to_owned()
+  src.exact_view(start~, end~).to_owned()
 }
 
 ///|

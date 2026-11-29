@@ -1,16 +1,21 @@
 ///|
-fn thread_plan_scene() -> Scene {
-  scene("thread-map", scene_size(320, 240), [
-    layer("subjects", 1, [marker(id="agent-a", label="A", x=20, y=30)], regions=[
-      region(id="zone-b", label="B", x=60, y=70, width=120, height=80),
-    ]),
+fn thread_plan_scene() -> @scene.Scene {
+  @scene.scene("thread-map", @scene.scene_size(320, 240), [
+    @scene.layer(
+      "subjects",
+      1,
+      [@scene.marker(id="agent-a", label="A", x=20, y=30)],
+      regions=[
+        @scene.region(id="zone-b", label="B", x=60, y=70, width=120, height=80),
+      ],
+    ),
   ])
 }
 
 ///|
 test "scene thread plans summarize map communication links" {
-  let plan = plan_scene_threads(thread_plan_scene(), [
-    scene_marker_thread_link(
+  let plan = @scene.plan_scene_threads(thread_plan_scene(), [
+    @scene.scene_marker_thread_link(
       id="link-a",
       scene_id="thread-map",
       marker_id="agent-a",
@@ -18,7 +23,7 @@ test "scene thread plans summarize map communication links" {
       unread_count=0,
       open_message="open-thread-a",
     ),
-    scene_region_thread_link(
+    @scene.scene_region_thread_link(
       id="link-b",
       scene_id="thread-map",
       region_id="zone-b",
@@ -42,10 +47,10 @@ test "scene thread plans summarize map communication links" {
 
 ///|
 test "scene thread plans report visibility unread and orphan pressure" {
-  let plan = plan_scene_threads_with_budget(
+  let plan = @scene.plan_scene_threads_with_budget(
     thread_plan_scene(),
     [
-      scene_marker_thread_link(
+      @scene.scene_marker_thread_link(
         id="link-a",
         scene_id="thread-map",
         marker_id="agent-a",
@@ -53,7 +58,7 @@ test "scene thread plans report visibility unread and orphan pressure" {
         unread_count=7,
         open_message="open-thread-a",
       ),
-      scene_region_thread_link(
+      @scene.scene_region_thread_link(
         id="link-orphan",
         scene_id="thread-map",
         region_id="missing-zone",
@@ -61,7 +66,7 @@ test "scene thread plans report visibility unread and orphan pressure" {
         unread_count=5,
       ),
     ],
-    scene_thread_budget(
+    @scene.scene_thread_budget(
       max_visible_links=1,
       max_unread_total=8,
       max_orphan_links=0,
@@ -84,23 +89,28 @@ test "scene thread plans report visibility unread and orphan pressure" {
 
 ///|
 test "viewported scene thread plans budget only visible anchors" {
-  let scene = scene("thread-map", scene_size(640, 480), [
-    layer("subjects", 1, [marker(id="agent-far", label="Far", x=500, y=320)], regions=[
-      region(
-        id="zone-visible",
-        label="Visible",
-        x=40,
-        y=40,
-        width=80,
-        height=80,
-      ),
-    ]),
+  let scene = @scene.scene("thread-map", @scene.scene_size(640, 480), [
+    @scene.layer(
+      "subjects",
+      1,
+      [@scene.marker(id="agent-far", label="Far", x=500, y=320)],
+      regions=[
+        @scene.region(
+          id="zone-visible",
+          label="Visible",
+          x=40,
+          y=40,
+          width=80,
+          height=80,
+        ),
+      ],
+    ),
   ])
-  let plan = plan_scene_threads_viewport_with_budget(
+  let plan = @scene.plan_scene_threads_viewport_with_budget(
     scene,
-    scene_viewport(x=0, y=0, width=180, height=180),
+    @scene.scene_viewport(x=0, y=0, width=180, height=180),
     [
-      scene_region_thread_link(
+      @scene.scene_region_thread_link(
         id="link-visible",
         scene_id="thread-map",
         region_id="zone-visible",
@@ -108,7 +118,7 @@ test "viewported scene thread plans budget only visible anchors" {
         unread_count=1,
         open_message="open-visible",
       ),
-      scene_marker_thread_link(
+      @scene.scene_marker_thread_link(
         id="link-far",
         scene_id="thread-map",
         marker_id="agent-far",
@@ -117,7 +127,7 @@ test "viewported scene thread plans budget only visible anchors" {
         open_message="open-far",
       ),
     ],
-    scene_thread_budget(max_visible_links=1, max_unread_total=8),
+    @scene.scene_thread_budget(max_visible_links=1, max_unread_total=8),
   )
   assert_eq(plan.total_link_count, 2)
   assert_eq(plan.visible_link_count, 1)
@@ -131,11 +141,11 @@ test "viewported scene thread plans budget only visible anchors" {
 
 ///|
 test "viewported scene thread plans still report offscreen orphan pressure" {
-  let plan = plan_scene_threads_viewport_with_budget(
+  let plan = @scene.plan_scene_threads_viewport_with_budget(
     thread_plan_scene(),
-    scene_viewport(x=0, y=0, width=80, height=80),
+    @scene.scene_viewport(x=0, y=0, width=80, height=80),
     [
-      scene_marker_thread_link(
+      @scene.scene_marker_thread_link(
         id="link-a",
         scene_id="thread-map",
         marker_id="agent-a",
@@ -143,7 +153,7 @@ test "viewported scene thread plans still report offscreen orphan pressure" {
         unread_count=1,
         open_message="open-thread-a",
       ),
-      scene_region_thread_link(
+      @scene.scene_region_thread_link(
         id="link-orphan",
         scene_id="thread-map",
         region_id="missing-zone",
@@ -151,7 +161,7 @@ test "viewported scene thread plans still report offscreen orphan pressure" {
         unread_count=2,
       ),
     ],
-    scene_thread_budget(
+    @scene.scene_thread_budget(
       max_visible_links=1,
       max_unread_total=8,
       max_orphan_links=0,

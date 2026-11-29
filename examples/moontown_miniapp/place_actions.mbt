@@ -1,7 +1,7 @@
 ///|
 fn open_place_button(
   building_id : String,
-  emphasis? : Bool = true,
+  emphasis~ : Bool = true,
 ) -> @bunnia.Node {
   @bunnia.node(
     kind="button",

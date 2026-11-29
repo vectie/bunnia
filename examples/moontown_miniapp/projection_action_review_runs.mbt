@@ -7,7 +7,7 @@ fn update_review_run_status(
   let output : Array[MiniTownRun] = []
   for run in runs {
     if run.id == run_id {
-      output.push({ ..run, status, review_required: false })
+      output.push({ ..run, status, review_required: false, })
     } else {
       output.push(run)
     }

@@ -1,12 +1,12 @@
 ///|
 test "scene asset plan identifies deferred bundled assets" {
-  let plan = plan_scene_assets_with_budget(
+  let plan = @scene.plan_scene_assets_with_budget(
     [
-      sprite_asset("pin", "/assets/pin.png", 1024),
-      tile_asset("district", "/assets/district.png", 4096),
-      remote_image_asset("remote", "https://cdn.example.test/tile.png"),
+      @scene.sprite_asset("pin", "/assets/pin.png", 1024),
+      @scene.tile_asset("district", "/assets/district.png", 4096),
+      @scene.remote_image_asset("remote", "https://cdn.example.test/tile.png"),
     ],
-    scene_asset_budget(
+    @scene.scene_asset_budget(
       max_assets=4,
       max_package_bytes=2048,
       max_remote_assets=2,
@@ -25,12 +25,12 @@ test "scene asset plan identifies deferred bundled assets" {
 
 ///|
 test "scene asset plan keeps fitting bundled assets in package" {
-  let plan = plan_scene_assets_with_budget(
+  let plan = @scene.plan_scene_assets_with_budget(
     [
-      sprite_asset("pin", "/assets/pin.png", 1024),
-      tile_asset("district", "/assets/district.png", 2048),
+      @scene.sprite_asset("pin", "/assets/pin.png", 1024),
+      @scene.tile_asset("district", "/assets/district.png", 2048),
     ],
-    scene_asset_budget(
+    @scene.scene_asset_budget(
       max_assets=4,
       max_package_bytes=4096,
       max_remote_assets=2,
@@ -44,23 +44,25 @@ test "scene asset plan keeps fitting bundled assets in package" {
 
 ///|
 test "scene asset policy flags remote assets outside approved domains" {
-  let plan = plan_scene_assets_with_budget_and_policy(
+  let plan = @scene.plan_scene_assets_with_budget_and_policy(
     [
-      remote_image_asset("approved", "https://cdn.example.test/tile.png"),
-      remote_image_asset("unapproved", "https://assets.example.test/tile.png"),
-      scene_asset(
+      @scene.remote_image_asset("approved", "https://cdn.example.test/tile.png"),
+      @scene.remote_image_asset(
+        "unapproved", "https://assets.example.test/tile.png",
+      ),
+      @scene.scene_asset(
         id="insecure",
         kind=RemoteImage,
         src="http://cdn.example.test/tile.png",
         remote=true,
       ),
     ],
-    scene_asset_budget(
+    @scene.scene_asset_budget(
       max_assets=4,
       max_package_bytes=2048,
       max_remote_assets=4,
     ),
-    scene_asset_policy(approved_remote_domains=["cdn.example.test"]),
+    @scene.scene_asset_policy(approved_remote_domains=["cdn.example.test"]),
   )
   assert_eq(plan.remote_assets, 3)
   assert_eq(plan.insecure_remote_asset_count, 1)

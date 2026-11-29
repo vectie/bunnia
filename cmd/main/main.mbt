@@ -108,7 +108,7 @@ fn command_arg_is_known(item : String) -> Bool {
 }
 
 ///|
-fn command_arg_is_ignored(args : Array[String], index : Int) -> Bool {
+fn command_arg_is_ignored(args : Array[String], index : Int32) -> Bool {
   let item = args[index]
   command_arg_is_runner(item) ||
   item.has_prefix("-") ||
@@ -1149,11 +1149,11 @@ fn write_generated_file(path : String, content : String) -> Unit {
   if content.has_prefix("base64:") {
     write_base64_file(
       path,
-      content.sub(start=7, end=content.length()).to_owned(),
+      content.exact_view(start=7, end=content.length()).to_owned(),
     )
   } else if content.has_prefix("copy-file:") {
     copy_binary_file(
-      content.sub(start=10, end=content.length()).to_owned(),
+      content.exact_view(start=10, end=content.length()).to_owned(),
       path,
     )
   } else {
@@ -1189,7 +1189,7 @@ fn write_scaffold(output_dir : String, scaffold : @bunnia.ScaffoldPlan) -> Unit 
 }
 
 ///|
-fn scaffold_write_file_count(scaffold : @bunnia.ScaffoldPlan) -> Int {
+fn scaffold_write_file_count(scaffold : @bunnia.ScaffoldPlan) -> Int32 {
   scaffold.files.length() + 1
 }
 
@@ -1250,7 +1250,9 @@ fn generated_output_dir_is_safe(output_dir : String) -> Bool {
 ///|
 fn trim_trailing_slashes(path : String) -> String {
   if path.length() > 1 && path.has_suffix("/") {
-    trim_trailing_slashes(path.sub(start=0, end=path.length() - 1).to_owned())
+    trim_trailing_slashes(
+      path.exact_view(start=0, end=path.length() - 1).to_owned(),
+    )
   } else {
     path
   }

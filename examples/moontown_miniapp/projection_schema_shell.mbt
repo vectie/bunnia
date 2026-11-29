@@ -1,19 +1,22 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownTab {
   id : String
   label : String
   map_surface : Bool
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownOnboardingStep {
   id : String
   title : String
   body : String
   building_id : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownDistrict {
   id : String
   title : String
@@ -28,9 +31,10 @@ pub struct MiniTownDistrict {
   search_query : String
   accent : String
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownPresence {
   id : String
   title : String
@@ -38,15 +42,15 @@ pub struct MiniTownPresence {
   actor_kind : String
   building_id : String
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_tab(
   id~ : String,
   label~ : String,
-  map_surface? : Bool = false,
+  map_surface~ : Bool = false,
 ) -> MiniTownTab {
-  { id, label, map_surface }
+  { id, label, map_surface, }
 }
 
 ///|
@@ -56,7 +60,7 @@ pub fn mini_town_onboarding_step(
   body~ : String,
   building_id~ : String,
 ) -> MiniTownOnboardingStep {
-  { id, title, body, building_id }
+  { id, title, body, building_id, }
 }
 
 ///|
@@ -70,10 +74,10 @@ pub fn mini_town_district(
   stat_value~ : String,
   action_label~ : String,
   status~ : String,
-  action_message? : String = "",
-  discovery_filter_id? : String = "all",
-  search_query? : String = "",
-  accent? : String = "blue",
+  action_message~ : String = "",
+  discovery_filter_id~ : String = "all",
+  search_query~ : String = "",
+  accent~ : String = "blue",
 ) -> MiniTownDistrict {
   {
     id,
@@ -101,5 +105,5 @@ pub fn mini_town_presence(
   building_id~ : String,
   status~ : String,
 ) -> MiniTownPresence {
-  { id, title, subtitle, actor_kind, building_id, status }
+  { id, title, subtitle, actor_kind, building_id, status, }
 }

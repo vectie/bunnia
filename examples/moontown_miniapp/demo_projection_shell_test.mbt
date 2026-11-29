@@ -1,10 +1,13 @@
 ///|
 test "moontown projection exposes shell setup backend and seeded town shape" {
-  let projection = demo_projection()
+  let projection = @moontown_miniapp.demo_projection()
   assert_eq(projection.users.length(), 2)
   assert_eq(projection.profile.display_name, "Ada Builder")
   assert_eq(projection.roles.length(), 5)
-  assert_eq(local_backend_base_url(), "http://127.0.0.1:18191")
+  assert_eq(
+    @moontown_miniapp.local_backend_base_url(),
+    "http://127.0.0.1:18191",
+  )
   assert_eq(projection.backend_steps.length(), 14)
   assert_eq(projection.backend_steps[0].endpoint_id, "dev-login")
   assert_eq(projection.backend_steps[1].path, "/miniapp/town/snapshot")
@@ -43,13 +46,16 @@ test "moontown projection exposes shell setup backend and seeded town shape" {
   assert_eq(projection.backend_cache_states[4].action_message, "tab-messages")
   assert_eq(projection.moderation_cases.length(), 1)
   assert_eq(projection.moderation_cases[0].id, "mod-policy-hall")
-  assert_eq(selected_building_moderation_cases(projection).length(), 1)
   assert_eq(
-    selected_building_moderation_cases(projection)[0].action_message,
+    @moontown_miniapp.selected_building_moderation_cases(projection).length(),
+    1,
+  )
+  assert_eq(
+    @moontown_miniapp.selected_building_moderation_cases(projection)[0].action_message,
     "appeal-moderation-case",
   )
-  assert_true(profile_ready_to_publish(projection))
-  let gates = setup_gates(projection)
+  assert_true(@moontown_miniapp.profile_ready_to_publish(projection))
+  let gates = @moontown_miniapp.setup_gates(projection)
   assert_eq(gates.length(), 6)
   assert_eq(gates[0].id, "session")
   assert_true(gates[0].complete)
@@ -63,7 +69,7 @@ test "moontown projection exposes shell setup backend and seeded town shape" {
   assert_eq(projection.active_tab_id, "realm")
   assert_true(projection.tabs[2].map_surface)
   assert_eq(projection.onboarding_steps.length(), 4)
-  let guides = guide_steps(projection)
+  let guides = @moontown_miniapp.guide_steps(projection)
   assert_eq(guides.length(), 5)
   assert_eq(guides[0].id, "enter-town")
   assert_eq(guides[0].tab_id, "realm")

@@ -1,21 +1,24 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownAgent {
   id : String
   name : String
   building_id : String
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownMessage {
   id : String
   actor_id : String
   thread_id : String
   text : String
   status : @bunnia.RunStatus
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownRun {
   id : String
   agent_id : String
@@ -27,9 +30,10 @@ pub struct MiniTownRun {
   status : String
   review_required : Bool
   artifact_ref : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownToolResult {
   id : String
   tool_name : String
@@ -41,9 +45,10 @@ pub struct MiniTownToolResult {
   status : @bunnia.RunStatus
   open_message : String
   acknowledge_message : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownReviewItem {
   id : String
   run_id : String
@@ -54,10 +59,10 @@ pub struct MiniTownReviewItem {
   artifact_ref : String
   reviewer_id : String
   status : String
-  accepted_memory_delta : Int
+  accepted_memory_delta : Int32
   accept_message : String
   reject_message : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_agent(
@@ -66,7 +71,7 @@ pub fn mini_town_agent(
   building_id~ : String,
   status~ : String,
 ) -> MiniTownAgent {
-  { id, name, building_id, status }
+  { id, name, building_id, status, }
 }
 
 ///|
@@ -75,9 +80,9 @@ pub fn mini_town_message(
   actor_id~ : String,
   thread_id~ : String,
   text~ : String,
-  status? : @bunnia.RunStatus = @bunnia.run_done(),
+  status~ : @bunnia.RunStatus = @bunnia.run_done(),
 ) -> MiniTownMessage {
-  { id, actor_id, thread_id, text, status }
+  { id, actor_id, thread_id, text, status, }
 }
 
 ///|
@@ -90,8 +95,8 @@ pub fn mini_town_run(
   title~ : String,
   summary~ : String,
   status~ : String,
-  review_required? : Bool = false,
-  artifact_ref? : String = "",
+  review_required~ : Bool = false,
+  artifact_ref~ : String = "",
 ) -> MiniTownRun {
   {
     id,
@@ -116,9 +121,9 @@ pub fn mini_town_tool_result(
   title~ : String,
   summary~ : String,
   artifact_ref~ : String,
-  status? : @bunnia.RunStatus = @bunnia.run_done(),
-  open_message? : String = "",
-  acknowledge_message? : String = "",
+  status~ : @bunnia.RunStatus = @bunnia.run_done(),
+  open_message~ : String = "",
+  acknowledge_message~ : String = "",
 ) -> MiniTownToolResult {
   {
     id,
@@ -145,9 +150,9 @@ pub fn mini_town_review_item(
   artifact_ref~ : String,
   reviewer_id~ : String,
   status~ : String,
-  accepted_memory_delta? : Int = 1,
-  accept_message? : String = "accept-memory-review",
-  reject_message? : String = "reject-memory-review",
+  accepted_memory_delta~ : Int32 = 1,
+  accept_message~ : String = "accept-memory-review",
+  reject_message~ : String = "reject-memory-review",
 ) -> MiniTownReviewItem {
   {
     id,

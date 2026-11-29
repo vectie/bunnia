@@ -1,7 +1,10 @@
 ///|
 test "moontown miniapp gates reviewer diagnostics from My tab" {
-  let projection = demo_projection()
-  let reviewer_mine = tab_page(open_reviewer_tools(projection), "my")
+  let projection = @moontown_miniapp.demo_projection()
+  let reviewer_mine = tab_page(
+    @moontown_miniapp.open_reviewer_tools(projection),
+    "my",
+  )
   assert_true(reviewer_mine.wxml.contains("Reviewer Tools"))
   assert_true(reviewer_mine.wxml.contains("Reviewer Mode"))
   assert_true(reviewer_mine.wxml.contains("data-diagnostics-mode=\"reviewer\""))
@@ -99,7 +102,7 @@ test "moontown miniapp gates reviewer diagnostics from My tab" {
 
 ///|
 test "moontown reviewer route shares the town visual identity" {
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   let wxss = file_content(project.files, "pages/moontown/reviewer.wxss")
   assert_true(wxss.contains("background:#eef2f7"))
   assert_true(

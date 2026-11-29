@@ -1,68 +1,71 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniappInspection {
   target : String
   example : String
-  page_count : Int
-  file_count : Int
-  total_bytes : Int
-  diagnostic_route_count : Int
-  diagnostic_count : Int
-  max_node_count : Int
-  max_depth : Int
-  max_event_count : Int
-  max_scene_marker_count : Int
-  max_scene_region_count : Int
-  max_scene_asset_count : Int
+  page_count : Int32
+  file_count : Int32
+  total_bytes : Int32
+  diagnostic_route_count : Int32
+  diagnostic_count : Int32
+  max_node_count : Int32
+  max_depth : Int32
+  max_event_count : Int32
+  max_scene_marker_count : Int32
+  max_scene_region_count : Int32
+  max_scene_asset_count : Int32
   status : String
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniappInspectionBudget {
-  max_pages : Int
-  max_files : Int
-  max_total_bytes : Int
-  max_route_diagnostic_routes : Int
-  max_route_diagnostics : Int
-  max_nodes : Int
-  max_depth : Int
-  max_events : Int
-  max_scene_markers : Int
-  max_scene_regions : Int
-  max_scene_assets : Int
-} derive(Debug, Eq)
+  max_pages : Int32
+  max_files : Int32
+  max_total_bytes : Int32
+  max_route_diagnostic_routes : Int32
+  max_route_diagnostics : Int32
+  max_nodes : Int32
+  max_depth : Int32
+  max_events : Int32
+  max_scene_markers : Int32
+  max_scene_regions : Int32
+  max_scene_assets : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniappInspectionGate {
   budget_profile : String
-  max_pages : Int
-  max_files : Int
-  max_total_bytes : Int
-  max_route_diagnostic_routes : Int
-  max_route_diagnostics : Int
-  max_nodes : Int
-  max_depth : Int
-  max_events : Int
-  max_scene_markers : Int
-  max_scene_regions : Int
-  max_scene_assets : Int
+  max_pages : Int32
+  max_files : Int32
+  max_total_bytes : Int32
+  max_route_diagnostic_routes : Int32
+  max_route_diagnostics : Int32
+  max_nodes : Int32
+  max_depth : Int32
+  max_events : Int32
+  max_scene_markers : Int32
+  max_scene_regions : Int32
+  max_scene_assets : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn miniapp_inspection_budget(
-  max_pages~ : Int,
-  max_files~ : Int,
-  max_total_bytes~ : Int,
-  max_route_diagnostic_routes~ : Int,
-  max_route_diagnostics~ : Int,
-  max_nodes~ : Int,
-  max_depth~ : Int,
-  max_events~ : Int,
-  max_scene_markers~ : Int,
-  max_scene_regions~ : Int,
-  max_scene_assets~ : Int,
+  max_pages~ : Int32,
+  max_files~ : Int32,
+  max_total_bytes~ : Int32,
+  max_route_diagnostic_routes~ : Int32,
+  max_route_diagnostics~ : Int32,
+  max_nodes~ : Int32,
+  max_depth~ : Int32,
+  max_events~ : Int32,
+  max_scene_markers~ : Int32,
+  max_scene_regions~ : Int32,
+  max_scene_assets~ : Int32,
 ) -> MiniappInspectionBudget {
   {
     max_pages,
@@ -126,7 +129,7 @@ pub fn inspect_miniapp_project(
 pub fn gate_miniapp_inspection(
   inspection : MiniappInspection,
   budget : MiniappInspectionBudget,
-  budget_profile? : String = "custom",
+  budget_profile~ : String = "custom",
 ) -> MiniappInspectionGate {
   let diagnostics : Array[String] = []
   if inspection.page_count > budget.max_pages {
@@ -205,8 +208,8 @@ pub fn gate_miniapp_inspection(
 ///|
 fn max_miniapp_page_value(
   pages : Array[@miniapp.MiniappManifestPage],
-  value : (@miniapp.MiniappManifestPage) -> Int,
-) -> Int {
+  value : (@miniapp.MiniappManifestPage) -> Int32,
+) -> Int32 {
   let mut max = 0
   for page in pages {
     let current = value(page)

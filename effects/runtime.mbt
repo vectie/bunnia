@@ -1,36 +1,39 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum BackendResultKind {
   BackendSuccess
   BackendFailure
   BackendTimeout
   BackendMalformed
   BackendCancelled
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct BackendRequest {
   id : String
   endpoint_id : String
   payload_json : String
   replay_key : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct BackendResult {
   request : BackendRequest
   kind : BackendResultKind
   response_json : String
   error_message : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn backend_request(
   id~ : String,
   endpoint~ : BackendEndpoint,
-  payload_json? : String = "{}",
-  replay_key? : String = "",
+  payload_json~ : String = "{}",
+  replay_key~ : String = "",
 ) -> BackendRequest {
-  { id, endpoint_id: endpoint.id, payload_json, replay_key }
+  { id, endpoint_id: endpoint.id, payload_json, replay_key, }
 }
 
 ///|
@@ -62,7 +65,7 @@ pub fn backend_failure(
 ///|
 pub fn backend_timeout(
   request : BackendRequest,
-  error_message? : String = "request timeout",
+  error_message~ : String = "request timeout",
 ) -> BackendResult {
   backend_result(request~, kind=BackendTimeout, error_message~)
 }
@@ -70,7 +73,7 @@ pub fn backend_timeout(
 ///|
 pub fn backend_malformed(
   request : BackendRequest,
-  error_message? : String = "malformed response",
+  error_message~ : String = "malformed response",
 ) -> BackendResult {
   backend_result(request~, kind=BackendMalformed, error_message~)
 }
@@ -128,8 +131,8 @@ pub fn backend_result_kind_id(kind : BackendResultKind) -> String {
 fn backend_result(
   request~ : BackendRequest,
   kind~ : BackendResultKind,
-  response_json? : String = "null",
-  error_message? : String = "",
+  response_json~ : String = "null",
+  error_message~ : String = "",
 ) -> BackendResult {
-  { request, kind, response_json, error_message }
+  { request, kind, response_json, error_message, }
 }

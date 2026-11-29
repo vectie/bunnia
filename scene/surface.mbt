@@ -1,11 +1,13 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum SceneSurfacePreference {
   PreferStaticSurface
   PreferCanvasSurface
   PreferLightweightSurface
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneSurfacePlan {
   adapter : @core.PlatformAdapter
   render_plan : SceneRenderPlan
@@ -15,14 +17,14 @@ pub struct SceneSurfacePlan {
   fallback : Bool
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn plan_scene_surface_for_platform(
   input : Scene,
   platform : @core.Platform,
-  preference? : SceneSurfacePreference = PreferStaticSurface,
-  budget? : SceneRenderBudget = default_scene_render_budget(),
+  preference~ : SceneSurfacePreference = PreferStaticSurface,
+  budget~ : SceneRenderBudget = default_scene_render_budget(),
 ) -> SceneSurfacePlan {
   plan_scene_surface(input, @core.adapter(platform), preference~, budget~)
 }
@@ -31,8 +33,8 @@ pub fn plan_scene_surface_for_platform(
 pub fn plan_scene_surface(
   input : Scene,
   adapter : @core.PlatformAdapter,
-  preference? : SceneSurfacePreference = PreferStaticSurface,
-  budget? : SceneRenderBudget = default_scene_render_budget(),
+  preference~ : SceneSurfacePreference = PreferStaticSurface,
+  budget~ : SceneRenderBudget = default_scene_render_budget(),
 ) -> SceneSurfacePlan {
   let render_plan = plan_scene_render_with_budget(input, budget)
   let requested_mode = preferred_surface_mode(preference)

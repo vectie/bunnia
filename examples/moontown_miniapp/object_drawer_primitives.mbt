@@ -12,7 +12,7 @@ fn object_section(
   title~ : String,
   note~ : String,
   children~ : Array[@bunnia.Node],
-  extra_class? : String = "",
+  extra_class~ : String = "",
 ) -> @bunnia.Node {
   let class_name = if extra_class == "" {
     "moontown-object-section"

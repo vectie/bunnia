@@ -109,7 +109,7 @@ test "moontown validation guardrails cover required ordinary tokens" {
 
 ///|
 test "moontown generated labels translate backend state" {
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   let home = guardrail_file_content(project.files, "pages/moontown/home.wxml")
   let messages = guardrail_file_content(
     project.files,

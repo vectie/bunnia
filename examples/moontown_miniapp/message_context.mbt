@@ -1,5 +1,5 @@
 ///|
-fn failed_run_count(projection : MiniTownProjection) -> Int {
+fn failed_run_count(projection : MiniTownProjection) -> Int32 {
   let mut count = 0
   for run in visible_runs(projection) {
     if run_can_retry(run) {

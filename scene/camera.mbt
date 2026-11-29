@@ -1,22 +1,25 @@
 ///|
+#derive(Debug, Eq)
 pub struct SceneCamera {
   scene_id : String
-  x : Int
-  y : Int
-  width : Int
-  height : Int
-  zoom_percent : Int
-} derive(Debug, Eq)
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+  zoom_percent : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneCameraBudget {
-  min_zoom_percent : Int
-  max_zoom_percent : Int
-  min_viewport_width : Int
-  min_viewport_height : Int
-} derive(Debug, Eq)
+  min_zoom_percent : Int32
+  max_zoom_percent : Int32
+  min_viewport_width : Int32
+  min_viewport_height : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneCameraPlan {
   scene_id : String
   requested : SceneCamera
@@ -25,25 +28,25 @@ pub struct SceneCameraPlan {
   clamped : Bool
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn scene_camera(
   scene_id~ : String,
-  x~ : Int,
-  y~ : Int,
-  width~ : Int,
-  height~ : Int,
-  zoom_percent? : Int = 100,
+  x~ : Int32,
+  y~ : Int32,
+  width~ : Int32,
+  height~ : Int32,
+  zoom_percent~ : Int32 = 100,
 ) -> SceneCamera {
-  { scene_id, x, y, width, height, zoom_percent }
+  { scene_id, x, y, width, height, zoom_percent, }
 }
 
 ///|
 pub fn scene_camera_from_viewport(
   scene_id : String,
   viewport : SceneViewport,
-  zoom_percent? : Int = 100,
+  zoom_percent~ : Int32 = 100,
 ) -> SceneCamera {
   scene_camera(
     scene_id~,
@@ -57,10 +60,10 @@ pub fn scene_camera_from_viewport(
 
 ///|
 pub fn scene_camera_budget(
-  min_zoom_percent? : Int = 50,
-  max_zoom_percent? : Int = 300,
-  min_viewport_width? : Int = 64,
-  min_viewport_height? : Int = 64,
+  min_zoom_percent~ : Int32 = 50,
+  max_zoom_percent~ : Int32 = 300,
+  min_viewport_width~ : Int32 = 64,
+  min_viewport_height~ : Int32 = 64,
 ) -> SceneCameraBudget {
   {
     min_zoom_percent,
@@ -150,8 +153,8 @@ pub fn plan_scene_camera_with_budget(
 pub fn static_scene_view_with_camera(
   input : Scene,
   camera : SceneCamera,
-  budget? : SceneRenderBudget = default_scene_render_budget(),
-  camera_budget? : SceneCameraBudget = default_scene_camera_budget(),
+  budget~ : SceneRenderBudget = default_scene_render_budget(),
+  camera_budget~ : SceneCameraBudget = default_scene_camera_budget(),
 ) -> @core.Node {
   let camera_plan = plan_scene_camera_with_budget(input, camera, camera_budget)
   let node = static_scene_view_with_viewport(
@@ -191,8 +194,8 @@ pub fn set_scene_camera(scene_id : String, camera : SceneCamera) -> @core.Patch 
 ///|
 pub fn set_scene_camera_position(
   scene_id : String,
-  x : Int,
-  y : Int,
+  x : Int32,
+  y : Int32,
 ) -> @core.Patch {
   @core.set_json(
     "scenes.\{scene_id}.camera.position",
@@ -203,7 +206,7 @@ pub fn set_scene_camera_position(
 ///|
 pub fn set_scene_camera_zoom(
   scene_id : String,
-  zoom_percent : Int,
+  zoom_percent : Int32,
 ) -> @core.Patch {
   @core.set_json(
     "scenes.\{scene_id}.camera.zoomPercent",
@@ -228,8 +231,8 @@ fn scene_camera_diagnostics(
   requested : SceneCamera,
   planned : SceneCamera,
   viewport : SceneViewport,
-  visible_width : Int,
-  visible_height : Int,
+  visible_width : Int32,
+  visible_height : Int32,
   clamped : Bool,
   budget : SceneCameraBudget,
 ) -> Array[String] {
@@ -273,7 +276,7 @@ fn scene_camera_diagnostics(
 }
 
 ///|
-fn scaled_visible_size(size : Int, zoom_percent : Int) -> Int {
+fn scaled_visible_size(size : Int32, zoom_percent : Int32) -> Int32 {
   let zoom = if zoom_percent <= 0 { 1 } else { zoom_percent }
   let scaled = size * 100 / zoom
   if scaled < 1 {
@@ -284,7 +287,7 @@ fn scaled_visible_size(size : Int, zoom_percent : Int) -> Int {
 }
 
 ///|
-fn clamp_int(value : Int, min : Int, max : Int) -> Int {
+fn clamp_int(value : Int32, min : Int32, max : Int32) -> Int32 {
   if value < min {
     min
   } else if value > max {
@@ -295,7 +298,7 @@ fn clamp_int(value : Int, min : Int, max : Int) -> Int {
 }
 
 ///|
-fn max_int(a : Int, b : Int) -> Int {
+fn max_int(a : Int32, b : Int32) -> Int32 {
   if a > b {
     a
   } else {

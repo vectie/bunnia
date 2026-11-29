@@ -1,6 +1,9 @@
 ///|
 test "scaffold project creates a small standalone starter" {
-  let plan = scaffold_project(name="starter", module_name="local/starter")
+  let plan = @tooling.scaffold_project(
+    name="starter",
+    module_name="local/starter",
+  )
   assert_eq(plan.name, "starter")
   assert_eq(plan.module_name, "local/starter")
   assert_eq(plan.files.length(), 17)
@@ -652,12 +655,12 @@ test "scaffold project creates a small standalone starter" {
 
 ///|
 test "scaffold project defaults module name from app name" {
-  let plan = scaffold_project(name="demo_app")
+  let plan = @tooling.scaffold_project(name="demo_app")
   assert_eq(plan.module_name, "local/demo_app")
 }
 
 ///|
-fn has_file(files : Array[ScaffoldFile], path : String) -> Bool {
+fn has_file(files : Array[@tooling.ScaffoldFile], path : String) -> Bool {
   for item in files {
     if item.path == path {
       return true
@@ -667,7 +670,7 @@ fn has_file(files : Array[ScaffoldFile], path : String) -> Bool {
 }
 
 ///|
-fn file_content(files : Array[ScaffoldFile], path : String) -> String {
+fn file_content(files : Array[@tooling.ScaffoldFile], path : String) -> String {
   for item in files {
     if item.path == path {
       return item.content

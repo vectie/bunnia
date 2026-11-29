@@ -16,7 +16,7 @@ fn profile_metric_chips(
 }
 
 ///|
-fn profile_metric_chip(label~ : String, value~ : Int) -> @bunnia.Node {
+fn profile_metric_chip(label~ : String, value~ : Int32) -> @bunnia.Node {
   @bunnia.view_with_attrs([@bunnia.class_name("moontown-profile-metric")], [
     @bunnia.view_with_attrs([@bunnia.class_name("mt-title")], [
       @bunnia.text(value.to_string()),

@@ -388,11 +388,11 @@ pub fn tap(message : String) -> EventBinding {
 ///|
 pub fn node(
   kind~ : String,
-  key? : String = "",
-  attrs? : Array[Attr] = [],
-  events? : Array[EventBinding] = [],
-  children? : Array[Node] = [],
-  text? : String = "",
+  key~ : String = "",
+  attrs~ : Array[Attr] = [],
+  events~ : Array[EventBinding] = [],
+  children~ : Array[Node] = [],
+  text~ : String = "",
 ) -> Node {
   @core.node(kind~, key~, attrs~, events~, children~, text~)
 }
@@ -430,8 +430,8 @@ pub fn text(value : String) -> Node {
 ///|
 pub fn input(
   name~ : String,
-  value? : String = "",
-  input_message? : String = "",
+  value~ : String = "",
+  input_message~ : String = "",
 ) -> Node {
   @core.input(name~, value~, input_message~)
 }
@@ -449,8 +449,8 @@ pub fn[Item] list(items : Array[Item], render : (Item) -> Node) -> Node {
 ///|
 pub fn[Item] windowed_list(
   items : Array[Item],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
   render~ : (Item) -> Node,
 ) -> Node {
   @core.windowed_list(items, total_count~, offset~, render~)
@@ -475,69 +475,69 @@ pub fn button(label : String, message : String) -> Node {
 pub fn surface_status(
   kind~ : SurfaceStatusKind,
   label~ : String,
-  detail? : String = "",
-  action_message? : String = "",
+  detail~ : String = "",
+  action_message~ : String = "",
 ) -> SurfaceStatus {
   @core.surface_status(kind~, label~, detail~, action_message~)
 }
 
 ///|
 pub fn surface_loading(
-  label? : String = "Loading",
-  detail? : String = "",
+  label~ : String = "Loading",
+  detail~ : String = "",
 ) -> SurfaceStatus {
   @core.surface_loading(label~, detail~)
 }
 
 ///|
 pub fn surface_ready(
-  label? : String = "Ready",
-  detail? : String = "",
+  label~ : String = "Ready",
+  detail~ : String = "",
 ) -> SurfaceStatus {
   @core.surface_ready(label~, detail~)
 }
 
 ///|
 pub fn surface_stale(
-  label? : String = "Stale",
-  detail? : String = "",
-  action_message? : String = "",
+  label~ : String = "Stale",
+  detail~ : String = "",
+  action_message~ : String = "",
 ) -> SurfaceStatus {
   @core.surface_stale(label~, detail~, action_message~)
 }
 
 ///|
 pub fn surface_error(
-  label? : String = "Error",
-  detail? : String = "",
-  action_message? : String = "",
+  label~ : String = "Error",
+  detail~ : String = "",
+  action_message~ : String = "",
 ) -> SurfaceStatus {
   @core.surface_error(label~, detail~, action_message~)
 }
 
 ///|
 pub fn surface_retry(
-  label? : String = "Retry",
-  detail? : String = "",
-  action_message? : String = "",
+  label~ : String = "Retry",
+  detail~ : String = "",
+  action_message~ : String = "",
 ) -> SurfaceStatus {
   @core.surface_retry(label~, detail~, action_message~)
 }
 
 ///|
 pub fn surface_cancelled(
-  label? : String = "Cancelled",
-  detail? : String = "",
-  action_message? : String = "",
+  label~ : String = "Cancelled",
+  detail~ : String = "",
+  action_message~ : String = "",
 ) -> SurfaceStatus {
   @core.surface_cancelled(label~, detail~, action_message~)
 }
 
 ///|
 pub fn surface_degraded(
-  label? : String = "Degraded",
-  detail? : String = "",
-  action_message? : String = "",
+  label~ : String = "Degraded",
+  detail~ : String = "",
+  action_message~ : String = "",
 ) -> SurfaceStatus {
   @core.surface_degraded(label~, detail~, action_message~)
 }
@@ -607,12 +607,12 @@ pub fn custom(
 }
 
 ///|
-pub fn node_count(root : Node) -> Int {
+pub fn node_count(root : Node) -> Int32 {
   @core.node_count(root)
 }
 
 ///|
-pub fn max_depth(root : Node) -> Int {
+pub fn max_depth(root : Node) -> Int32 {
   @core.max_depth(root)
 }
 
@@ -637,14 +637,14 @@ pub fn platform_adapter(
   id~ : String,
   page_component~ : String,
   tap_event~ : String,
-  component_prefix? : String = "",
-  app_launch_lifecycle? : String = "onLaunch",
-  page_load_lifecycle? : String = "onLoad",
-  page_ready_lifecycle? : String = "onReady",
-  request_api? : String = "request",
-  supports_canvas? : Bool = true,
-  supports_cloud? : Bool = false,
-  supports_stream? : Bool = true,
+  component_prefix~ : String = "",
+  app_launch_lifecycle~ : String = "onLaunch",
+  page_load_lifecycle~ : String = "onLoad",
+  page_ready_lifecycle~ : String = "onReady",
+  request_api~ : String = "request",
+  supports_canvas~ : Bool = true,
+  supports_cloud~ : Bool = false,
+  supports_stream~ : Bool = true,
 ) -> PlatformAdapter {
   @core.platform_adapter(
     platform~,
@@ -689,15 +689,15 @@ pub fn default_render_budget() -> RenderBudget {
 
 ///|
 pub fn render_budget(
-  max_nodes~ : Int,
-  max_depth~ : Int,
-  max_events~ : Int,
-  max_initial_data_bytes~ : Int,
-  max_unwindowed_list_children? : Int = 64,
-  max_scene_markers? : Int = 600,
-  max_scene_regions? : Int = 300,
-  max_scene_assets? : Int = 64,
-  max_degraded_scenes? : Int = 0,
+  max_nodes~ : Int32,
+  max_depth~ : Int32,
+  max_events~ : Int32,
+  max_initial_data_bytes~ : Int32,
+  max_unwindowed_list_children~ : Int32 = 64,
+  max_scene_markers~ : Int32 = 600,
+  max_scene_regions~ : Int32 = 300,
+  max_scene_assets~ : Int32 = 64,
+  max_degraded_scenes~ : Int32 = 0,
 ) -> RenderBudget {
   @core.render_budget(
     max_nodes~,
@@ -743,8 +743,8 @@ pub fn plan_for_adapter_with_budget(
 ///|
 pub fn[Model] step(
   model~ : Model,
-  effects? : Array[Effect] = [],
-  patches? : Array[Patch] = [],
+  effects~ : Array[Effect] = [],
+  patches~ : Array[Patch] = [],
 ) -> Step[Model] {
   @program.step(model~, effects~, patches~)
 }
@@ -755,7 +755,7 @@ pub fn[Model, Msg] program(
   model~ : Model,
   view~ : (Model) -> Node,
   update~ : (Model, Msg) -> Step[Model],
-  init_effects? : Array[Effect] = [],
+  init_effects~ : Array[Effect] = [],
 ) -> Program[Model, Msg] {
   @program.program(id~, model~, view~, update~, init_effects~)
 }
@@ -779,7 +779,10 @@ pub fn[Model] step_patches(input : Step[Model]) -> PatchPlan {
 }
 
 ///|
-pub fn patch_budget(max_patches~ : Int, max_patch_bytes~ : Int) -> PatchBudget {
+pub fn patch_budget(
+  max_patches~ : Int32,
+  max_patch_bytes~ : Int32,
+) -> PatchBudget {
   @core.patch_budget(max_patches~, max_patch_bytes~)
 }
 
@@ -825,7 +828,7 @@ pub fn plan_patches_with_budget(
 pub fn actor(
   id~ : String,
   label~ : String,
-  kind? : ActorKind = @agent.Agent,
+  kind~ : ActorKind = @agent.Agent,
 ) -> Actor {
   @agent.actor(id~, label~, kind~)
 }
@@ -836,8 +839,8 @@ pub fn message(
   actor_id~ : String,
   thread_id~ : String,
   text~ : String,
-  artifact_ref? : String = "",
-  status? : RunStatus = @agent.Done,
+  artifact_ref~ : String = "",
+  status~ : RunStatus = @agent.Done,
 ) -> Message {
   @agent.message(id~, actor_id~, thread_id~, text~, artifact_ref~, status~)
 }
@@ -848,7 +851,7 @@ pub fn review_action(
   label~ : String,
   approve_message~ : String,
   reject_message~ : String,
-  state? : ReviewState = @agent.Pending,
+  state~ : ReviewState = @agent.Pending,
 ) -> ReviewAction {
   @agent.review_action(id~, label~, approve_message~, reject_message~, state~)
 }
@@ -859,10 +862,10 @@ pub fn tool_result_card(
   tool_name~ : String,
   title~ : String,
   summary~ : String,
-  artifact_ref? : String = "",
-  status? : RunStatus = @agent.Done,
-  open_message? : String = "",
-  acknowledge_message? : String = "",
+  artifact_ref~ : String = "",
+  status~ : RunStatus = @agent.Done,
+  open_message~ : String = "",
+  acknowledge_message~ : String = "",
 ) -> ToolResultCard {
   @agent.tool_result_card(
     id~,
@@ -886,8 +889,8 @@ pub fn thread(
   id~ : String,
   title~ : String,
   owner_actor_id~ : String,
-  subject_ref? : String = "",
-  status? : RunStatus = @agent.Running,
+  subject_ref~ : String = "",
+  status~ : RunStatus = @agent.Running,
 ) -> Thread {
   @agent.thread(id~, title~, owner_actor_id~, subject_ref~, status~)
 }
@@ -898,12 +901,12 @@ pub fn communication(
   thread_id~ : String,
   kind~ : CommunicationKind,
   from_actor_id~ : String,
-  to_actor_id? : String = "",
+  to_actor_id~ : String = "",
   text~ : String,
-  artifact_ref? : String = "",
-  timestamp? : String = "",
-  status? : RunStatus = @agent.Done,
-  open_message? : String = "",
+  artifact_ref~ : String = "",
+  timestamp~ : String = "",
+  status~ : RunStatus = @agent.Done,
+  open_message~ : String = "",
 ) -> Communication {
   @agent.communication(
     id~,
@@ -925,8 +928,8 @@ pub fn message_event(
   thread_id~ : String,
   from_actor_id~ : String,
   text~ : String,
-  artifact_ref? : String = "",
-  open_message? : String = "",
+  artifact_ref~ : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   @agent.message_event(
     id~,
@@ -945,7 +948,7 @@ pub fn handoff(
   from_actor_id~ : String,
   to_actor_id~ : String,
   text~ : String,
-  open_message? : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   @agent.handoff(
     id~,
@@ -963,7 +966,7 @@ pub fn broadcast(
   thread_id~ : String,
   from_actor_id~ : String,
   text~ : String,
-  open_message? : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   @agent.broadcast(id~, thread_id~, from_actor_id~, text~, open_message~)
 }
@@ -975,8 +978,8 @@ pub fn review_request(
   from_actor_id~ : String,
   to_actor_id~ : String,
   text~ : String,
-  artifact_ref? : String = "",
-  open_message? : String = "",
+  artifact_ref~ : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   @agent.review_request(
     id~,
@@ -996,8 +999,8 @@ pub fn approval(
   from_actor_id~ : String,
   to_actor_id~ : String,
   text~ : String,
-  artifact_ref? : String = "",
-  open_message? : String = "",
+  artifact_ref~ : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   @agent.approval(
     id~,
@@ -1017,7 +1020,7 @@ pub fn tool_result(
   from_actor_id~ : String,
   text~ : String,
   artifact_ref~ : String,
-  open_message? : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   @agent.tool_result(
     id~,
@@ -1035,7 +1038,7 @@ pub fn recovery_notice(
   thread_id~ : String,
   from_actor_id~ : String,
   text~ : String,
-  open_message? : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   @agent.recovery_notice(id~, thread_id~, from_actor_id~, text~, open_message~)
 }
@@ -1098,18 +1101,18 @@ pub fn communication_trace(items : Array[Communication]) -> Node {
 ///|
 pub fn windowed_communication_trace(
   items : Array[Communication],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> Node {
   @agent.windowed_communication_trace(items, total_count~, offset~)
 }
 
 ///|
 pub fn communication_filter(
-  thread_id? : String = "",
-  actor_id? : String = "",
-  kind_id? : String = "",
-  include_resolved_reviews? : Bool = true,
+  thread_id~ : String = "",
+  actor_id~ : String = "",
+  kind_id~ : String = "",
+  include_resolved_reviews~ : Bool = true,
 ) -> CommunicationFilter {
   @agent.communication_filter(
     thread_id~,
@@ -1126,10 +1129,10 @@ pub fn all_communication_filter() -> CommunicationFilter {
 
 ///|
 pub fn communication_budget(
-  max_visible_count? : Int = 80,
-  max_review_request_count? : Int = 32,
-  max_unresolved_review_count? : Int = 16,
-  max_artifact_ref_count? : Int = 32,
+  max_visible_count~ : Int32 = 80,
+  max_review_request_count~ : Int32 = 32,
+  max_unresolved_review_count~ : Int32 = 16,
+  max_artifact_ref_count~ : Int32 = 32,
 ) -> CommunicationBudget {
   @agent.communication_budget(
     max_visible_count~,
@@ -1169,7 +1172,7 @@ pub fn plan_communications_with_budget(
 pub fn plan_filtered_communications(
   items : Array[Communication],
   filter : CommunicationFilter,
-  budget? : CommunicationBudget = @agent.default_communication_budget(),
+  budget~ : CommunicationBudget = @agent.default_communication_budget(),
 ) -> CommunicationPlan {
   @agent.plan_filtered_communications(items, filter, budget~)
 }
@@ -1187,8 +1190,8 @@ pub fn message_feed(messages : Array[Message]) -> Node {
 ///|
 pub fn windowed_message_feed(
   messages : Array[Message],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> Node {
   @agent.windowed_message_feed(messages, total_count~, offset~)
 }
@@ -1206,18 +1209,18 @@ pub fn tool_result_card_list(cards : Array[ToolResultCard]) -> Node {
 ///|
 pub fn windowed_tool_result_card_list(
   cards : Array[ToolResultCard],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> Node {
   @agent.windowed_tool_result_card_list(cards, total_count~, offset~)
 }
 
 ///|
 pub fn tool_result_budget(
-  max_visible_count? : Int = 32,
-  max_pending_ack_count? : Int = 16,
-  max_missing_ack_count? : Int = 0,
-  max_artifact_ref_count? : Int = 32,
+  max_visible_count~ : Int32 = 32,
+  max_pending_ack_count~ : Int32 = 16,
+  max_missing_ack_count~ : Int32 = 0,
+  max_artifact_ref_count~ : Int32 = 32,
 ) -> ToolResultBudget {
   @agent.tool_result_budget(
     max_visible_count~,
@@ -1268,7 +1271,7 @@ pub fn append_stream_chunk_delta(
   target_path : String,
   chunk_id : String,
   text : String,
-  status? : RunStatus = @agent.Running,
+  status~ : RunStatus = @agent.Running,
 ) -> AgentDelta {
   @agent.append_stream_chunk_delta(target_path, chunk_id, text, status~)
 }
@@ -1278,7 +1281,7 @@ pub fn set_stream_chunk_delta(
   target_path : String,
   chunk_id : String,
   text : String,
-  status? : RunStatus = @agent.Running,
+  status~ : RunStatus = @agent.Running,
 ) -> AgentDelta {
   @agent.set_stream_chunk_delta(target_path, chunk_id, text, status~)
 }
@@ -1388,16 +1391,16 @@ pub fn review_failed() -> ReviewState {
 }
 
 ///|
-pub fn scene_size(width : Int, height : Int) -> SceneSize {
+pub fn scene_size(width : Int32, height : Int32) -> SceneSize {
   @scene.scene_size(width, height)
 }
 
 ///|
 pub fn scene_viewport(
-  x~ : Int,
-  y~ : Int,
-  width~ : Int,
-  height~ : Int,
+  x~ : Int32,
+  y~ : Int32,
+  width~ : Int32,
+  height~ : Int32,
 ) -> SceneViewport {
   @scene.scene_viewport(x~, y~, width~, height~)
 }
@@ -1405,11 +1408,11 @@ pub fn scene_viewport(
 ///|
 pub fn scene_camera(
   scene_id~ : String,
-  x~ : Int,
-  y~ : Int,
-  width~ : Int,
-  height~ : Int,
-  zoom_percent? : Int = 100,
+  x~ : Int32,
+  y~ : Int32,
+  width~ : Int32,
+  height~ : Int32,
+  zoom_percent~ : Int32 = 100,
 ) -> SceneCamera {
   @scene.scene_camera(scene_id~, x~, y~, width~, height~, zoom_percent~)
 }
@@ -1418,17 +1421,17 @@ pub fn scene_camera(
 pub fn scene_camera_from_viewport(
   scene_id : String,
   viewport : SceneViewport,
-  zoom_percent? : Int = 100,
+  zoom_percent~ : Int32 = 100,
 ) -> SceneCamera {
   @scene.scene_camera_from_viewport(scene_id, viewport, zoom_percent~)
 }
 
 ///|
 pub fn scene_camera_budget(
-  min_zoom_percent? : Int = 50,
-  max_zoom_percent? : Int = 300,
-  min_viewport_width? : Int = 64,
-  min_viewport_height? : Int = 64,
+  min_zoom_percent~ : Int32 = 50,
+  max_zoom_percent~ : Int32 = 300,
+  min_viewport_width~ : Int32 = 64,
+  min_viewport_height~ : Int32 = 64,
 ) -> SceneCameraBudget {
   @scene.scene_camera_budget(
     min_zoom_percent~,
@@ -1465,8 +1468,8 @@ pub fn scene_asset(
   id~ : String,
   kind~ : SceneAssetKind,
   src~ : String,
-  estimated_bytes? : Int = 0,
-  remote? : Bool = false,
+  estimated_bytes~ : Int32 = 0,
+  remote~ : Bool = false,
 ) -> SceneAsset {
   @scene.scene_asset(id~, kind~, src~, estimated_bytes~, remote~)
 }
@@ -1475,7 +1478,7 @@ pub fn scene_asset(
 pub fn image_asset(
   id : String,
   src : String,
-  estimated_bytes : Int,
+  estimated_bytes : Int32,
 ) -> SceneAsset {
   @scene.image_asset(id, src, estimated_bytes)
 }
@@ -1484,7 +1487,7 @@ pub fn image_asset(
 pub fn sprite_asset(
   id : String,
   src : String,
-  estimated_bytes : Int,
+  estimated_bytes : Int32,
 ) -> SceneAsset {
   @scene.sprite_asset(id, src, estimated_bytes)
 }
@@ -1493,7 +1496,7 @@ pub fn sprite_asset(
 pub fn tile_asset(
   id : String,
   src : String,
-  estimated_bytes : Int,
+  estimated_bytes : Int32,
 ) -> SceneAsset {
   @scene.tile_asset(id, src, estimated_bytes)
 }
@@ -1505,9 +1508,9 @@ pub fn remote_image_asset(id : String, src : String) -> SceneAsset {
 
 ///|
 pub fn scene_asset_budget(
-  max_assets~ : Int,
-  max_package_bytes~ : Int,
-  max_remote_assets~ : Int,
+  max_assets~ : Int32,
+  max_package_bytes~ : Int32,
+  max_remote_assets~ : Int32,
 ) -> SceneAssetBudget {
   @scene.scene_asset_budget(max_assets~, max_package_bytes~, max_remote_assets~)
 }
@@ -1520,7 +1523,7 @@ pub fn default_scene_asset_budget() -> SceneAssetBudget {
 ///|
 pub fn scene_asset_policy(
   approved_remote_domains~ : Array[String],
-  require_https? : Bool = true,
+  require_https~ : Bool = true,
 ) -> SceneAssetPolicy {
   @scene.scene_asset_policy(approved_remote_domains~, require_https~)
 }
@@ -1581,13 +1584,13 @@ pub fn scene_asset_remote_image() -> SceneAssetKind {
 pub fn marker(
   id~ : String,
   label~ : String,
-  x~ : Int,
-  y~ : Int,
-  status? : String = "",
-  tap_message? : String = "",
-  asset_ref? : String = "",
-  hit_width? : Int = 44,
-  hit_height? : Int = 44,
+  x~ : Int32,
+  y~ : Int32,
+  status~ : String = "",
+  tap_message~ : String = "",
+  asset_ref~ : String = "",
+  hit_width~ : Int32 = 44,
+  hit_height~ : Int32 = 44,
 ) -> SceneMarker {
   @scene.marker(
     id~,
@@ -1606,12 +1609,12 @@ pub fn marker(
 pub fn region(
   id~ : String,
   label~ : String,
-  x~ : Int,
-  y~ : Int,
-  width~ : Int,
-  height~ : Int,
-  status? : String = "",
-  tap_message? : String = "",
+  x~ : Int32,
+  y~ : Int32,
+  width~ : Int32,
+  height~ : Int32,
+  status~ : String = "",
+  tap_message~ : String = "",
 ) -> SceneRegion {
   @scene.region(id~, label~, x~, y~, width~, height~, status~, tap_message~)
 }
@@ -1619,9 +1622,9 @@ pub fn region(
 ///|
 pub fn layer(
   id : String,
-  z_index : Int,
+  z_index : Int32,
   markers : Array[SceneMarker],
-  regions? : Array[SceneRegion] = [],
+  regions~ : Array[SceneRegion] = [],
 ) -> SceneLayer {
   @scene.layer(id, z_index, markers, regions~)
 }
@@ -1631,7 +1634,7 @@ pub fn scene(
   id : String,
   size : SceneSize,
   layers : Array[SceneLayer],
-  assets? : Array[SceneAsset] = [],
+  assets~ : Array[SceneAsset] = [],
 ) -> Scene {
   @scene.scene(id, size, layers, assets~)
 }
@@ -1653,7 +1656,7 @@ pub fn static_scene_view_with_budget(
 pub fn static_scene_view_with_viewport(
   input : Scene,
   viewport : SceneViewport,
-  budget? : SceneRenderBudget = @scene.default_scene_render_budget(),
+  budget~ : SceneRenderBudget = @scene.default_scene_render_budget(),
 ) -> Node {
   @scene.static_scene_view_with_viewport(input, viewport, budget~)
 }
@@ -1662,8 +1665,8 @@ pub fn static_scene_view_with_viewport(
 pub fn static_scene_view_with_camera(
   input : Scene,
   camera : SceneCamera,
-  budget? : SceneRenderBudget = @scene.default_scene_render_budget(),
-  camera_budget? : SceneCameraBudget = @scene.default_scene_camera_budget(),
+  budget~ : SceneRenderBudget = @scene.default_scene_render_budget(),
+  camera_budget~ : SceneCameraBudget = @scene.default_scene_camera_budget(),
 ) -> Node {
   @scene.static_scene_view_with_camera(input, camera, budget~, camera_budget~)
 }
@@ -1675,10 +1678,10 @@ pub fn scene_thread_link(
   subject_kind~ : String,
   subject_id~ : String,
   thread_id~ : String,
-  subject_ref? : String = "",
-  status? : String = "",
-  unread_count? : Int = 0,
-  open_message? : String = "",
+  subject_ref~ : String = "",
+  status~ : String = "",
+  unread_count~ : Int32 = 0,
+  open_message~ : String = "",
 ) -> SceneThreadLink {
   @scene.scene_thread_link(
     id~,
@@ -1699,10 +1702,10 @@ pub fn scene_marker_thread_link(
   scene_id~ : String,
   marker_id~ : String,
   thread_id~ : String,
-  subject_ref? : String = "",
-  status? : String = "",
-  unread_count? : Int = 0,
-  open_message? : String = "",
+  subject_ref~ : String = "",
+  status~ : String = "",
+  unread_count~ : Int32 = 0,
+  open_message~ : String = "",
 ) -> SceneThreadLink {
   @scene.scene_marker_thread_link(
     id~,
@@ -1722,10 +1725,10 @@ pub fn scene_region_thread_link(
   scene_id~ : String,
   region_id~ : String,
   thread_id~ : String,
-  subject_ref? : String = "",
-  status? : String = "",
-  unread_count? : Int = 0,
-  open_message? : String = "",
+  subject_ref~ : String = "",
+  status~ : String = "",
+  unread_count~ : Int32 = 0,
+  open_message~ : String = "",
 ) -> SceneThreadLink {
   @scene.scene_region_thread_link(
     id~,
@@ -1747,8 +1750,8 @@ pub fn scene_thread_overlay(links : Array[SceneThreadLink]) -> Node {
 ///|
 pub fn windowed_scene_thread_overlay(
   links : Array[SceneThreadLink],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> Node {
   @scene.windowed_scene_thread_overlay(links, total_count~, offset~)
 }
@@ -1765,8 +1768,8 @@ pub fn anchored_scene_thread_overlay(
 pub fn windowed_anchored_scene_thread_overlay(
   input : Scene,
   links : Array[SceneThreadLink],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> Node {
   @scene.windowed_anchored_scene_thread_overlay(
     input,
@@ -1790,8 +1793,8 @@ pub fn windowed_anchored_scene_thread_overlay_with_viewport(
   input : Scene,
   viewport : SceneViewport,
   links : Array[SceneThreadLink],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> Node {
   @scene.windowed_anchored_scene_thread_overlay_with_viewport(
     input,
@@ -1814,18 +1817,18 @@ pub fn static_scene_with_threads(
 pub fn static_scene_with_windowed_threads(
   input : Scene,
   links : Array[SceneThreadLink],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> Node {
   @scene.static_scene_with_windowed_threads(input, links, total_count~, offset~)
 }
 
 ///|
 pub fn scene_thread_budget(
-  max_visible_links? : Int = 80,
-  max_unread_total? : Int = 999,
-  max_orphan_links? : Int = 0,
-  max_links_without_open_message? : Int = 0,
+  max_visible_links~ : Int32 = 80,
+  max_unread_total~ : Int32 = 999,
+  max_orphan_links~ : Int32 = 0,
+  max_links_without_open_message~ : Int32 = 0,
 ) -> SceneThreadBudget {
   @scene.scene_thread_budget(
     max_visible_links~,
@@ -1878,10 +1881,10 @@ pub fn plan_scene_threads_viewport_with_budget(
 
 ///|
 pub fn scene_render_budget(
-  max_layers~ : Int,
-  max_markers~ : Int,
-  max_static_assets~ : Int,
-  max_regions? : Int = 128,
+  max_layers~ : Int32,
+  max_markers~ : Int32,
+  max_static_assets~ : Int32,
+  max_regions~ : Int32 = 128,
 ) -> SceneRenderBudget {
   @scene.scene_render_budget(
     max_layers~,
@@ -1922,8 +1925,8 @@ pub fn plan_scene_render_viewport(
 pub fn plan_scene_surface_for_platform(
   input : Scene,
   platform : Platform,
-  preference? : SceneSurfacePreference = @scene.PreferStaticSurface,
-  budget? : SceneRenderBudget = @scene.default_scene_render_budget(),
+  preference~ : SceneSurfacePreference = @scene.PreferStaticSurface,
+  budget~ : SceneRenderBudget = @scene.default_scene_render_budget(),
 ) -> SceneSurfacePlan {
   @scene.plan_scene_surface_for_platform(input, platform, preference~, budget~)
 }
@@ -1932,25 +1935,25 @@ pub fn plan_scene_surface_for_platform(
 pub fn plan_scene_surface(
   input : Scene,
   adapter : PlatformAdapter,
-  preference? : SceneSurfacePreference = @scene.PreferStaticSurface,
-  budget? : SceneRenderBudget = @scene.default_scene_render_budget(),
+  preference~ : SceneSurfacePreference = @scene.PreferStaticSurface,
+  budget~ : SceneRenderBudget = @scene.default_scene_render_budget(),
 ) -> SceneSurfacePlan {
   @scene.plan_scene_surface(input, adapter, preference~, budget~)
 }
 
 ///|
 pub fn scene_visual_quality_budget(
-  min_width~ : Int,
-  min_height~ : Int,
-  max_markers_without_status~ : Int,
-  max_markers_without_tap~ : Int,
-  max_markers_without_asset_ref~ : Int,
-  max_unresolved_asset_refs~ : Int,
-  max_regions_without_status? : Int = 0,
-  max_regions_without_tap? : Int = 0,
-  min_hit_width? : Int = 44,
-  min_hit_height? : Int = 44,
-  max_small_hit_targets? : Int = 0,
+  min_width~ : Int32,
+  min_height~ : Int32,
+  max_markers_without_status~ : Int32,
+  max_markers_without_tap~ : Int32,
+  max_markers_without_asset_ref~ : Int32,
+  max_unresolved_asset_refs~ : Int32,
+  max_regions_without_status~ : Int32 = 0,
+  max_regions_without_tap~ : Int32 = 0,
+  min_hit_width~ : Int32 = 44,
+  min_hit_height~ : Int32 = 44,
+  max_small_hit_targets~ : Int32 = 0,
 ) -> SceneVisualQualityBudget {
   @scene.scene_visual_quality_budget(
     min_width~,
@@ -2003,12 +2006,12 @@ pub fn plan_scene_visual_quality_viewport(
 }
 
 ///|
-pub fn scene_marker_count(input : Scene) -> Int {
+pub fn scene_marker_count(input : Scene) -> Int32 {
   @scene.scene_marker_count(input)
 }
 
 ///|
-pub fn scene_region_count(input : Scene) -> Int {
+pub fn scene_region_count(input : Scene) -> Int32 {
   @scene.scene_region_count(input)
 }
 
@@ -2016,7 +2019,7 @@ pub fn scene_region_count(input : Scene) -> Int {
 pub fn scene_visible_marker_count(
   input : Scene,
   viewport : SceneViewport,
-) -> Int {
+) -> Int32 {
   @scene.scene_visible_marker_count(input, viewport)
 }
 
@@ -2024,7 +2027,7 @@ pub fn scene_visible_marker_count(
 pub fn scene_visible_region_count(
   input : Scene,
   viewport : SceneViewport,
-) -> Int {
+) -> Int32 {
   @scene.scene_visible_region_count(input, viewport)
 }
 
@@ -2124,12 +2127,16 @@ pub fn set_scene_camera(scene_id : String, camera : SceneCamera) -> Patch {
 }
 
 ///|
-pub fn set_scene_camera_position(scene_id : String, x : Int, y : Int) -> Patch {
+pub fn set_scene_camera_position(
+  scene_id : String,
+  x : Int32,
+  y : Int32,
+) -> Patch {
   @scene.set_scene_camera_position(scene_id, x, y)
 }
 
 ///|
-pub fn set_scene_camera_zoom(scene_id : String, zoom_percent : Int) -> Patch {
+pub fn set_scene_camera_zoom(scene_id : String, zoom_percent : Int32) -> Patch {
   @scene.set_scene_camera_zoom(scene_id, zoom_percent)
 }
 
@@ -2182,7 +2189,7 @@ pub fn set_scene_thread_status(
 pub fn set_scene_thread_unread(
   scene_id : String,
   thread_id : String,
-  unread_count : Int,
+  unread_count : Int32,
 ) -> Patch {
   @scene.set_scene_thread_unread(scene_id, thread_id, unread_count)
 }
@@ -2200,8 +2207,8 @@ pub fn effect(
   id~ : String,
   kind~ : EffectKind,
   target~ : String,
-  payload_key? : String = "",
-  message? : String = "",
+  payload_key~ : String = "",
+  message~ : String = "",
 ) -> Effect {
   @effects.effect(id~, kind~, target~, payload_key~, message~)
 }
@@ -2233,11 +2240,11 @@ pub fn backend_endpoint(
   kind~ : BackendEndpointKind,
   http_method~ : HttpMethod,
   path~ : String,
-  payload_key? : String = "",
-  response_key? : String = "",
-  timeout_ms? : Int = 10000,
-  streaming? : Bool = false,
-  requires_review? : Bool = false,
+  payload_key~ : String = "",
+  response_key~ : String = "",
+  timeout_ms~ : Int32 = 10000,
+  streaming~ : Bool = false,
+  requires_review~ : Bool = false,
 ) -> BackendEndpoint {
   @effects.backend_endpoint(
     id~,
@@ -2255,9 +2262,9 @@ pub fn backend_endpoint(
 ///|
 pub fn backend_contract(
   id~ : String,
-  base_url_key? : String = "backendBaseUrl",
-  session_token_key? : String = "bunniaSessionId",
-  session_header_key? : String = "x-miniapp-session",
+  base_url_key~ : String = "backendBaseUrl",
+  session_token_key~ : String = "bunniaSessionId",
+  session_header_key~ : String = "x-miniapp-session",
   endpoints~ : Array[BackendEndpoint],
 ) -> BackendContract {
   @effects.backend_contract(
@@ -2271,9 +2278,9 @@ pub fn backend_contract(
 
 ///|
 pub fn backend_budget(
-  max_endpoints~ : Int,
-  max_streaming~ : Int,
-  max_review_required~ : Int,
+  max_endpoints~ : Int32,
+  max_streaming~ : Int32,
+  max_review_required~ : Int32,
 ) -> BackendBudget {
   @effects.backend_budget(max_endpoints~, max_streaming~, max_review_required~)
 }
@@ -2297,7 +2304,7 @@ pub fn plan_backend_contract_with_budget(
 }
 
 ///|
-pub fn endpoint_effect(endpoint : BackendEndpoint, id? : String = "") -> Effect {
+pub fn endpoint_effect(endpoint : BackendEndpoint, id~ : String = "") -> Effect {
   @effects.endpoint_effect(endpoint, id~)
 }
 
@@ -2433,8 +2440,8 @@ pub fn generic_endpoint(
   id : String,
   path : String,
   http_method : HttpMethod,
-  payload_key? : String = "",
-  response_key? : String = "",
+  payload_key~ : String = "",
+  response_key~ : String = "",
 ) -> BackendEndpoint {
   @effects.generic_endpoint(id, path, http_method, payload_key~, response_key~)
 }
@@ -2448,8 +2455,8 @@ pub fn backend_state_patch(scope : String, state : BackendState) -> Patch {
 pub fn backend_request(
   id~ : String,
   endpoint~ : BackendEndpoint,
-  payload_json? : String = "{}",
-  replay_key? : String = "",
+  payload_json~ : String = "{}",
+  replay_key~ : String = "",
 ) -> BackendRequest {
   @effects.backend_request(id~, endpoint~, payload_json~, replay_key~)
 }
@@ -2478,7 +2485,7 @@ pub fn backend_failure(
 ///|
 pub fn backend_timeout(
   request : BackendRequest,
-  error_message? : String = "request timeout",
+  error_message~ : String = "request timeout",
 ) -> BackendResult {
   @effects.backend_timeout(request, error_message~)
 }
@@ -2486,7 +2493,7 @@ pub fn backend_timeout(
 ///|
 pub fn backend_malformed(
   request : BackendRequest,
-  error_message? : String = "malformed response",
+  error_message~ : String = "malformed response",
 ) -> BackendResult {
   @effects.backend_malformed(request, error_message~)
 }
@@ -2820,7 +2827,7 @@ pub fn generate_tiktok_page(name : String, root : Node) -> MiniappPage {
 ///|
 pub fn generate_miniapp_project(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : Node,
   platform~ : Platform,
 ) -> MiniappProject {
@@ -2830,7 +2837,7 @@ pub fn generate_miniapp_project(
 ///|
 pub fn generate_miniapp_project_with_budget(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : Node,
   platform~ : Platform,
   render_budget~ : RenderBudget,
@@ -2847,7 +2854,7 @@ pub fn generate_miniapp_project_with_budget(
 ///|
 pub fn generate_alipay_project(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : Node,
 ) -> MiniappProject {
   @miniapp.generate_alipay_project(name~, route~, root~)
@@ -2856,7 +2863,7 @@ pub fn generate_alipay_project(
 ///|
 pub fn generate_tiktok_project(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : Node,
 ) -> MiniappProject {
   @miniapp.generate_tiktok_project(name~, route~, root~)
@@ -2891,7 +2898,7 @@ pub fn generate_wechat_page_with_runtime_and_budget(
 ///|
 pub fn generate_wechat_project(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : Node,
 ) -> WechatProject {
   @wechat.generate_project(name~, route~, root~)
@@ -2900,7 +2907,7 @@ pub fn generate_wechat_project(
 ///|
 pub fn generate_wechat_project_with_runtime(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : Node,
   runtime~ : WechatRuntime,
 ) -> WechatProject {
@@ -2910,7 +2917,7 @@ pub fn generate_wechat_project_with_runtime(
 ///|
 pub fn generate_wechat_project_with_runtime_and_budget(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : Node,
   runtime~ : WechatRuntime,
   render_budget~ : RenderBudget,
@@ -2927,7 +2934,7 @@ pub fn generate_wechat_project_with_runtime_and_budget(
 ///|
 pub fn generate_wechat_project_with_runtime_and_backend(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : Node,
   runtime~ : WechatRuntime,
   backend_contract~ : BackendContract,
@@ -2944,7 +2951,7 @@ pub fn generate_wechat_project_with_runtime_and_backend(
 ///|
 pub fn generate_wechat_project_with_runtime_and_budget_and_backend(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : Node,
   runtime~ : WechatRuntime,
   render_budget~ : RenderBudget,
@@ -2965,8 +2972,8 @@ pub fn wechat_project_page(
   name~ : String,
   route~ : String,
   root~ : Node,
-  runtime? : WechatRuntime = @wechat.default_runtime(),
-  render_budget? : RenderBudget = @core.default_render_budget(),
+  runtime~ : WechatRuntime = @wechat.default_runtime(),
+  render_budget~ : RenderBudget = @core.default_render_budget(),
 ) -> WechatProjectPage {
   @wechat.project_page(name~, route~, root~, runtime~, render_budget~)
 }
@@ -2999,9 +3006,9 @@ pub fn default_wechat_runtime() -> WechatRuntime {
 
 ///|
 pub fn wechat_runtime(
-  initial_data_json? : String = "{}",
-  event_patches? : Array[WechatEventPatch] = [],
-  page_methods_js? : String = "",
+  initial_data_json~ : String = "{}",
+  event_patches~ : Array[WechatEventPatch] = [],
+  page_methods_js~ : String = "",
 ) -> WechatRuntime {
   @wechat.runtime(initial_data_json~, event_patches~, page_methods_js~)
 }
@@ -3036,18 +3043,18 @@ pub fn default_wechat_build_budget() -> WechatBuildBudget {
 
 ///|
 pub fn wechat_build_budget(
-  max_pages~ : Int,
-  max_files~ : Int,
-  max_total_bytes~ : Int,
-  max_wxml_bytes~ : Int,
-  max_wxss_bytes~ : Int,
-  max_js_bytes~ : Int,
-  max_initial_data_bytes~ : Int,
-  max_event_patch_bytes~ : Int,
-  max_event_patch_operations~ : Int,
-  max_page_first_screen_bytes~ : Int,
-  max_page_update_payload_bytes~ : Int,
-  max_page_update_operations~ : Int,
+  max_pages~ : Int32,
+  max_files~ : Int32,
+  max_total_bytes~ : Int32,
+  max_wxml_bytes~ : Int32,
+  max_wxss_bytes~ : Int32,
+  max_js_bytes~ : Int32,
+  max_initial_data_bytes~ : Int32,
+  max_event_patch_bytes~ : Int32,
+  max_event_patch_operations~ : Int32,
+  max_page_first_screen_bytes~ : Int32,
+  max_page_update_payload_bytes~ : Int32,
+  max_page_update_operations~ : Int32,
 ) -> WechatBuildBudget {
   @wechat.build_budget(
     max_pages~,
@@ -3099,20 +3106,20 @@ pub fn build_profile_budget_for_profile(name : String) -> BuildProfileBudget {
 
 ///|
 pub fn inspection_budget(
-  max_route_risk_score~ : Int,
-  max_update_payload_bytes~ : Int,
-  max_update_operations~ : Int,
-  max_unwindowed_list_children~ : Int,
-  max_unkeyed_list_children~ : Int,
-  max_duplicate_list_keys~ : Int,
-  max_backend_events~ : Int,
-  max_backend_streams~ : Int,
-  max_backend_reviews~ : Int,
-  max_backend_cancels~ : Int,
-  max_backend_retries~ : Int,
-  max_scene_assets~ : Int,
-  max_scene_remote_assets~ : Int,
-  max_scene_package_bytes~ : Int,
+  max_route_risk_score~ : Int32,
+  max_update_payload_bytes~ : Int32,
+  max_update_operations~ : Int32,
+  max_unwindowed_list_children~ : Int32,
+  max_unkeyed_list_children~ : Int32,
+  max_duplicate_list_keys~ : Int32,
+  max_backend_events~ : Int32,
+  max_backend_streams~ : Int32,
+  max_backend_reviews~ : Int32,
+  max_backend_cancels~ : Int32,
+  max_backend_retries~ : Int32,
+  max_scene_assets~ : Int32,
+  max_scene_remote_assets~ : Int32,
+  max_scene_package_bytes~ : Int32,
 ) -> ProjectInspectionBudget {
   @tooling.inspection_budget(
     max_route_risk_score~,
@@ -3134,23 +3141,23 @@ pub fn inspection_budget(
 
 ///|
 pub fn build_profile_budget(
-  max_route_diagnostic_routes~ : Int,
-  max_route_diagnostics~ : Int,
-  max_unwindowed_list_children~ : Int,
-  max_unkeyed_list_children~ : Int,
-  max_duplicate_list_keys~ : Int,
-  max_communication_unresolved_reviews~ : Int,
-  max_tool_result_missing_acks~ : Int,
-  max_agent_duplicate_stream_chunks~ : Int,
-  max_snapshot_full_replaces~ : Int,
-  max_scene_thread_orphans~ : Int,
-  max_scene_camera_clamped~ : Int,
-  max_scene_surface_fallbacks~ : Int,
-  max_scene_insecure_remote_assets~ : Int,
-  max_scene_unapproved_remote_assets~ : Int,
-  max_scene_deferred_assets~ : Int,
-  max_scene_quality_issues~ : Int,
-  max_degraded_scenes~ : Int,
+  max_route_diagnostic_routes~ : Int32,
+  max_route_diagnostics~ : Int32,
+  max_unwindowed_list_children~ : Int32,
+  max_unkeyed_list_children~ : Int32,
+  max_duplicate_list_keys~ : Int32,
+  max_communication_unresolved_reviews~ : Int32,
+  max_tool_result_missing_acks~ : Int32,
+  max_agent_duplicate_stream_chunks~ : Int32,
+  max_snapshot_full_replaces~ : Int32,
+  max_scene_thread_orphans~ : Int32,
+  max_scene_camera_clamped~ : Int32,
+  max_scene_surface_fallbacks~ : Int32,
+  max_scene_insecure_remote_assets~ : Int32,
+  max_scene_unapproved_remote_assets~ : Int32,
+  max_scene_deferred_assets~ : Int32,
+  max_scene_quality_issues~ : Int32,
+  max_degraded_scenes~ : Int32,
 ) -> BuildProfileBudget {
   @tooling.build_profile_budget(
     max_route_diagnostic_routes~,
@@ -3175,17 +3182,17 @@ pub fn build_profile_budget(
 
 ///|
 pub fn miniapp_inspection_budget(
-  max_pages~ : Int,
-  max_files~ : Int,
-  max_total_bytes~ : Int,
-  max_route_diagnostic_routes~ : Int,
-  max_route_diagnostics~ : Int,
-  max_nodes~ : Int,
-  max_depth~ : Int,
-  max_events~ : Int,
-  max_scene_markers~ : Int,
-  max_scene_regions~ : Int,
-  max_scene_assets~ : Int,
+  max_pages~ : Int32,
+  max_files~ : Int32,
+  max_total_bytes~ : Int32,
+  max_route_diagnostic_routes~ : Int32,
+  max_route_diagnostics~ : Int32,
+  max_nodes~ : Int32,
+  max_depth~ : Int32,
+  max_events~ : Int32,
+  max_scene_markers~ : Int32,
+  max_scene_regions~ : Int32,
+  max_scene_assets~ : Int32,
 ) -> MiniappInspectionBudget {
   @tooling.miniapp_inspection_budget(
     max_pages~,
@@ -3206,7 +3213,7 @@ pub fn miniapp_inspection_budget(
 pub fn gate_project_inspection(
   inspection : ProjectInspection,
   budget : ProjectInspectionBudget,
-  budget_profile? : String = "custom",
+  budget_profile~ : String = "custom",
 ) -> ProjectInspectionGate {
   @tooling.gate_project_inspection(inspection, budget, budget_profile~)
 }
@@ -3224,7 +3231,7 @@ pub fn inspect_miniapp_project(
 pub fn gate_miniapp_inspection(
   inspection : MiniappInspection,
   budget : MiniappInspectionBudget,
-  budget_profile? : String = "custom",
+  budget_profile~ : String = "custom",
 ) -> MiniappInspectionGate {
   @tooling.gate_miniapp_inspection(inspection, budget, budget_profile~)
 }
@@ -3233,7 +3240,7 @@ pub fn gate_miniapp_inspection(
 pub fn gate_build_profile(
   profile : BuildProfile,
   budget : BuildProfileBudget,
-  budget_profile? : String = "custom",
+  budget_profile~ : String = "custom",
 ) -> BuildProfileGate {
   @tooling.gate_build_profile(profile, budget, budget_profile~)
 }
@@ -3333,18 +3340,18 @@ pub fn wechat_project_page_with_runtime(
 pub fn profile_wechat_project(
   project : WechatProject,
   patches : PatchPlan,
-  effect_plans? : Array[EffectPlan] = [],
-  communication_plans? : Array[CommunicationPlan] = [],
-  tool_result_plans? : Array[ToolResultPlan] = [],
-  agent_delta_plans? : Array[AgentDeltaPlan] = [],
-  backend_plans? : Array[BackendPlan] = [],
-  snapshot_plans? : Array[SnapshotDeltaPlan] = [],
-  asset_plans? : Array[SceneAssetPlan] = [],
-  thread_plans? : Array[SceneThreadPlan] = [],
-  camera_plans? : Array[SceneCameraPlan] = [],
-  scene_plans? : Array[SceneRenderPlan] = [],
-  surface_plans? : Array[SceneSurfacePlan] = [],
-  quality_plans? : Array[SceneVisualQualityPlan] = [],
+  effect_plans~ : Array[EffectPlan] = [],
+  communication_plans~ : Array[CommunicationPlan] = [],
+  tool_result_plans~ : Array[ToolResultPlan] = [],
+  agent_delta_plans~ : Array[AgentDeltaPlan] = [],
+  backend_plans~ : Array[BackendPlan] = [],
+  snapshot_plans~ : Array[SnapshotDeltaPlan] = [],
+  asset_plans~ : Array[SceneAssetPlan] = [],
+  thread_plans~ : Array[SceneThreadPlan] = [],
+  camera_plans~ : Array[SceneCameraPlan] = [],
+  scene_plans~ : Array[SceneRenderPlan] = [],
+  surface_plans~ : Array[SceneSurfacePlan] = [],
+  quality_plans~ : Array[SceneVisualQualityPlan] = [],
 ) -> BuildProfile {
   @tooling.profile_wechat_project(
     project,
@@ -3375,12 +3382,12 @@ pub fn ci_plan_step(
 
 ///|
 pub fn ci_plan(
-  target? : String = "wechat",
-  budget_profile? : String = "tight",
-  render_budget_profile? : String = "",
-  examples? : Array[String] = ["agent_map"],
-  snapshot_dir? : String = "_build/bunnia/snapshots",
-  post_build_steps? : Array[CiPlanStep] = [],
+  target~ : String = "wechat",
+  budget_profile~ : String = "tight",
+  render_budget_profile~ : String = "",
+  examples~ : Array[String] = ["agent_map"],
+  snapshot_dir~ : String = "_build/bunnia/snapshots",
+  post_build_steps~ : Array[CiPlanStep] = [],
 ) -> CiPlan {
   @tooling.ci_plan(
     target~,
@@ -3398,13 +3405,13 @@ pub fn ci_plan_shell_script(plan : CiPlan) -> String {
 }
 
 ///|
-pub fn platform_limits(target? : String = "wechat") -> PlatformLimitsReport {
+pub fn platform_limits(target~ : String = "wechat") -> PlatformLimitsReport {
   @tooling.platform_limits(target~)
 }
 
 ///|
 pub fn platform_target_support(
-  target? : String = "wechat",
+  target~ : String = "wechat",
 ) -> PlatformTargetSupport {
   @tooling.platform_target_support(target~)
 }
@@ -3412,7 +3419,7 @@ pub fn platform_target_support(
 ///|
 pub fn platform_target_support_for_adapter(
   adapter : PlatformAdapter,
-  generator_available? : Bool = false,
+  generator_available~ : Bool = false,
 ) -> PlatformTargetSupport {
   @tooling.platform_target_support_for_adapter(adapter, generator_available~)
 }
@@ -3420,7 +3427,7 @@ pub fn platform_target_support_for_adapter(
 ///|
 pub fn platform_limits_for_adapter(
   adapter : PlatformAdapter,
-  generator_available? : Bool = false,
+  generator_available~ : Bool = false,
 ) -> PlatformLimitsReport {
   @tooling.platform_limits_for_adapter(adapter, generator_available~)
 }
@@ -3452,8 +3459,8 @@ pub fn snapshot_wechat_project_with_report(
   project : WechatProject,
   report : WechatBuildReport,
   profile : BuildProfile,
-  budget_profile? : String = "default",
-  render_budget_profile? : String = "default",
+  budget_profile~ : String = "default",
+  render_budget_profile~ : String = "default",
 ) -> GeneratedSnapshot {
   @tooling.snapshot_wechat_project_with_report(
     target~,
@@ -3474,8 +3481,8 @@ pub fn snapshot_miniapp_project(
   inspection : MiniappInspection,
   inspection_gate : MiniappInspectionGate,
   release : MiniappReleaseReadinessReport,
-  budget_profile? : String = "default",
-  render_budget_profile? : String = "default",
+  budget_profile~ : String = "default",
+  render_budget_profile~ : String = "default",
 ) -> GeneratedSnapshot {
   @tooling.snapshot_miniapp_project(
     target~,
@@ -3502,7 +3509,7 @@ pub fn inspect_wechat_project(
 ///|
 pub fn scaffold_project(
   name~ : String,
-  module_name? : String = "",
+  module_name~ : String = "",
 ) -> ScaffoldPlan {
   @tooling.scaffold_project(name~, module_name~)
 }

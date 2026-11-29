@@ -1,7 +1,7 @@
 ///|
 test "tool result plans summarize visible cards" {
-  let plan = plan_tool_result_cards([
-    tool_result_card(
+  let plan = @agent.plan_tool_result_cards([
+    @agent.tool_result_card(
       id="tool-a",
       tool_name="search",
       title="Search result",
@@ -10,7 +10,7 @@ test "tool result plans summarize visible cards" {
       status=WaitingReview,
       acknowledge_message="ack-search",
     ),
-    tool_result_card(
+    @agent.tool_result_card(
       id="tool-b",
       tool_name="route",
       title="Route result",
@@ -33,9 +33,9 @@ test "tool result plans summarize visible cards" {
 
 ///|
 test "tool result plans report budget pressure" {
-  let plan = plan_tool_result_cards_with_budget(
+  let plan = @agent.plan_tool_result_cards_with_budget(
     [
-      tool_result_card(
+      @agent.tool_result_card(
         id="tool-a",
         tool_name="search",
         title="Search result",
@@ -44,7 +44,7 @@ test "tool result plans report budget pressure" {
         status=WaitingReview,
         acknowledge_message="ack-search",
       ),
-      tool_result_card(
+      @agent.tool_result_card(
         id="tool-b",
         tool_name="route",
         title="Route result",
@@ -52,7 +52,7 @@ test "tool result plans report budget pressure" {
         artifact_ref="artifact://route",
         status=WaitingReview,
       ),
-      tool_result_card(
+      @agent.tool_result_card(
         id="tool-c",
         tool_name="runner",
         title="Runner result",
@@ -60,7 +60,7 @@ test "tool result plans report budget pressure" {
         status=Failed,
       ),
     ],
-    tool_result_budget(
+    @agent.tool_result_budget(
       max_visible_count=1,
       max_pending_ack_count=0,
       max_missing_ack_count=0,

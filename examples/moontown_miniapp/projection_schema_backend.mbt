@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownBackendStep {
   id : String
   label : String
@@ -7,9 +8,10 @@ pub struct MiniTownBackendStep {
   path : String
   summary : String
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownBackendCacheState {
   id : String
   label : String
@@ -19,7 +21,7 @@ pub struct MiniTownBackendCacheState {
   target_ref : String
   action_label : String
   action_message : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_backend_step(
@@ -31,7 +33,7 @@ pub fn mini_town_backend_step(
   summary~ : String,
   status~ : String,
 ) -> MiniTownBackendStep {
-  { id, label, endpoint_id, http_method, path, summary, status }
+  { id, label, endpoint_id, http_method, path, summary, status, }
 }
 
 ///|
@@ -42,8 +44,8 @@ pub fn mini_town_backend_cache_state(
   state~ : String,
   summary~ : String,
   target_ref~ : String,
-  action_label? : String = "Open",
-  action_message? : String = "load-town-snapshot",
+  action_label~ : String = "Open",
+  action_message~ : String = "load-town-snapshot",
 ) -> MiniTownBackendCacheState {
   {
     id,

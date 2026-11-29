@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct WechatPage {
   wxml : String
   wxss : String
@@ -7,139 +8,149 @@ pub struct WechatPage {
   plan : @core.RenderPlan
   render_budget : @core.RenderBudget
   scene_assets : Array[WechatSceneAsset]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WechatSceneAsset {
   id : String
   kind : String
   src : String
   source_path : String
   remote : Bool
-  estimated_bytes : Int
-} derive(Debug, Eq)
+  estimated_bytes : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WechatEventPatch {
   message : String
   patches : Array[@core.Patch]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WechatRuntime {
   initial_data_json : String
   event_patches : Array[WechatEventPatch]
   page_methods_js : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WechatProjectPage {
   name : String
   route : String
   page : WechatPage
   runtime : WechatRuntime
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WechatFile {
   path : String
   content : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WechatManifestFile {
   path : String
   kind : String
   route : String
-  bytes : Int
-} derive(Debug, Eq)
+  bytes : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WechatManifestSceneAsset {
   route : String
   id : String
   kind : String
   src : String
   remote : Bool
-  estimated_bytes : Int
-} derive(Debug, Eq)
+  estimated_bytes : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WechatManifestPage {
   name : String
   route : String
-  node_count : Int
-  depth : Int
-  windowed_list_count : Int
-  list_total_count : Int
-  list_visible_count : Int
-  unwindowed_list_child_count : Int
-  unkeyed_list_child_count : Int
-  duplicate_list_key_count : Int
-  component_count : Int
-  event_count : Int
-  backend_event_count : Int
-  backend_stream_count : Int
-  backend_review_count : Int
-  backend_cancel_count : Int
-  backend_retry_count : Int
-  scene_count : Int
-  scene_marker_count : Int
-  scene_visible_marker_count : Int
-  scene_region_count : Int
-  scene_visible_region_count : Int
-  scene_asset_count : Int
+  node_count : Int32
+  depth : Int32
+  windowed_list_count : Int32
+  list_total_count : Int32
+  list_visible_count : Int32
+  unwindowed_list_child_count : Int32
+  unkeyed_list_child_count : Int32
+  duplicate_list_key_count : Int32
+  component_count : Int32
+  event_count : Int32
+  backend_event_count : Int32
+  backend_stream_count : Int32
+  backend_review_count : Int32
+  backend_cancel_count : Int32
+  backend_retry_count : Int32
+  scene_count : Int32
+  scene_marker_count : Int32
+  scene_visible_marker_count : Int32
+  scene_region_count : Int32
+  scene_visible_region_count : Int32
+  scene_asset_count : Int32
   scene_assets : Array[WechatManifestSceneAsset]
-  scene_package_bytes : Int
-  scene_remote_asset_count : Int
-  degraded_scene_count : Int
-  missing_event_patch_count : Int
-  orphan_event_patch_count : Int
-  initial_data_bytes : Int
-  event_patch_bytes : Int
-  event_patch_operation_count : Int
-  first_screen_bytes : Int
-  update_payload_bytes : Int
-  update_operation_count : Int
-  file_bytes : Int
+  scene_package_bytes : Int32
+  scene_remote_asset_count : Int32
+  degraded_scene_count : Int32
+  missing_event_patch_count : Int32
+  orphan_event_patch_count : Int32
+  initial_data_bytes : Int32
+  event_patch_bytes : Int32
+  event_patch_operation_count : Int32
+  first_screen_bytes : Int32
+  update_payload_bytes : Int32
+  update_operation_count : Int32
+  file_bytes : Int32
   render_budget : @core.RenderBudget
   render_diagnostics : Array[String]
   diagnostics : Array[String]
-  diagnostic_count : Int
+  diagnostic_count : Int32
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WechatProjectManifest {
   name : String
   entry_route : String
-  page_count : Int
-  app_file_count : Int
-  app_total_bytes : Int
-  scene_asset_count : Int
-  scene_remote_asset_count : Int
-  scene_package_bytes : Int
-  diagnostic_route_count : Int
-  diagnostic_count : Int
+  page_count : Int32
+  app_file_count : Int32
+  app_total_bytes : Int32
+  scene_asset_count : Int32
+  scene_remote_asset_count : Int32
+  scene_package_bytes : Int32
+  diagnostic_route_count : Int32
+  diagnostic_count : Int32
   pages : Array[WechatManifestPage]
   files : Array[WechatManifestFile]
   scene_assets : Array[WechatManifestSceneAsset]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct WechatProject {
   name : String
   route : String
   page : WechatPage
   pages : Array[WechatProjectPage]
-  page_count : Int
+  page_count : Int32
   manifest : WechatProjectManifest
   files : Array[WechatFile]
-  total_bytes : Int
+  total_bytes : Int32
   report : WechatBuildReport
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn project_with_report(
@@ -231,7 +242,7 @@ fn generate_project_page_with_runtime(
 ///|
 pub fn generate_project(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : @core.Node,
 ) -> WechatProject {
   generate_project_with_runtime_and_budget(
@@ -246,7 +257,7 @@ pub fn generate_project(
 ///|
 pub fn generate_project_with_runtime(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : @core.Node,
   runtime~ : WechatRuntime,
 ) -> WechatProject {
@@ -262,7 +273,7 @@ pub fn generate_project_with_runtime(
 ///|
 pub fn generate_project_with_runtime_and_budget(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : @core.Node,
   runtime~ : WechatRuntime,
   render_budget~ : @core.RenderBudget,
@@ -275,7 +286,7 @@ pub fn generate_project_with_runtime_and_budget(
 ///|
 pub fn generate_project_with_runtime_and_backend(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : @core.Node,
   runtime~ : WechatRuntime,
   backend_contract~ : @effects.BackendContract,
@@ -293,7 +304,7 @@ pub fn generate_project_with_runtime_and_backend(
 ///|
 pub fn generate_project_with_runtime_and_budget_and_backend(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : @core.Node,
   runtime~ : WechatRuntime,
   render_budget~ : @core.RenderBudget,
@@ -311,8 +322,8 @@ pub fn project_page(
   name~ : String,
   route~ : String,
   root~ : @core.Node,
-  runtime? : WechatRuntime = default_runtime(),
-  render_budget? : @core.RenderBudget = @core.default_render_budget(),
+  runtime~ : WechatRuntime = default_runtime(),
+  render_budget~ : @core.RenderBudget = @core.default_render_budget(),
 ) -> WechatProjectPage {
   {
     name,
@@ -423,7 +434,7 @@ fn generate_project_from_pages_internal(
 
 ///|
 fn project_app_wxss(shared_wxss : Array[String]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string(compact_wxss(default_wxss()))
   for wxss in shared_wxss {
     out.write_string(wxss)
@@ -475,7 +486,7 @@ fn longest_shared_project_wxss_prefix(
 fn project_wxss_prefix_occurrence_count(
   pages : Array[WechatProjectPage],
   prefix : String,
-) -> Int {
+) -> Int32 {
   if prefix == "" {
     return 0
   }
@@ -507,7 +518,7 @@ fn shared_css_rule_prefix(left : String, right : String) -> String {
   if rule_end == 0 {
     ""
   } else {
-    left.sub(start=0, end=rule_end).to_owned()
+    left.exact_view(start=0, end=rule_end).to_owned()
   }
 }
 
@@ -527,7 +538,7 @@ fn project_unique_wxss(wxss : String, shared : Array[String]) -> String {
   if shared_prefix == "" {
     wxss
   } else {
-    wxss.sub(start=shared_prefix.length(), end=wxss.length()).to_owned()
+    wxss.exact_view(start=shared_prefix.length(), end=wxss.length()).to_owned()
   }
 }
 
@@ -535,7 +546,7 @@ fn project_unique_wxss(wxss : String, shared : Array[String]) -> String {
 fn project_wxss_occurrence_count(
   pages : Array[WechatProjectPage],
   wxss : String,
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for item in pages {
     if compact_wxss(item.page.wxss) == wxss {
@@ -636,9 +647,9 @@ pub fn default_runtime() -> WechatRuntime {
 
 ///|
 pub fn runtime(
-  initial_data_json? : String = "{}",
-  event_patches? : Array[WechatEventPatch] = [],
-  page_methods_js? : String = "",
+  initial_data_json~ : String = "{}",
+  event_patches~ : Array[WechatEventPatch] = [],
+  page_methods_js~ : String = "",
 ) -> WechatRuntime {
   { initial_data_json, event_patches, page_methods_js, }
 }
@@ -825,7 +836,7 @@ fn scene_asset_should_be_packaged(asset : WechatSceneAsset) -> Bool {
 ///|
 fn scene_asset_file_path(src : String) -> String {
   if src.has_prefix("/") {
-    src.sub(start=1, end=src.length()).to_owned()
+    src.exact_view(start=1, end=src.length()).to_owned()
   } else {
     src
   }
@@ -850,7 +861,7 @@ fn packaged_scene_asset_png_base64() -> String {
 fn materialized_file_bytes(
   file : WechatFile,
   pages : Array[WechatProjectPage],
-) -> Int {
+) -> Int32 {
   if file.content.has_prefix("copy-file:") {
     for page in pages {
       for asset in page.page.scene_assets {
@@ -867,7 +878,7 @@ fn materialized_file_bytes(
 fn total_file_bytes(
   files : Array[WechatFile],
   pages : Array[WechatProjectPage],
-) -> Int {
+) -> Int32 {
   let mut total = 0
   for item in files {
     total += materialized_file_bytes(item, pages)
@@ -1024,7 +1035,7 @@ fn manifest_scene_assets(
 ///|
 fn manifest_remote_scene_asset_count(
   items : Array[WechatManifestSceneAsset],
-) -> Int {
+) -> Int32 {
   let mut total = 0
   for item in items {
     if item.remote {
@@ -1035,7 +1046,9 @@ fn manifest_remote_scene_asset_count(
 }
 
 ///|
-fn manifest_scene_package_bytes(items : Array[WechatManifestSceneAsset]) -> Int {
+fn manifest_scene_package_bytes(
+  items : Array[WechatManifestSceneAsset],
+) -> Int32 {
   let mut total = 0
   for item in items {
     if !item.remote {
@@ -1055,7 +1068,7 @@ fn route_manifest_status(diagnostics : Array[String]) -> String {
 }
 
 ///|
-fn manifest_diagnostic_route_count(pages : Array[WechatManifestPage]) -> Int {
+fn manifest_diagnostic_route_count(pages : Array[WechatManifestPage]) -> Int32 {
   let mut total = 0
   for page in pages {
     if page.diagnostic_count > 0 {
@@ -1066,7 +1079,7 @@ fn manifest_diagnostic_route_count(pages : Array[WechatManifestPage]) -> Int {
 }
 
 ///|
-fn manifest_diagnostic_count(pages : Array[WechatManifestPage]) -> Int {
+fn manifest_diagnostic_count(pages : Array[WechatManifestPage]) -> Int32 {
   let mut total = 0
   for page in pages {
     total += page.diagnostic_count
@@ -1118,11 +1131,11 @@ fn manifest_file_route(path : String) -> String {
 
 ///|
 fn trim_suffix(value : String, suffix : String) -> String {
-  value.sub(start=0, end=value.length() - suffix.length()).to_owned()
+  value.exact_view(start=0, end=value.length() - suffix.length()).to_owned()
 }
 
 ///|
-fn route_file_bytes(route : String, files : Array[WechatFile]) -> Int {
+fn route_file_bytes(route : String, files : Array[WechatFile]) -> Int32 {
   let mut total = 0
   for file in files {
     if manifest_file_route(file.path) == route {
@@ -1133,7 +1146,7 @@ fn route_file_bytes(route : String, files : Array[WechatFile]) -> Int {
 }
 
 ///|
-fn page_event_patch_bytes(page : WechatProjectPage) -> Int {
+fn page_event_patch_bytes(page : WechatProjectPage) -> Int32 {
   let mut total = 0
   for item in page.runtime.event_patches {
     if page.page.plan.event_messages.contains(item.message) {
@@ -1147,12 +1160,12 @@ fn page_event_patch_bytes(page : WechatProjectPage) -> Int {
 }
 
 ///|
-fn page_event_patch_operation_count(page : WechatProjectPage) -> Int {
+fn page_event_patch_operation_count(page : WechatProjectPage) -> Int32 {
   page_update_operation_count(page)
 }
 
 ///|
-fn page_update_operation_count(page : WechatProjectPage) -> Int {
+fn page_update_operation_count(page : WechatProjectPage) -> Int32 {
   let mut total = 0
   for item in page.runtime.event_patches {
     if page.page.plan.event_messages.contains(item.message) {
@@ -1163,7 +1176,7 @@ fn page_update_operation_count(page : WechatProjectPage) -> Int {
 }
 
 ///|
-fn page_missing_event_patch_count(page : WechatProjectPage) -> Int {
+fn page_missing_event_patch_count(page : WechatProjectPage) -> Int32 {
   let mut total = 0
   for message in page.page.plan.event_messages {
     if !page_runtime_has_patch(page.runtime, message) {
@@ -1174,7 +1187,7 @@ fn page_missing_event_patch_count(page : WechatProjectPage) -> Int {
 }
 
 ///|
-fn page_orphan_event_patch_count(page : WechatProjectPage) -> Int {
+fn page_orphan_event_patch_count(page : WechatProjectPage) -> Int32 {
   let mut total = 0
   for patch in page.runtime.event_patches {
     if !page.page.plan.event_messages.contains(patch.message) {
@@ -1224,7 +1237,7 @@ fn page_manifest_diagnostics(page : WechatProjectPage) -> Array[String] {
 fn page_backend_pressure(
   page : WechatProjectPage,
   contract : @effects.BackendContract?,
-) -> (Int, Int, Int, Int, Int) {
+) -> (Int32, Int32, Int32, Int32, Int32) {
   match contract {
     Some(value) => {
       let mut event_count = 0
@@ -1276,7 +1289,7 @@ fn manifest_json(input : WechatProjectManifest) -> String {
 
 ///|
 fn manifest_pages_json(items : Array[WechatManifestPage]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("[")
   for i in 0..<items.length() {
     if i > 0 {
@@ -1339,7 +1352,7 @@ fn manifest_page_json(item : WechatManifestPage) -> String {
 fn manifest_scene_assets_json(
   items : Array[WechatManifestSceneAsset],
 ) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("[")
   for i in 0..<items.length() {
     if i > 0 {
@@ -1380,7 +1393,7 @@ fn render_budget_json(input : @core.RenderBudget) -> String {
 
 ///|
 fn strings_json(items : Array[String]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("[")
   for i in 0..<items.length() {
     if i > 0 {
@@ -1396,7 +1409,7 @@ fn strings_json(items : Array[String]) -> String {
 
 ///|
 fn manifest_files_json(items : Array[WechatManifestFile]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("[")
   for i in 0..<items.length() {
     if i > 0 {
@@ -1432,7 +1445,7 @@ fn app_json(pages : Array[WechatProjectPage]) -> String {
 
 ///|
 fn page_routes_json(pages : Array[WechatProjectPage]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("[")
   for i in 0..<pages.length() {
     if i > 0 {
@@ -1471,7 +1484,7 @@ fn sitemap_json() -> String {
 
 ///|
 fn compact_wxss(input : String) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   for i in 0..<input.length() {
     let ch = input[i]
     if is_css_space(ch) {
@@ -1481,14 +1494,14 @@ fn compact_wxss(input : String) -> String {
     } else if ch.to_int() == 59 && next_non_css_space_is(input, i + 1, 125) {
       ()
     } else {
-      out.write_string(input.sub(start=i, end=i + 1).to_owned())
+      out.write_string(input.exact_view(start=i, end=i + 1).to_owned())
     }
   }
   out.to_string()
 }
 
 ///|
-fn should_keep_css_space(input : String, i : Int) -> Bool {
+fn should_keep_css_space(input : String, i : Int32) -> Bool {
   let prev = previous_non_css_space(input, i)
   let next = next_non_css_space(input, i + 1)
   prev != "" &&
@@ -1498,28 +1511,32 @@ fn should_keep_css_space(input : String, i : Int) -> Bool {
 }
 
 ///|
-fn previous_non_css_space(input : String, i : Int) -> String {
+fn previous_non_css_space(input : String, i : Int32) -> String {
   for offset in 1..<=i {
     let idx = i - offset
     if !is_css_space(input[idx]) {
-      return input.sub(start=idx, end=idx + 1).to_owned()
+      return input.exact_view(start=idx, end=idx + 1).to_owned()
     }
   }
   ""
 }
 
 ///|
-fn next_non_css_space(input : String, start : Int) -> String {
+fn next_non_css_space(input : String, start : Int32) -> String {
   for i in start..<input.length() {
     if !is_css_space(input[i]) {
-      return input.sub(start=i, end=i + 1).to_owned()
+      return input.exact_view(start=i, end=i + 1).to_owned()
     }
   }
   ""
 }
 
 ///|
-fn next_non_css_space_is(input : String, start : Int, expected : Int) -> Bool {
+fn next_non_css_space_is(
+  input : String,
+  start : Int32,
+  expected : Int32,
+) -> Bool {
   for i in start..<input.length() {
     if !is_css_space(input[i]) {
       return input[i].to_int() == expected
@@ -1549,7 +1566,7 @@ fn css_space_optional_around(ch : UInt16) -> Bool {
 
 ///|
 fn patches_to_operations(patches : Array[@core.Patch]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("[")
   for i in 0..<patches.length() {
     let item = patches[i]
@@ -1597,7 +1614,7 @@ fn collect_scene_assets_into(
 }
 
 ///|
-fn attr_int_value(attrs : Array[@core.Attr], name : String) -> Int {
+fn attr_int_value(attrs : Array[@core.Attr], name : String) -> Int32 {
   let value = attr_value(attrs, name)
   if value == "" {
     0
@@ -1663,7 +1680,7 @@ fn render_children(
   children : Array[@core.Node],
   adapter : @core.PlatformAdapter,
 ) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   for child in children {
     out.write_string(render_node(child, adapter))
   }
@@ -1672,7 +1689,7 @@ fn render_children(
 
 ///|
 fn render_attrs(root : @core.Node, adapter : @core.PlatformAdapter) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   for attr in root.attrs {
     out.write_string(
       " \{attr.name}=\"\{escape_wxml_attr(wechat_attr_value(attr))}\"",
@@ -1700,7 +1717,7 @@ fn compact_inline_style(value : String) -> String {
   let compact = compact_wxss(value)
   let length = compact.length()
   if length > 0 && compact[length - 1].to_int() == 59 {
-    compact.sub(start=0, end=length - 1).to_owned()
+    compact.exact_view(start=0, end=length - 1).to_owned()
   } else {
     compact
   }
@@ -1920,7 +1937,7 @@ fn route_basename(route : String) -> String {
       start = i + 1
     }
   }
-  route.sub(start~, end=route.length()).to_owned()
+  route.exact_view(start~, end=route.length()).to_owned()
 }
 
 ///|
@@ -1929,7 +1946,7 @@ fn runtime_require_path(route : String) -> String {
   if depth == 0 {
     "./bunnia.runtime.js"
   } else {
-    let out = StringBuilder::new()
+    let out = StringBuilder::StringBuilder()
     for _ in 0..<depth {
       out.write_string("../")
     }
@@ -1944,7 +1961,7 @@ fn backend_require_path(route : String) -> String {
   if depth == 0 {
     "./bunnia.backend.js"
   } else {
-    let out = StringBuilder::new()
+    let out = StringBuilder::StringBuilder()
     for _ in 0..<depth {
       out.write_string("../")
     }
@@ -1954,7 +1971,7 @@ fn backend_require_path(route : String) -> String {
 }
 
 ///|
-fn route_slash_count(route : String) -> Int {
+fn route_slash_count(route : String) -> Int32 {
   let mut count = 0
   for i in 0..<route.length() {
     if route[i] == '/' {
@@ -1969,7 +1986,7 @@ fn event_patches_object(
   items : Array[WechatEventPatch],
   plan : @core.RenderPlan,
 ) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("{")
   let mut emitted = 0
   for item in items {
@@ -1993,7 +2010,7 @@ fn backend_event_object(
   contract : @effects.BackendContract,
   plan : @core.RenderPlan,
 ) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("{")
   let mut emitted = 0
   for endpoint in contract.endpoints {
@@ -2028,7 +2045,7 @@ fn backend_contract_object(contract : @effects.BackendContract) -> String {
 
 ///|
 fn backend_endpoints_object(items : Array[@effects.BackendEndpoint]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("{")
   for i in 0..<items.length() {
     let item = items[i]
@@ -2155,7 +2172,7 @@ fn escape_wxml_attr(value : String) -> String {
 /// Escape only the literal segments; expression operators must reach the WXML
 /// compiler unchanged.
 fn escape_wxml_text(value : String) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   let mut rest = value
   while !rest.is_empty() {
     match rest.find("{{") {
@@ -2164,8 +2181,10 @@ fn escape_wxml_text(value : String) -> String {
         rest = ""
       }
       Some(start) => {
-        out.write_string(escape_xml(rest.sub(start=0, end=start).to_owned()))
-        let binding = rest.sub(start~, end=rest.length()).to_owned()
+        out.write_string(
+          escape_xml(rest.exact_view(start=0, end=start).to_owned()),
+        )
+        let binding = rest.exact_view(start~, end=rest.length()).to_owned()
         match binding.find("}}") {
           None => {
             out.write_string(escape_xml(binding))
@@ -2173,9 +2192,11 @@ fn escape_wxml_text(value : String) -> String {
           }
           Some(close) => {
             let binding_end = close + 2
-            out.write_string(binding.sub(start=0, end=binding_end).to_owned())
+            out.write_string(
+              binding.exact_view(start=0, end=binding_end).to_owned(),
+            )
             rest = binding
-              .sub(start=binding_end, end=binding.length())
+              .exact_view(start=binding_end, end=binding.length())
               .to_owned()
           }
         }

@@ -1,8 +1,9 @@
 ///|
+#derive(Debug, Eq)
 pub struct Attr {
   name : String
   value : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for Attr with fn output(self : Attr, logger : &Logger) -> Unit {
@@ -10,10 +11,11 @@ pub impl Show for Attr with fn output(self : Attr, logger : &Logger) -> Unit {
 }
 
 ///|
+#derive(Debug, Eq)
 pub struct EventBinding {
   event : String
   message : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for EventBinding with fn output(
@@ -24,6 +26,7 @@ pub impl Show for EventBinding with fn output(
 }
 
 ///|
+#derive(Debug, Eq)
 pub struct Node {
   kind : String
   key : String
@@ -31,9 +34,9 @@ pub struct Node {
   events : Array[EventBinding]
   children : Array[Node]
   text : String
-  list_total_count : Int
-  list_visible_count : Int
-} derive(Debug, Eq)
+  list_total_count : Int32
+  list_visible_count : Int32
+}
 
 ///|
 pub impl Show for Node with fn output(self : Node, logger : &Logger) -> Unit {
@@ -44,7 +47,7 @@ pub impl Show for Node with fn output(self : Node, logger : &Logger) -> Unit {
 
 ///|
 pub fn attr(name : String, value : String) -> Attr {
-  { name, value }
+  { name, value, }
 }
 
 ///|
@@ -64,7 +67,7 @@ pub fn data(name : String, value : String) -> Attr {
 
 ///|
 pub fn event(event : String, message : String) -> EventBinding {
-  { event, message }
+  { event, message, }
 }
 
 ///|
@@ -75,13 +78,13 @@ pub fn tap(message : String) -> EventBinding {
 ///|
 pub fn node(
   kind~ : String,
-  key? : String = "",
-  attrs? : Array[Attr] = [],
-  events? : Array[EventBinding] = [],
-  children? : Array[Node] = [],
-  text? : String = "",
-  list_total_count? : Int = 0,
-  list_visible_count? : Int = 0,
+  key~ : String = "",
+  attrs~ : Array[Attr] = [],
+  events~ : Array[EventBinding] = [],
+  children~ : Array[Node] = [],
+  text~ : String = "",
+  list_total_count~ : Int32 = 0,
+  list_visible_count~ : Int32 = 0,
 ) -> Node {
   {
     kind,
@@ -137,8 +140,8 @@ pub fn text(value : String) -> Node {
 ///|
 pub fn input(
   name~ : String,
-  value? : String = "",
-  input_message? : String = "",
+  value~ : String = "",
+  input_message~ : String = "",
 ) -> Node {
   let events = if input_message == "" {
     []
@@ -165,8 +168,8 @@ pub fn[Item] list(items : Array[Item], render : (Item) -> Node) -> Node {
 ///|
 pub fn[Item] windowed_list(
   items : Array[Item],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
   render~ : (Item) -> Node,
 ) -> Node {
   let children : Array[Node] = []
@@ -222,7 +225,7 @@ pub fn custom(
 }
 
 ///|
-pub fn node_count(root : Node) -> Int {
+pub fn node_count(root : Node) -> Int32 {
   let mut count = 1
   for child in root.children {
     count += node_count(child)
@@ -231,7 +234,7 @@ pub fn node_count(root : Node) -> Int {
 }
 
 ///|
-pub fn max_depth(root : Node) -> Int {
+pub fn max_depth(root : Node) -> Int32 {
   let mut depth = 1
   for child in root.children {
     let child_depth = max_depth(child) + 1

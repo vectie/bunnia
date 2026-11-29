@@ -11,7 +11,7 @@ import {
 }
 
 // Values
-pub fn civic_building(id~ : String, name~ : String, status~ : String, summary~ : String, x~ : Int, y~ : Int, asset_ref? : String) -> CivicBuilding
+pub fn civic_building(id~ : String, name~ : String, status~ : String, summary~ : String, x~ : Int32, y~ : Int32, asset_ref? : String) -> CivicBuilding
 
 pub fn dashboard_metric(id~ : String, label~ : String, value~ : String, status~ : String) -> DashboardMetric
 
@@ -49,9 +49,9 @@ pub fn demo_wechat_project() -> @wechat.WechatProject
 
 pub fn demo_wechat_project_with_render_budget(@core.RenderBudget) -> @wechat.WechatProject
 
-pub fn large_projection(Int) -> WenyuProjection
+pub fn large_projection(Int32) -> WenyuProjection
 
-pub fn large_scene_render_plan(Int) -> @scene.SceneRenderPlan
+pub fn large_scene_render_plan(Int32) -> @scene.SceneRenderPlan
 
 pub fn migration_notes() -> Array[String]
 
@@ -62,23 +62,26 @@ pub fn wenyu_projection(id~ : String, title~ : String, status~ : String, selecte
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct CivicBuilding {
   id : String
   name : String
   status : String
   summary : String
-  x : Int
-  y : Int
+  x : Int32
+  y : Int32
   asset_ref : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct DashboardMetric {
   id : String
   label : String
   value : String
   status : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WenyuProjection {
   id : String
   title : String
@@ -86,9 +89,8 @@ pub struct WenyuProjection {
   selected_building : String
   buildings : Array[CivicBuilding]
   metrics : Array[DashboardMetric]
-} derive(Eq, @debug.Debug)
+}
 
 // Type aliases
 
 // Traits
-

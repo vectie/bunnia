@@ -1,11 +1,13 @@
 ///|
 fn tab_page(
-  projection : MiniTownProjection,
+  projection : @moontown_miniapp.MiniTownProjection,
   tab_id : String,
 ) -> @bunnia.WechatPage {
   @bunnia.generate_wechat_page(
     "Moontown Miniapp",
-    mini_town_view(switch_tab(projection, tab_id)),
+    @moontown_miniapp.mini_town_view(
+      @moontown_miniapp.switch_tab(projection, tab_id),
+    ),
   )
 }
 
@@ -219,7 +221,7 @@ fn ordinary_pages_scope_route_wxss(files : Array[@bunnia.WechatFile]) -> Bool {
 
 ///|
 fn ordinary_wxss_bundle(files : Array[@bunnia.WechatFile]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   for
     path in [
       "app.wxss", "pages/moontown/index.wxss", "pages/moontown/home.wxss", "pages/moontown/discover.wxss",
@@ -255,7 +257,7 @@ fn backend_contract_contains(
 }
 
 ///|
-fn string_occurrence_count(text : String, needle : String) -> Int {
+fn string_occurrence_count(text : String, needle : String) -> Int32 {
   if needle == "" {
     0
   } else {
@@ -267,12 +269,14 @@ fn string_occurrence_count(text : String, needle : String) -> Int {
 fn string_occurrence_count_from(
   rest : String,
   needle : String,
-  count : Int,
-) -> Int {
+  count : Int32,
+) -> Int32 {
   match rest.find(needle) {
     Some(index) =>
       string_occurrence_count_from(
-        rest.sub(start=index + needle.length(), end=rest.length()).to_owned(),
+        rest
+        .exact_view(start=index + needle.length(), end=rest.length())
+        .to_owned(),
         needle,
         count + 1,
       )

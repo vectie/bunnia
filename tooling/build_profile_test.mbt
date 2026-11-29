@@ -30,7 +30,7 @@ test "build profile includes route initial-data render-budget diagnostics" {
       max_initial_data_bytes=8,
     ),
   )
-  let profile = profile_wechat_project(project, @core.plan_patches([]))
+  let profile = @tooling.profile_wechat_project(project, @core.plan_patches([]))
   assert_eq(profile.route_diagnostic_route_count, 1)
   assert_eq(profile.route_diagnostic_count, 1)
   assert_true(
@@ -57,7 +57,7 @@ test "build profile derives route diagnostics from manifest pages once" {
       max_initial_data_bytes=8,
     ),
   )
-  let profile = profile_wechat_project(project, @core.plan_patches([]))
+  let profile = @tooling.profile_wechat_project(project, @core.plan_patches([]))
   let render_diagnostic = "render:\{route}:event-count-over-budget:1/0"
   let missing_patch_diagnostic = "wechat:wechat-event-without-patch:\{route}:open"
   let orphan_patch_diagnostic = "wechat:wechat-patch-without-event:\{route}:close"
@@ -98,13 +98,13 @@ test "build profile gates repeated list identity pressure" {
       }),
     ]),
   )
-  let profile = profile_wechat_project(project, @core.plan_patches([]))
+  let profile = @tooling.profile_wechat_project(project, @core.plan_patches([]))
   assert_eq(profile.unwindowed_list_child_count, 4)
   assert_eq(profile.unkeyed_list_child_count, 2)
   assert_eq(profile.duplicate_list_key_count, 1)
-  let relaxed = gate_build_profile(
+  let relaxed = @tooling.gate_build_profile(
     profile,
-    build_profile_budget(
+    @tooling.build_profile_budget(
       max_route_diagnostic_routes=1,
       max_route_diagnostics=profile.route_diagnostic_count,
       max_unwindowed_list_children=4,
@@ -125,9 +125,9 @@ test "build profile gates repeated list identity pressure" {
     ),
     budget_profile="list-relaxed",
   )
-  let strict = gate_build_profile(
+  let strict = @tooling.gate_build_profile(
     profile,
-    build_profile_budget_for_profile("tight"),
+    @tooling.build_profile_budget_for_profile("tight"),
     budget_profile="tight",
   )
   assert_eq(relaxed.diagnostics.length(), 0)
@@ -166,7 +166,7 @@ test "build profile reports generated scene asset references from manifests" {
       ]),
     ]),
   )
-  let profile = profile_wechat_project(project, @core.plan_patches([]))
+  let profile = @tooling.profile_wechat_project(project, @core.plan_patches([]))
   assert_eq(profile.scene_asset_count, 0)
   assert_eq(profile.scene_remote_asset_count, 0)
   assert_eq(profile.generated_scene_asset_count, 2)
@@ -229,7 +229,7 @@ test "build profile aggregates normal project signals" {
     scene_input,
     @scene.scene_camera(scene_id="map", x=0, y=0, width=320, height=240),
   )
-  let profile = profile_wechat_project(
+  let profile = @tooling.profile_wechat_project(
     project,
     patches,
     communication_plans=[
@@ -531,7 +531,7 @@ test "build profile prefixes diagnostics by budget source" {
       min_viewport_height=64,
     ),
   )
-  let profile = profile_wechat_project(
+  let profile = @tooling.profile_wechat_project(
     project,
     patches,
     effect_plans=[
@@ -812,9 +812,9 @@ test "build profile prefixes diagnostics by budget source" {
   assert_eq(profile.scene_deferred_asset_count, 1)
   assert_true(profile.scene_quality_issue_count > 0)
   assert_eq(profile.degraded_scene_count, 1)
-  let relaxed_gate = gate_build_profile(
+  let relaxed_gate = @tooling.gate_build_profile(
     profile,
-    build_profile_budget(
+    @tooling.build_profile_budget(
       max_route_diagnostic_routes=1,
       max_route_diagnostics=profile.route_diagnostic_count,
       max_unwindowed_list_children=profile.unwindowed_list_child_count,
@@ -835,9 +835,9 @@ test "build profile prefixes diagnostics by budget source" {
     ),
     budget_profile="relaxed",
   )
-  let strict_gate = gate_build_profile(
+  let strict_gate = @tooling.gate_build_profile(
     profile,
-    build_profile_budget_for_profile("tight"),
+    @tooling.build_profile_budget_for_profile("tight"),
     budget_profile="tight",
   )
   assert_eq(relaxed_gate.diagnostics.length(), 0)
@@ -856,9 +856,9 @@ test "build profile prefixes diagnostics by budget source" {
     relaxed_gate.summary.contains("max_scene_unapproved_remote_assets=1"),
   )
   assert_true(relaxed_gate.summary.contains("max_scene_deferred_assets=1"))
-  let agent_workflow_gate = gate_build_profile(
+  let agent_workflow_gate = @tooling.gate_build_profile(
     profile,
-    build_profile_budget(
+    @tooling.build_profile_budget(
       max_route_diagnostic_routes=1,
       max_route_diagnostics=profile.route_diagnostic_count,
       max_unwindowed_list_children=profile.unwindowed_list_child_count,
@@ -964,7 +964,7 @@ fn fixture_root() -> @core.Node {
 }
 
 ///|
-fn large_fixture_root(count : Int) -> @core.Node {
+fn large_fixture_root(count : Int32) -> @core.Node {
   let buttons : Array[@core.Node] = []
   for i in 0..<count {
     buttons.push(@core.button("Open \{i}", "open-\{i}"))
@@ -983,7 +983,7 @@ fn contains_prefix(items : Array[String], prefix : String) -> Bool {
 }
 
 ///|
-fn count_occurrence(items : Array[String], expected : String) -> Int {
+fn count_occurrence(items : Array[String], expected : String) -> Int32 {
   let mut count = 0
   for item in items {
     if item == expected {
@@ -994,7 +994,7 @@ fn count_occurrence(items : Array[String], expected : String) -> Int {
 }
 
 ///|
-fn count_prefix(items : Array[String], prefix : String) -> Int {
+fn count_prefix(items : Array[String], prefix : String) -> Int32 {
   let mut count = 0
   for item in items {
     if item.has_prefix(prefix) {

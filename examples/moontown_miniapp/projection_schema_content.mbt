@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownBuilding {
   id : String
   title : String
@@ -7,13 +8,14 @@ pub struct MiniTownBuilding {
   owner_id : String
   summary : String
   tags : Array[String]
-  x : Int
-  y : Int
+  x : Int32
+  y : Int32
   status : String
   asset_ref : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownBook {
   id : String
   building_id : String
@@ -21,10 +23,10 @@ pub struct MiniTownBook {
   owner_id : String
   visibility : String
   summary : String
-  accepted_memory_count : Int
-  pending_review_count : Int
+  accepted_memory_count : Int32
+  pending_review_count : Int32
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_building(
@@ -35,10 +37,10 @@ pub fn mini_town_building(
   owner_id~ : String,
   summary~ : String,
   tags~ : Array[String],
-  x~ : Int,
-  y~ : Int,
+  x~ : Int32,
+  y~ : Int32,
   status~ : String,
-  asset_ref? : String = "moontown-wenyu-energy-valley-20260727",
+  asset_ref~ : String = "moontown-wenyu-energy-valley-20260727",
 ) -> MiniTownBuilding {
   {
     id,
@@ -63,8 +65,8 @@ pub fn mini_town_book(
   owner_id~ : String,
   visibility~ : String,
   summary~ : String,
-  accepted_memory_count~ : Int,
-  pending_review_count~ : Int,
+  accepted_memory_count~ : Int32,
+  pending_review_count~ : Int32,
   status~ : String,
 ) -> MiniTownBook {
   {

@@ -16,7 +16,7 @@ fn district_action_message(district : MiniTownDistrict) -> String {
 fn district_target_tab(district : MiniTownDistrict) -> String {
   if district.action_message.has_prefix("tab-") {
     district.action_message
-    .sub(start=4, end=district.action_message.length())
+    .exact_view(start=4, end=district.action_message.length())
     .to_owned()
   } else {
     "realm"

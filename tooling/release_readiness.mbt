@@ -1,15 +1,16 @@
 ///|
+#derive(Debug, Eq)
 pub struct ReleaseReadinessReport {
   target : String
   example : String
   budget_profile : String
   status : String
-  checklist_count : Int
-  passed_count : Int
-  diagnostic_count : Int
+  checklist_count : Int32
+  passed_count : Int32
+  diagnostic_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn release_readiness_report(
@@ -72,7 +73,10 @@ pub fn miniapp_release_readiness_report(
 }
 
 ///|
-fn release_passed_count(checklist_count : Int, diagnostic_count : Int) -> Int {
+fn release_passed_count(
+  checklist_count : Int32,
+  diagnostic_count : Int32,
+) -> Int32 {
   let count = checklist_count - diagnostic_count
   if count < 0 {
     0

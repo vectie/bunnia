@@ -17,7 +17,7 @@ fn building_memory_section(projection : MiniTownProjection) -> @bunnia.Node {
 }
 
 ///|
-fn shelf_pending_review_count(shelf : Array[MiniTownBookShelfItem]) -> Int {
+fn shelf_pending_review_count(shelf : Array[MiniTownBookShelfItem]) -> Int32 {
   let mut count = 0
   for item in shelf {
     count += item.pending_review_count

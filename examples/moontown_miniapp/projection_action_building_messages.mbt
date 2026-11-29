@@ -11,5 +11,5 @@ pub fn send_message_to_selected_building(
     text=body,
     status=@bunnia.run_running(),
   )
-  { ..projection, messages: projection.messages + [message] }
+  { ..projection, messages: projection.messages + [message], }
 }

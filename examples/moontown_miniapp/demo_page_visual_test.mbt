@@ -1,6 +1,6 @@
 ///|
 test "moontown miniapp generated page keeps tile visual system stable" {
-  let page = demo_wechat_page()
+  let page = @moontown_miniapp.demo_wechat_page()
   assert_true(page.wxss.contains(".bunnia-scene"))
   assert_true(page.wxss.contains(".moontown-map-touch-area"))
   assert_true(page.wxss.contains(".moontown-map-drag-content"))

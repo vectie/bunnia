@@ -1,9 +1,10 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum Platform {
   Wechat
   Alipay
   TikTok
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for Platform with fn output(self : Platform, logger : &Logger) -> Unit {
@@ -11,6 +12,7 @@ pub impl Show for Platform with fn output(self : Platform, logger : &Logger) -> 
 }
 
 ///|
+#derive(Debug, Eq)
 pub struct PlatformAdapter {
   platform : Platform
   id : String
@@ -24,7 +26,7 @@ pub struct PlatformAdapter {
   supports_canvas : Bool
   supports_cloud : Bool
   supports_stream : Bool
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for PlatformAdapter with fn output(
@@ -60,14 +62,14 @@ pub fn platform_adapter(
   id~ : String,
   page_component~ : String,
   tap_event~ : String,
-  component_prefix? : String = "",
-  app_launch_lifecycle? : String = "onLaunch",
-  page_load_lifecycle? : String = "onLoad",
-  page_ready_lifecycle? : String = "onReady",
-  request_api? : String = "request",
-  supports_canvas? : Bool = true,
-  supports_cloud? : Bool = false,
-  supports_stream? : Bool = true,
+  component_prefix~ : String = "",
+  app_launch_lifecycle~ : String = "onLaunch",
+  page_load_lifecycle~ : String = "onLoad",
+  page_ready_lifecycle~ : String = "onReady",
+  request_api~ : String = "request",
+  supports_canvas~ : Bool = true,
+  supports_cloud~ : Bool = false,
+  supports_stream~ : Bool = true,
 ) -> PlatformAdapter {
   {
     platform,

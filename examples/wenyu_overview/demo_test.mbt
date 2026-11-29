@@ -1,6 +1,6 @@
 ///|
 test "wenyu proof slice generates wechat output from projection" {
-  let page = demo_wechat_page()
+  let page = @wenyu_overview.demo_wechat_page()
   assert_true(page.wxml.contains("Wenyu Overview"))
   assert_true(page.wxml.contains("data-projection-id=\"wenyu-overview\""))
   assert_true(page.wxml.contains("data-building-id=\"building-dock\""))
@@ -31,7 +31,7 @@ test "wenyu proof slice generates wechat output from projection" {
 
 ///|
 test "wenyu proof slice generates a separate mini-program route" {
-  let project = demo_wechat_project()
+  let project = @wenyu_overview.demo_wechat_project()
   assert_eq(project.files.length(), 12)
   assert_eq(project.route, "pages/wenyu/index")
   assert_eq(project.page_count, 1)
@@ -76,15 +76,17 @@ fn has_file(files : Array[@bunnia.WechatFile], path : String) -> Bool {
 
 ///|
 test "wenyu proof slice keeps updates and assets bounded" {
-  let patches = demo_patch_plan()
-  let asset_plan = demo_asset_plan()
-  let snapshot = demo_snapshot_delta_plan()
-  let backend = @bunnia.plan_backend_contract(demo_backend_contract())
-  let effects = demo_effect_plan()
-  let scene = demo_scene_render_plan()
-  let quality = demo_scene_visual_quality_plan()
-  let communication = demo_communication_plan()
-  let threads = demo_scene_thread_plan()
+  let patches = @wenyu_overview.demo_patch_plan()
+  let asset_plan = @wenyu_overview.demo_asset_plan()
+  let snapshot = @wenyu_overview.demo_snapshot_delta_plan()
+  let backend = @bunnia.plan_backend_contract(
+    @wenyu_overview.demo_backend_contract(),
+  )
+  let effects = @wenyu_overview.demo_effect_plan()
+  let scene = @wenyu_overview.demo_scene_render_plan()
+  let quality = @wenyu_overview.demo_scene_visual_quality_plan()
+  let communication = @wenyu_overview.demo_communication_plan()
+  let threads = @wenyu_overview.demo_scene_thread_plan()
   assert_eq(patches.patches.length(), 2)
   assert_true(patches.total_estimated_bytes < 128)
   assert_eq(asset_plan.assets.length(), 1)
@@ -119,22 +121,24 @@ test "wenyu proof slice keeps updates and assets bounded" {
 
 ///|
 test "wenyu proof slice documents migration and large fixture shape" {
-  let projection = large_projection(32)
-  let root = overview_view(projection)
+  let projection = @wenyu_overview.large_projection(32)
+  let root = @wenyu_overview.overview_view(projection)
   let render = @bunnia.plan(root, @bunnia.wechat())
   assert_eq(projection.buildings.length(), 32)
   assert_eq(render.windowed_list_count, 1)
   assert_eq(render.list_total_count, 32)
   assert_eq(render.list_visible_count, 12)
   assert_true(render.event_messages.contains("select-building-0"))
-  assert_true(demo_projection_json().contains("\"building-dock\""))
-  assert_true(migration_notes().length() >= 5)
-  assert_true(migration_notes()[4].contains("building card"))
+  assert_true(
+    @wenyu_overview.demo_projection_json().contains("\"building-dock\""),
+  )
+  assert_true(@wenyu_overview.migration_notes().length() >= 5)
+  assert_true(@wenyu_overview.migration_notes()[4].contains("building card"))
 }
 
 ///|
 test "wenyu proof slice exposes large scene pressure" {
-  let scene = large_scene_render_plan(320)
+  let scene = @wenyu_overview.large_scene_render_plan(320)
   assert_eq(scene.marker_count, 320)
   assert_eq(scene.visible_marker_count, 48)
   assert_eq(@bunnia.scene_quality_id(scene.quality), "full")

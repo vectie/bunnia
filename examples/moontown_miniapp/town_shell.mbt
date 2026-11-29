@@ -89,7 +89,7 @@ fn town_page_subtitle(tab_id : String) -> String {
 }
 
 ///|
-fn town_page_grid_class(tab_id : String, panel_count : Int) -> String {
+fn town_page_grid_class(tab_id : String, panel_count : Int32) -> String {
   if tab_id == "my" {
     "moontown-page-grid moontown-my-layout"
   } else if tab_id == "messages" {

@@ -1,6 +1,6 @@
 ///|
 test "moontown miniapp generated page keeps runtime and plan budgets stable" {
-  let page = demo_wechat_page()
+  let page = @moontown_miniapp.demo_wechat_page()
   assert_true(page.wxml.contains("moontown-chat-drawer"))
   assert_true(
     !page.wxml.contains("data-backend-endpoint=\"send-building-message\""),

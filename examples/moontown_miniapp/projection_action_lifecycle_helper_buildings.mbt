@@ -8,7 +8,7 @@ fn update_building_lifecycle(
   let output : Array[MiniTownBuilding] = []
   for building in buildings {
     if building.id == building_id {
-      output.push({ ..building, visibility, status })
+      output.push({ ..building, visibility, status, })
     } else {
       output.push(building)
     }
@@ -27,7 +27,7 @@ fn update_building_profile(
   let output : Array[MiniTownBuilding] = []
   for building in buildings {
     if building.id == building_id {
-      output.push({ ..building, title, summary, tags })
+      output.push({ ..building, title, summary, tags, })
     } else {
       output.push(building)
     }

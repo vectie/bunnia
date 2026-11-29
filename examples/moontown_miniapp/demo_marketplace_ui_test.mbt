@@ -1,6 +1,6 @@
 ///|
 test "moontown Discover renders a truthful public marketplace workflow" {
-  let discover = tab_page(demo_projection(), "discover")
+  let discover = tab_page(@moontown_miniapp.demo_projection(), "discover")
   assert_true(discover.wxml.contains("Find an agent or building"))
   assert_true(discover.wxml.contains("moontown-market-suggestions"))
   assert_true(discover.wxml.contains("Recommended for you"))
@@ -21,7 +21,7 @@ test "moontown Discover renders a truthful public marketplace workflow" {
 
 ///|
 test "moontown listing controls are gated by declared action ids" {
-  let discover = tab_page(demo_projection(), "discover")
+  let discover = tab_page(@moontown_miniapp.demo_projection(), "discover")
   let wxml = discover.wxml
   for
     gate in [
@@ -31,7 +31,7 @@ test "moontown listing controls are gated by declared action ids" {
     assert_true(wxml.contains("marketplace.selected.\{gate}"))
   }
   assert_true(wxml.contains("data-listing-actions="))
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   let js = file_content(project.files, "pages/moontown/discover.js")
   assert_true(js.contains("source.action_ids"))
   assert_true(js.contains("publisherId=String(source.publisher_id"))
@@ -49,7 +49,7 @@ test "moontown listing controls are gated by declared action ids" {
 
 ///|
 test "moontown Messages exposes scoped conversations and live notifications" {
-  let messages = tab_page(demo_projection(), "messages")
+  let messages = tab_page(@moontown_miniapp.demo_projection(), "messages")
   let wxml = messages.wxml
   assert_true(wxml.contains("<text>Chats</text>"))
   assert_true(wxml.contains("<text>Notifications</text>"))
@@ -73,7 +73,7 @@ test "moontown Messages exposes scoped conversations and live notifications" {
 
 ///|
 test "moontown marketplace project uses generic Town routes and safe mappers" {
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   let backend = file_content(project.files, "bunnia.backend.js")
   let discover_js = file_content(project.files, "pages/moontown/discover.js")
   let messages_js = file_content(project.files, "pages/moontown/messages.js")
@@ -99,7 +99,7 @@ test "moontown marketplace project uses generic Town routes and safe mappers" {
 
 ///|
 test "moontown marketplace isolates its session and sends query data normally" {
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   let backend = file_content(project.files, "bunnia.backend.js")
   let messages_js = file_content(project.files, "pages/moontown/messages.js")
   assert_true(
@@ -119,7 +119,7 @@ test "moontown marketplace isolates its session and sends query data normally" {
 
 ///|
 test "moontown marketplace maps current drafts to exact Town wire fields" {
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   let discover_js = file_content(project.files, "pages/moontown/discover.js")
   let messages_js = file_content(project.files, "pages/moontown/messages.js")
   let messages_data = file_content(

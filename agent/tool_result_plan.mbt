@@ -1,32 +1,34 @@
 ///|
+#derive(Debug, Eq)
 pub struct ToolResultBudget {
-  max_visible_count : Int
-  max_pending_ack_count : Int
-  max_missing_ack_count : Int
-  max_artifact_ref_count : Int
-} derive(Debug, Eq)
+  max_visible_count : Int32
+  max_pending_ack_count : Int32
+  max_missing_ack_count : Int32
+  max_artifact_ref_count : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct ToolResultPlan {
-  total_count : Int
-  visible_count : Int
-  hidden_count : Int
+  total_count : Int32
+  visible_count : Int32
+  hidden_count : Int32
   visible_items : Array[ToolResultCard]
-  artifact_ref_count : Int
-  pending_ack_count : Int
-  missing_ack_count : Int
-  running_count : Int
-  failed_count : Int
+  artifact_ref_count : Int32
+  pending_ack_count : Int32
+  missing_ack_count : Int32
+  running_count : Int32
+  failed_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn tool_result_budget(
-  max_visible_count? : Int = 32,
-  max_pending_ack_count? : Int = 16,
-  max_missing_ack_count? : Int = 0,
-  max_artifact_ref_count? : Int = 32,
+  max_visible_count~ : Int32 = 32,
+  max_pending_ack_count~ : Int32 = 16,
+  max_missing_ack_count~ : Int32 = 0,
+  max_artifact_ref_count~ : Int32 = 32,
 ) -> ToolResultBudget {
   {
     max_visible_count,
@@ -88,7 +90,10 @@ pub fn plan_tool_result_cards_with_budget(
 }
 
 ///|
-fn clamp_tool_result_visible_count(total : Int, max_visible_count : Int) -> Int {
+fn clamp_tool_result_visible_count(
+  total : Int32,
+  max_visible_count : Int32,
+) -> Int32 {
   if max_visible_count < 0 {
     0
   } else if max_visible_count < total {
@@ -100,11 +105,11 @@ fn clamp_tool_result_visible_count(total : Int, max_visible_count : Int) -> Int 
 
 ///|
 fn tool_result_diagnostics(
-  total_count~ : Int,
-  visible_count~ : Int,
-  artifact_ref_count~ : Int,
-  pending_ack_count~ : Int,
-  missing_ack_count~ : Int,
+  total_count~ : Int32,
+  visible_count~ : Int32,
+  artifact_ref_count~ : Int32,
+  pending_ack_count~ : Int32,
+  missing_ack_count~ : Int32,
   budget~ : ToolResultBudget,
 ) -> Array[String] {
   let diagnostics : Array[String] = []
@@ -132,7 +137,7 @@ fn tool_result_diagnostics(
 }
 
 ///|
-fn count_tool_result_artifacts(cards : Array[ToolResultCard]) -> Int {
+fn count_tool_result_artifacts(cards : Array[ToolResultCard]) -> Int32 {
   let mut count = 0
   for card in cards {
     if card.artifact_ref != "" {
@@ -143,7 +148,7 @@ fn count_tool_result_artifacts(cards : Array[ToolResultCard]) -> Int {
 }
 
 ///|
-fn count_pending_tool_result_acks(cards : Array[ToolResultCard]) -> Int {
+fn count_pending_tool_result_acks(cards : Array[ToolResultCard]) -> Int32 {
   let mut count = 0
   for card in cards {
     if card.acknowledge_message != "" && tool_result_ack_pending(card.status) {
@@ -154,7 +159,7 @@ fn count_pending_tool_result_acks(cards : Array[ToolResultCard]) -> Int {
 }
 
 ///|
-fn count_missing_tool_result_acks(cards : Array[ToolResultCard]) -> Int {
+fn count_missing_tool_result_acks(cards : Array[ToolResultCard]) -> Int32 {
   let mut count = 0
   for card in cards {
     if card.acknowledge_message == "" && card.status is WaitingReview {
@@ -173,7 +178,7 @@ fn tool_result_ack_pending(status : RunStatus) -> Bool {
 fn count_tool_result_status(
   cards : Array[ToolResultCard],
   status : RunStatus,
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for card in cards {
     if card.status == status {

@@ -1,14 +1,15 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownPlacement {
   id : String
   building_id : String
   owner_id : String
   layer : String
-  x : Int
-  y : Int
+  x : Int32
+  y : Int32
   status : String
   source : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_placement(
@@ -16,12 +17,12 @@ pub fn mini_town_placement(
   building_id~ : String,
   owner_id~ : String,
   layer~ : String,
-  x~ : Int,
-  y~ : Int,
+  x~ : Int32,
+  y~ : Int32,
   status~ : String,
   source~ : String,
 ) -> MiniTownPlacement {
-  { id, building_id, owner_id, layer, x, y, status, source }
+  { id, building_id, owner_id, layer, x, y, status, source, }
 }
 
 ///|

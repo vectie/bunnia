@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownWorkbenchAlert {
   id : String
   title : String
@@ -8,7 +9,7 @@ pub struct MiniTownWorkbenchAlert {
   action_label : String
   action_message : String
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_workbench_alert(

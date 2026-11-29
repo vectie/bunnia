@@ -1,6 +1,6 @@
 ///|
 test "agent map demo generates wechat output" {
-  let page = demo_wechat_page()
+  let page = @agent_map.demo_wechat_page()
   assert_true(page.wxml.contains("Agent Map"))
   assert_true(page.wxml.contains("select-zone-b"))
   assert_true(page.wxml.contains("bunnia-scene-region"))
@@ -110,7 +110,7 @@ test "agent map demo generates wechat output" {
 
 ///|
 test "agent map demo generates a mini-program file set" {
-  let project = demo_wechat_project()
+  let project = @agent_map.demo_wechat_project()
   assert_eq(project.files.length(), 12)
   assert_eq(project.route, "pages/index/index")
   assert_eq(project.page_count, 1)
@@ -175,14 +175,14 @@ test "agent map demo generates a mini-program file set" {
 
 ///|
 test "agent map demo lowers through generic alipay and tiktok adapters" {
-  let wechat = demo_wechat_project()
+  let wechat = @agent_map.demo_wechat_project()
   let alipay = @bunnia.generate_alipay_project(
     name="Agent Map",
-    root=demo_view(),
+    root=@agent_map.demo_view(),
   )
   let tiktok = @bunnia.generate_tiktok_project(
     name="Agent Map",
-    root=demo_view(),
+    root=@agent_map.demo_view(),
   )
   assert_eq(alipay.page.plan.node_count, wechat.page.plan.node_count)
   assert_eq(tiktok.page.plan.node_count, wechat.page.plan.node_count)
@@ -230,7 +230,7 @@ fn file_content(files : Array[@bunnia.WechatFile], path : String) -> String {
 
 ///|
 test "agent map demo keeps updates as patches" {
-  let patches = demo_patch_plan()
+  let patches = @agent_map.demo_patch_plan()
   assert_eq(patches.patches.length(), 2)
   assert_eq(patches.diagnostics.length(), 0)
   assert_true(patches.total_estimated_bytes < 128)
@@ -238,7 +238,7 @@ test "agent map demo keeps updates as patches" {
 
 ///|
 test "agent map demo exposes snapshot deltas" {
-  let plan = demo_snapshot_delta_plan()
+  let plan = @agent_map.demo_snapshot_delta_plan()
   assert_eq(plan.deltas.length(), 2)
   assert_eq(plan.section_update_count, 1)
   assert_eq(plan.append_item_count, 1)
@@ -249,7 +249,7 @@ test "agent map demo exposes snapshot deltas" {
 
 ///|
 test "agent map demo exposes bounded agent deltas" {
-  let plan = demo_agent_delta_plan()
+  let plan = @agent_map.demo_agent_delta_plan()
   assert_eq(plan.deltas.length(), 4)
   assert_eq(plan.patch_plan.patches.length(), 4)
   assert_eq(plan.duplicate_stream_chunk_count, 0)
@@ -259,7 +259,7 @@ test "agent map demo exposes bounded agent deltas" {
 
 ///|
 test "agent map demo exposes communication pressure" {
-  let plan = demo_communication_plan()
+  let plan = @agent_map.demo_communication_plan()
   assert_eq(plan.total_count, 3)
   assert_eq(plan.filtered_count, 3)
   assert_eq(plan.visible_count, 3)
@@ -271,7 +271,7 @@ test "agent map demo exposes communication pressure" {
 
 ///|
 test "agent map demo exposes tool result pressure" {
-  let plan = demo_tool_result_plan()
+  let plan = @agent_map.demo_tool_result_plan()
   assert_eq(plan.total_count, 1)
   assert_eq(plan.visible_count, 1)
   assert_eq(plan.artifact_ref_count, 1)
@@ -283,8 +283,10 @@ test "agent map demo exposes tool result pressure" {
 
 ///|
 test "agent map demo exposes backend-derived effect pressure" {
-  let backend = @bunnia.plan_backend_contract(demo_backend_contract())
-  let effects = demo_effect_plan()
+  let backend = @bunnia.plan_backend_contract(
+    @agent_map.demo_backend_contract(),
+  )
+  let effects = @agent_map.demo_effect_plan()
   assert_eq(backend.endpoint_count, 6)
   assert_eq(backend.streaming_count, 1)
   assert_eq(backend.review_required_count, 1)
@@ -300,11 +302,11 @@ test "agent map demo exposes backend-derived effect pressure" {
 
 ///|
 test "agent map demo exposes scene profile signals" {
-  let scene = demo_scene_render_plan()
-  let camera = demo_scene_camera_plan()
-  let assets = demo_asset_plan()
-  let threads = demo_scene_thread_plan()
-  let quality = demo_scene_visual_quality_plan()
+  let scene = @agent_map.demo_scene_render_plan()
+  let camera = @agent_map.demo_scene_camera_plan()
+  let assets = @agent_map.demo_asset_plan()
+  let threads = @agent_map.demo_scene_thread_plan()
+  let quality = @agent_map.demo_scene_visual_quality_plan()
   assert_eq(scene.layer_count, 2)
   assert_eq(scene.marker_count, 2)
   assert_eq(scene.region_count, 2)

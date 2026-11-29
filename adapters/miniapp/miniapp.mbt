@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniappPage {
   platform : @core.Platform
   adapter : @core.PlatformAdapter
@@ -10,68 +11,74 @@ pub struct MiniappPage {
   render_budget : @core.RenderBudget
   markup_extension : String
   style_extension : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniappProjectPage {
   name : String
   route : String
   page : MiniappPage
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniappFile {
   path : String
   content : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniappManifestFile {
   path : String
   kind : String
   route : String
-  bytes : Int
-} derive(Debug, Eq)
+  bytes : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniappManifestPage {
   name : String
   route : String
-  node_count : Int
-  depth : Int
-  component_count : Int
-  event_count : Int
-  windowed_list_count : Int
-  list_total_count : Int
-  list_visible_count : Int
-  scene_count : Int
-  scene_marker_count : Int
-  scene_visible_marker_count : Int
-  scene_region_count : Int
-  scene_visible_region_count : Int
-  scene_asset_count : Int
-  file_bytes : Int
+  node_count : Int32
+  depth : Int32
+  component_count : Int32
+  event_count : Int32
+  windowed_list_count : Int32
+  list_total_count : Int32
+  list_visible_count : Int32
+  scene_count : Int32
+  scene_marker_count : Int32
+  scene_visible_marker_count : Int32
+  scene_region_count : Int32
+  scene_visible_region_count : Int32
+  scene_asset_count : Int32
+  file_bytes : Int32
   diagnostics : Array[String]
-  diagnostic_count : Int
+  diagnostic_count : Int32
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniappProjectManifest {
   name : String
   platform_id : String
   entry_route : String
-  page_count : Int
-  file_count : Int
-  total_bytes : Int
-  diagnostic_route_count : Int
-  diagnostic_count : Int
+  page_count : Int32
+  file_count : Int32
+  total_bytes : Int32
+  diagnostic_route_count : Int32
+  diagnostic_count : Int32
   pages : Array[MiniappManifestPage]
   files : Array[MiniappManifestFile]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniappProject {
   platform : @core.Platform
   adapter : @core.PlatformAdapter
@@ -81,9 +88,9 @@ pub struct MiniappProject {
   pages : Array[MiniappProjectPage]
   files : Array[MiniappFile]
   manifest : MiniappProjectManifest
-  total_bytes : Int
+  total_bytes : Int32
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn generate_alipay_page(name : String, root : @core.Node) -> MiniappPage {
@@ -135,7 +142,7 @@ pub fn generate_page_with_budget(
 ///|
 pub fn generate_alipay_project(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : @core.Node,
 ) -> MiniappProject {
   generate_project(name~, route~, root~, platform=@core.Alipay)
@@ -144,7 +151,7 @@ pub fn generate_alipay_project(
 ///|
 pub fn generate_tiktok_project(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : @core.Node,
 ) -> MiniappProject {
   generate_project(name~, route~, root~, platform=@core.TikTok)
@@ -153,7 +160,7 @@ pub fn generate_tiktok_project(
 ///|
 pub fn generate_project(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : @core.Node,
   platform~ : @core.Platform,
 ) -> MiniappProject {
@@ -169,13 +176,13 @@ pub fn generate_project(
 ///|
 pub fn generate_project_with_budget(
   name~ : String,
-  route? : String = "pages/index/index",
+  route~ : String = "pages/index/index",
   root~ : @core.Node,
   platform~ : @core.Platform,
   render_budget~ : @core.RenderBudget,
 ) -> MiniappProject {
   let page = generate_page_with_budget(name, root, platform~, render_budget~)
-  generate_project_from_pages(name~, pages=[{ name, route, page }])
+  generate_project_from_pages(name~, pages=[{ name, route, page, }])
 }
 
 ///|
@@ -228,11 +235,11 @@ pub fn generate_project_from_pages(
 
 ///|
 fn miniapp_file(path : String, content : String) -> MiniappFile {
-  { path, content }
+  { path, content, }
 }
 
 ///|
-fn total_file_bytes(files : Array[MiniappFile]) -> Int {
+fn total_file_bytes(files : Array[MiniappFile]) -> Int32 {
   let mut total = 0
   for item in files {
     total += item.content.length()
@@ -320,7 +327,7 @@ fn manifest_pages(
 }
 
 ///|
-fn manifest_diagnostic_route_count(pages : Array[MiniappManifestPage]) -> Int {
+fn manifest_diagnostic_route_count(pages : Array[MiniappManifestPage]) -> Int32 {
   let mut total = 0
   for page in pages {
     if page.diagnostic_count > 0 {
@@ -331,7 +338,7 @@ fn manifest_diagnostic_route_count(pages : Array[MiniappManifestPage]) -> Int {
 }
 
 ///|
-fn manifest_diagnostic_count(pages : Array[MiniappManifestPage]) -> Int {
+fn manifest_diagnostic_count(pages : Array[MiniappManifestPage]) -> Int32 {
   let mut total = 0
   for page in pages {
     total += page.diagnostic_count
@@ -340,7 +347,7 @@ fn manifest_diagnostic_count(pages : Array[MiniappManifestPage]) -> Int {
 }
 
 ///|
-fn route_file_bytes(route : String, files : Array[MiniappFile]) -> Int {
+fn route_file_bytes(route : String, files : Array[MiniappFile]) -> Int32 {
   let mut total = 0
   for file in files {
     if manifest_file_route(file.path) == route {
@@ -400,7 +407,7 @@ fn manifest_file_route(path : String) -> String {
 
 ///|
 fn trim_suffix(value : String, suffix : String) -> String {
-  value.sub(start=0, end=value.length() - suffix.length()).to_owned()
+  value.exact_view(start=0, end=value.length() - suffix.length()).to_owned()
 }
 
 ///|
@@ -413,7 +420,7 @@ fn app_json(pages : Array[MiniappProjectPage]) -> String {
 
 ///|
 fn page_routes_json(pages : Array[MiniappProjectPage]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("[")
   for i in 0..<pages.length() {
     if i > 0 {
@@ -450,7 +457,7 @@ fn manifest_json(input : MiniappProjectManifest) -> String {
 
 ///|
 fn manifest_pages_json(items : Array[MiniappManifestPage]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("[")
   for i in 0..<items.length() {
     if i > 0 {
@@ -485,7 +492,7 @@ fn manifest_page_json(item : MiniappManifestPage) -> String {
 
 ///|
 fn manifest_files_json(items : Array[MiniappManifestFile]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("[")
   for i in 0..<items.length() {
     if i > 0 {
@@ -509,7 +516,7 @@ fn manifest_file_json(item : MiniappManifestFile) -> String {
 
 ///|
 fn string_array_json(items : Array[String]) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   out.write_string("[")
   for i in 0..<items.length() {
     if i > 0 {
@@ -543,7 +550,7 @@ fn render_children(
   children : Array[@core.Node],
   adapter : @core.PlatformAdapter,
 ) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   for child in children {
     out.write_string(render_node(child, adapter))
   }
@@ -552,7 +559,7 @@ fn render_children(
 
 ///|
 fn render_attrs(root : @core.Node, adapter : @core.PlatformAdapter) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   if root.key != "" {
     out.write_string(" data-bunnia-key=\"\{escape_xml(root.key)}\"")
   }

@@ -1,6 +1,6 @@
 ///|
 test "first supervisor kiosk is resumable and backend-bound" {
-  let projection = demo_projection()
+  let projection = @moontown_miniapp.demo_projection()
   let home = tab_page(projection, "home")
   assert_eq(projection.supervisor_setup.current_step, "identity")
   assert_eq(projection.supervisor.child_limit, 3)
@@ -41,7 +41,7 @@ test "first supervisor kiosk is resumable and backend-bound" {
 
 ///|
 test "messages controls supervisor child work reviews and receipts" {
-  let messages = tab_page(demo_projection(), "messages")
+  let messages = tab_page(@moontown_miniapp.demo_projection(), "messages")
   for
     copy in [
       "Supervisor", "Tasks", "Reviews", "Receipts", "Child Task Board", "Bookkeeper Receipts",
@@ -78,7 +78,7 @@ test "messages controls supervisor child work reviews and receipts" {
 
 ///|
 test "generated project exposes supervisor command contracts and bound input runtime" {
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   let backend = file_content(project.files, "bunnia.backend.js")
   let home_js = file_content(project.files, "pages/moontown/home.js")
   let home_data = file_content(project.files, "pages/moontown/home.data.js")

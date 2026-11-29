@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownBookShelfItem {
   id : String
   book_id : String
@@ -8,10 +9,10 @@ pub struct MiniTownBookShelfItem {
   safe_summary : String
   visibility : String
   status : String
-  accepted_memory_count : Int
-  pending_review_count : Int
+  accepted_memory_count : Int32
+  pending_review_count : Int32
   target_ref : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_book_shelf_item(
@@ -23,8 +24,8 @@ pub fn mini_town_book_shelf_item(
   safe_summary~ : String,
   visibility~ : String,
   status~ : String,
-  accepted_memory_count~ : Int,
-  pending_review_count~ : Int,
+  accepted_memory_count~ : Int32,
+  pending_review_count~ : Int32,
   target_ref~ : String,
 ) -> MiniTownBookShelfItem {
   {

@@ -1,110 +1,116 @@
 ///|
+#derive(Debug, Eq)
 pub struct SceneSize {
-  width : Int
-  height : Int
-} derive(Debug, Eq)
+  width : Int32
+  height : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneViewport {
-  x : Int
-  y : Int
-  width : Int
-  height : Int
-} derive(Debug, Eq)
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneMarker {
   id : String
   label : String
-  x : Int
-  y : Int
+  x : Int32
+  y : Int32
   status : String
   tap_message : String
   asset_ref : String
-  hit_width : Int
-  hit_height : Int
-} derive(Debug, Eq)
+  hit_width : Int32
+  hit_height : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneRegion {
   id : String
   label : String
-  x : Int
-  y : Int
-  width : Int
-  height : Int
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
   status : String
   tap_message : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneLayer {
   id : String
-  z_index : Int
+  z_index : Int32
   markers : Array[SceneMarker]
   regions : Array[SceneRegion]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct Scene {
   id : String
   size : SceneSize
   layers : Array[SceneLayer]
   assets : Array[SceneAsset]
-} derive(Debug, Eq)
+}
 
 ///|
-pub fn scene_size(width : Int, height : Int) -> SceneSize {
-  { width, height }
+pub fn scene_size(width : Int32, height : Int32) -> SceneSize {
+  { width, height, }
 }
 
 ///|
 pub fn scene_viewport(
-  x~ : Int,
-  y~ : Int,
-  width~ : Int,
-  height~ : Int,
+  x~ : Int32,
+  y~ : Int32,
+  width~ : Int32,
+  height~ : Int32,
 ) -> SceneViewport {
-  { x, y, width, height }
+  { x, y, width, height, }
 }
 
 ///|
 pub fn marker(
   id~ : String,
   label~ : String,
-  x~ : Int,
-  y~ : Int,
-  status? : String = "",
-  tap_message? : String = "",
-  asset_ref? : String = "",
-  hit_width? : Int = 44,
-  hit_height? : Int = 44,
+  x~ : Int32,
+  y~ : Int32,
+  status~ : String = "",
+  tap_message~ : String = "",
+  asset_ref~ : String = "",
+  hit_width~ : Int32 = 44,
+  hit_height~ : Int32 = 44,
 ) -> SceneMarker {
-  { id, label, x, y, status, tap_message, asset_ref, hit_width, hit_height }
+  { id, label, x, y, status, tap_message, asset_ref, hit_width, hit_height, }
 }
 
 ///|
 pub fn region(
   id~ : String,
   label~ : String,
-  x~ : Int,
-  y~ : Int,
-  width~ : Int,
-  height~ : Int,
-  status? : String = "",
-  tap_message? : String = "",
+  x~ : Int32,
+  y~ : Int32,
+  width~ : Int32,
+  height~ : Int32,
+  status~ : String = "",
+  tap_message~ : String = "",
 ) -> SceneRegion {
-  { id, label, x, y, width, height, status, tap_message }
+  { id, label, x, y, width, height, status, tap_message, }
 }
 
 ///|
 pub fn layer(
   id : String,
-  z_index : Int,
+  z_index : Int32,
   markers : Array[SceneMarker],
-  regions? : Array[SceneRegion] = [],
+  regions~ : Array[SceneRegion] = [],
 ) -> SceneLayer {
-  { id, z_index, markers, regions }
+  { id, z_index, markers, regions, }
 }
 
 ///|
@@ -112,9 +118,9 @@ pub fn scene(
   id : String,
   size : SceneSize,
   layers : Array[SceneLayer],
-  assets? : Array[SceneAsset] = [],
+  assets~ : Array[SceneAsset] = [],
 ) -> Scene {
-  { id, size, layers, assets }
+  { id, size, layers, assets, }
 }
 
 ///|
@@ -153,7 +159,7 @@ pub fn static_scene_view_with_budget(
 pub fn static_scene_view_with_viewport(
   input : Scene,
   viewport : SceneViewport,
-  budget? : SceneRenderBudget = default_scene_render_budget(),
+  budget~ : SceneRenderBudget = default_scene_render_budget(),
 ) -> @core.Node {
   let visible = viewport_scene(input, viewport)
   let plan = plan_scene_render_viewport(input, viewport, budget)

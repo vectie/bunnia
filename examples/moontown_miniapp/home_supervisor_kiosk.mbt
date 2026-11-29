@@ -579,8 +579,8 @@ fn setup_choice_button(
   selected_expr~ : String,
   state_path~ : String,
   state_value~ : String,
-  state_json? : Bool = false,
-  preview_src? : String = "",
+  state_json~ : Bool = false,
+  preview_src~ : String = "",
 ) -> @bunnia.Node {
   @bunnia.node(
     kind="button",

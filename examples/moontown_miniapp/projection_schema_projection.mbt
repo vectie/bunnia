@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownProjection {
   id : String
   active_user_id : String
@@ -45,4 +46,4 @@ pub struct MiniTownProjection {
   activity_items : Array[MiniTownActivityItem]
   audit_events : Array[MiniTownAuditEvent]
   moderation_cases : Array[MiniTownModerationCase]
-} derive(Debug, Eq)
+}

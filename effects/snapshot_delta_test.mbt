@@ -1,13 +1,15 @@
 ///|
 test "snapshot deltas lower section refreshes to small patches" {
   let deltas = [
-    set_snapshot_section_delta("home", "hero", "{\"title\":\"Bunnia\"}"),
-    append_snapshot_item_delta(
+    @effects.set_snapshot_section_delta(
+      "home", "hero", "{\"title\":\"Bunnia\"}",
+    ),
+    @effects.append_snapshot_item_delta(
       "home", "messages", "msg-1", "{\"id\":\"msg-1\",\"text\":\"ready\"}",
     ),
-    remove_snapshot_section_delta("home", "staleCards"),
+    @effects.remove_snapshot_section_delta("home", "staleCards"),
   ]
-  let plan = plan_snapshot_deltas(deltas)
+  let plan = @effects.plan_snapshot_deltas(deltas)
   assert_eq(plan.deltas.length(), 3)
   assert_eq(plan.patch_plan.patches.length(), 3)
   assert_eq(plan.section_update_count, 2)
@@ -23,15 +25,15 @@ test "snapshot deltas lower section refreshes to small patches" {
 ///|
 test "snapshot delta plans flag full replacements duplicate ids and budgets" {
   let deltas = [
-    replace_snapshot_delta("home", "{\"large\":true}"),
-    append_snapshot_item_delta(
+    @effects.replace_snapshot_delta("home", "{\"large\":true}"),
+    @effects.append_snapshot_item_delta(
       "home", "messages", "msg-1", "{\"id\":\"msg-1\"}",
     ),
-    append_snapshot_item_delta(
+    @effects.append_snapshot_item_delta(
       "home", "messages", "msg-1", "{\"id\":\"msg-1\"}",
     ),
   ]
-  let plan = plan_snapshot_deltas_with_budget(
+  let plan = @effects.plan_snapshot_deltas_with_budget(
     deltas,
     @core.patch_budget(max_patches=2, max_patch_bytes=64),
   )
@@ -47,8 +49,11 @@ test "snapshot delta plans flag full replacements duplicate ids and budgets" {
 
 ///|
 test "snapshot delta kind ids stay stable" {
-  assert_eq(snapshot_delta_kind_id(SnapshotSetSection), "set-section")
-  assert_eq(snapshot_delta_kind_id(SnapshotAppendItem), "append-item")
-  assert_eq(snapshot_delta_kind_id(SnapshotRemoveSection), "remove-section")
-  assert_eq(snapshot_delta_kind_id(SnapshotReplaceAll), "replace-all")
+  assert_eq(@effects.snapshot_delta_kind_id(SnapshotSetSection), "set-section")
+  assert_eq(@effects.snapshot_delta_kind_id(SnapshotAppendItem), "append-item")
+  assert_eq(
+    @effects.snapshot_delta_kind_id(SnapshotRemoveSection),
+    "remove-section",
+  )
+  assert_eq(@effects.snapshot_delta_kind_id(SnapshotReplaceAll), "replace-all")
 }

@@ -1,5 +1,5 @@
 ///|
-fn home_changed_places_count(activity : Array[MiniTownActivityItem]) -> Int {
+fn home_changed_places_count(activity : Array[MiniTownActivityItem]) -> Int32 {
   let ids : Array[String] = []
   for item in activity {
     if !home_contains_id(ids, item.building_id) {
@@ -46,7 +46,7 @@ fn home_attention_summary(
 }
 
 ///|
-fn home_refresh_count(projection : MiniTownProjection) -> Int {
+fn home_refresh_count(projection : MiniTownProjection) -> Int32 {
   let mut count = 0
   for item in projection.backend_cache_states {
     if item.state.has_prefix("stale") || item.state == "failed" {

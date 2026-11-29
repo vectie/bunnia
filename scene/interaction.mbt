@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct SceneThreadLink {
   id : String
   scene_id : String
@@ -7,9 +8,9 @@ pub struct SceneThreadLink {
   thread_id : String
   subject_ref : String
   status : String
-  unread_count : Int
+  unread_count : Int32
   open_message : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn scene_thread_link(
@@ -18,10 +19,10 @@ pub fn scene_thread_link(
   subject_kind~ : String,
   subject_id~ : String,
   thread_id~ : String,
-  subject_ref? : String = "",
-  status? : String = "",
-  unread_count? : Int = 0,
-  open_message? : String = "",
+  subject_ref~ : String = "",
+  status~ : String = "",
+  unread_count~ : Int32 = 0,
+  open_message~ : String = "",
 ) -> SceneThreadLink {
   {
     id,
@@ -42,10 +43,10 @@ pub fn scene_marker_thread_link(
   scene_id~ : String,
   marker_id~ : String,
   thread_id~ : String,
-  subject_ref? : String = "",
-  status? : String = "",
-  unread_count? : Int = 0,
-  open_message? : String = "",
+  subject_ref~ : String = "",
+  status~ : String = "",
+  unread_count~ : Int32 = 0,
+  open_message~ : String = "",
 ) -> SceneThreadLink {
   scene_thread_link(
     id~,
@@ -66,10 +67,10 @@ pub fn scene_region_thread_link(
   scene_id~ : String,
   region_id~ : String,
   thread_id~ : String,
-  subject_ref? : String = "",
-  status? : String = "",
-  unread_count? : Int = 0,
-  open_message? : String = "",
+  subject_ref~ : String = "",
+  status~ : String = "",
+  unread_count~ : Int32 = 0,
+  open_message~ : String = "",
 ) -> SceneThreadLink {
   scene_thread_link(
     id~,
@@ -92,8 +93,8 @@ pub fn scene_thread_overlay(links : Array[SceneThreadLink]) -> @core.Node {
 ///|
 pub fn windowed_scene_thread_overlay(
   links : Array[SceneThreadLink],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> @core.Node {
   let rows : Array[@core.Node] = []
   for item in links {
@@ -118,8 +119,8 @@ pub fn anchored_scene_thread_overlay(
 pub fn windowed_anchored_scene_thread_overlay(
   input : Scene,
   links : Array[SceneThreadLink],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> @core.Node {
   let rows : Array[@core.Node] = []
   for item in links {
@@ -147,8 +148,8 @@ pub fn windowed_anchored_scene_thread_overlay_with_viewport(
   input : Scene,
   viewport : SceneViewport,
   links : Array[SceneThreadLink],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> @core.Node {
   let rows : Array[@core.Node] = []
   for item in links {
@@ -180,8 +181,8 @@ pub fn static_scene_with_threads(
 pub fn static_scene_with_windowed_threads(
   input : Scene,
   links : Array[SceneThreadLink],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> @core.Node {
   @core.view_with_attrs([@core.class_name("bunnia-scene-with-threads")], [
     static_scene_view(input),
@@ -233,7 +234,7 @@ pub fn set_scene_thread_status(
 pub fn set_scene_thread_unread(
   scene_id : String,
   thread_id : String,
-  unread_count : Int,
+  unread_count : Int32,
 ) -> @core.Patch {
   @core.set_json(
     "scenes.\{scene_id}.threads.\{thread_id}.unreadCount",
@@ -252,8 +253,8 @@ pub fn append_scene_thread_link(
 ///|
 fn scene_thread_overlay_node(
   rows : Array[@core.Node],
-  total_count : Int,
-  offset : Int,
+  total_count : Int32,
+  offset : Int32,
   anchored : Bool,
   viewport : SceneViewport?,
 ) -> @core.Node {
@@ -294,7 +295,7 @@ fn scene_thread_overlay_node(
 ///|
 fn scene_thread_badge(
   input : SceneThreadLink,
-  anchor : (Int, Int)?,
+  anchor : (Int32, Int32)?,
 ) -> @core.Node {
   let events = if input.open_message == "" {
     []
@@ -340,7 +341,10 @@ fn scene_thread_badge(
 }
 
 ///|
-fn scene_thread_anchor(input : Scene, link : SceneThreadLink) -> (Int, Int)? {
+fn scene_thread_anchor(
+  input : Scene,
+  link : SceneThreadLink,
+) -> (Int32, Int32)? {
   if link.scene_id != input.id {
     None
   } else {
@@ -354,7 +358,7 @@ fn scene_thread_anchor(input : Scene, link : SceneThreadLink) -> (Int, Int)? {
 
 ///|
 fn scene_thread_anchor_in_viewport(
-  anchor : (Int, Int)?,
+  anchor : (Int32, Int32)?,
   viewport : SceneViewport,
 ) -> Bool {
   match anchor {
@@ -369,9 +373,9 @@ fn scene_thread_anchor_in_viewport(
 
 ///|
 fn scene_thread_anchor_to_viewport(
-  anchor : (Int, Int)?,
+  anchor : (Int32, Int32)?,
   viewport : SceneViewport,
-) -> (Int, Int)? {
+) -> (Int32, Int32)? {
   match anchor {
     Some((x, y)) => Some((x - viewport.x, y - viewport.y))
     None => None
@@ -379,7 +383,10 @@ fn scene_thread_anchor_to_viewport(
 }
 
 ///|
-fn scene_thread_marker_anchor(input : Scene, marker_id : String) -> (Int, Int)? {
+fn scene_thread_marker_anchor(
+  input : Scene,
+  marker_id : String,
+) -> (Int32, Int32)? {
   for scene_layer in input.layers {
     for scene_marker in scene_layer.markers {
       if scene_marker.id == marker_id {
@@ -396,7 +403,10 @@ fn scene_thread_marker_anchor(input : Scene, marker_id : String) -> (Int, Int)? 
 }
 
 ///|
-fn scene_thread_region_anchor(input : Scene, region_id : String) -> (Int, Int)? {
+fn scene_thread_region_anchor(
+  input : Scene,
+  region_id : String,
+) -> (Int32, Int32)? {
   for scene_layer in input.layers {
     for scene_region in scene_layer.regions {
       if scene_region.id == region_id {
@@ -413,7 +423,7 @@ fn scene_thread_region_anchor(input : Scene, region_id : String) -> (Int, Int)? 
 }
 
 ///|
-fn scene_thread_anchor_style(x : Int, y : Int) -> String {
+fn scene_thread_anchor_style(x : Int32, y : Int32) -> String {
   "left: \{x}rpx; top: \{y}rpx;"
 }
 

@@ -1,52 +1,56 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum SceneRenderMode {
   StaticMarkup
   CanvasSurface
   LightweightMarkup
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum SceneQualityLevel {
   FullQuality
   BalancedQuality
   LightweightQuality
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneRenderBudget {
-  max_layers : Int
-  max_markers : Int
-  max_regions : Int
-  max_static_assets : Int
-} derive(Debug, Eq)
+  max_layers : Int32
+  max_markers : Int32
+  max_regions : Int32
+  max_static_assets : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneRenderPlan {
   mode : SceneRenderMode
   quality : SceneQualityLevel
-  layer_count : Int
-  marker_count : Int
-  visible_marker_count : Int
-  region_count : Int
-  visible_region_count : Int
-  asset_count : Int
+  layer_count : Int32
+  marker_count : Int32
+  visible_marker_count : Int32
+  region_count : Int32
+  visible_region_count : Int32
+  asset_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn scene_render_budget(
-  max_layers~ : Int,
-  max_markers~ : Int,
-  max_static_assets~ : Int,
-  max_regions? : Int = 128,
+  max_layers~ : Int32,
+  max_markers~ : Int32,
+  max_static_assets~ : Int32,
+  max_regions~ : Int32 = 128,
 ) -> SceneRenderBudget {
-  { max_layers, max_markers, max_regions, max_static_assets }
+  { max_layers, max_markers, max_regions, max_static_assets, }
 }
 
 ///|
 pub fn default_scene_render_budget() -> SceneRenderBudget {
-  { max_layers: 8, max_markers: 256, max_regions: 128, max_static_assets: 32 }
+  { max_layers: 8, max_markers: 256, max_regions: 128, max_static_assets: 32, }
 }
 
 ///|
@@ -99,12 +103,12 @@ pub fn plan_scene_render_viewport(
 
 ///|
 fn plan_scene_render_counts(
-  marker_count : Int,
-  visible_marker_count : Int,
-  region_count : Int,
-  visible_region_count : Int,
-  layer_count : Int,
-  asset_count : Int,
+  marker_count : Int32,
+  visible_marker_count : Int32,
+  region_count : Int32,
+  visible_region_count : Int32,
+  layer_count : Int32,
+  asset_count : Int32,
   budget : SceneRenderBudget,
   marker_diagnostic : String,
   region_diagnostic : String,
@@ -159,7 +163,7 @@ fn plan_scene_render_counts(
 }
 
 ///|
-pub fn scene_marker_count(input : Scene) -> Int {
+pub fn scene_marker_count(input : Scene) -> Int32 {
   let mut total = 0
   for item in input.layers {
     total += item.markers.length()
@@ -168,7 +172,7 @@ pub fn scene_marker_count(input : Scene) -> Int {
 }
 
 ///|
-pub fn scene_region_count(input : Scene) -> Int {
+pub fn scene_region_count(input : Scene) -> Int32 {
   let mut total = 0
   for item in input.layers {
     total += item.regions.length()
@@ -180,7 +184,7 @@ pub fn scene_region_count(input : Scene) -> Int {
 pub fn scene_visible_marker_count(
   input : Scene,
   viewport : SceneViewport,
-) -> Int {
+) -> Int32 {
   let mut total = 0
   for item in input.layers {
     for scene_marker in item.markers {
@@ -196,7 +200,7 @@ pub fn scene_visible_marker_count(
 pub fn scene_visible_region_count(
   input : Scene,
   viewport : SceneViewport,
-) -> Int {
+) -> Int32 {
   let mut total = 0
   for item in input.layers {
     for scene_region in item.regions {
@@ -227,7 +231,7 @@ pub fn scene_quality_id(quality : SceneQualityLevel) -> String {
 }
 
 ///|
-fn limit_scene_markers(input : Scene, max_markers : Int) -> Scene {
+fn limit_scene_markers(input : Scene, max_markers : Int32) -> Scene {
   let layers : Array[SceneLayer] = []
   let mut remaining = max_markers
   for item in input.layers {
@@ -246,7 +250,7 @@ fn limit_scene_markers(input : Scene, max_markers : Int) -> Scene {
 }
 
 ///|
-fn limit_scene_regions(input : Scene, max_regions : Int) -> Scene {
+fn limit_scene_regions(input : Scene, max_regions : Int32) -> Scene {
   let layers : Array[SceneLayer] = []
   let mut remaining = max_regions
   for item in input.layers {

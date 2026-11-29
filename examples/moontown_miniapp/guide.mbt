@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownGuideStep {
   id : String
   title : String
@@ -9,7 +10,7 @@ pub struct MiniTownGuideStep {
   building_id : String
   status : String
   complete : Bool
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_guide_step(

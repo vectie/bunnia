@@ -1,9 +1,9 @@
 ///|
-fn fixture_scene(marker_count : Int) -> Scene {
-  let markers : Array[SceneMarker] = []
+fn fixture_scene(marker_count : Int32) -> @scene.Scene {
+  let markers : Array[@scene.SceneMarker] = []
   for i in 0..<marker_count {
     markers.push(
-      marker(
+      @scene.marker(
         id="marker-\{i}",
         label="Marker \{i}",
         x=32 + i * 8,
@@ -14,9 +14,12 @@ fn fixture_scene(marker_count : Int) -> Scene {
       ),
     )
   }
-  scene("fixture-map", scene_size(640, 420), [layer("markers", 1, markers)], assets=[
-    sprite_asset("pin", "/assets/pin.png", 2048),
-  ])
+  @scene.scene(
+    "fixture-map",
+    @scene.scene_size(640, 420),
+    [@scene.layer("markers", 1, markers)],
+    assets=[@scene.sprite_asset("pin", "/assets/pin.png", 2048)],
+  )
 }
 
 ///|
@@ -31,7 +34,7 @@ fn attr_value(attrs : Array[@core.Attr], name : String) -> String {
 
 ///|
 test "scene render plan keeps small maps full quality" {
-  let plan = plan_scene_render(fixture_scene(12))
+  let plan = @scene.plan_scene_render(fixture_scene(12))
   assert_true(plan.mode is StaticMarkup)
   assert_true(plan.quality is FullQuality)
   assert_eq(plan.marker_count, 12)
@@ -42,9 +45,9 @@ test "scene render plan keeps small maps full quality" {
 
 ///|
 test "scene render plan degrades large marker sets" {
-  let plan = plan_scene_render_with_budget(
+  let plan = @scene.plan_scene_render_with_budget(
     fixture_scene(12),
-    scene_render_budget(max_layers=4, max_markers=4, max_static_assets=4),
+    @scene.scene_render_budget(max_layers=4, max_markers=4, max_static_assets=4),
   )
   assert_true(plan.mode is LightweightMarkup)
   assert_true(plan.quality is LightweightQuality)
@@ -55,7 +58,7 @@ test "scene render plan degrades large marker sets" {
 
 ///|
 test "scene surface plan uses canvas when preferred and supported" {
-  let plan = plan_scene_surface_for_platform(
+  let plan = @scene.plan_scene_surface_for_platform(
     fixture_scene(12),
     @core.Wechat,
     preference=PreferCanvasSurface,
@@ -76,7 +79,7 @@ test "scene surface plan falls back when canvas is unsupported" {
     tap_event="bindtap",
     supports_canvas=false,
   )
-  let plan = plan_scene_surface(
+  let plan = @scene.plan_scene_surface(
     fixture_scene(12),
     no_canvas,
     preference=PreferCanvasSurface,
@@ -89,11 +92,15 @@ test "scene surface plan falls back when canvas is unsupported" {
 
 ///|
 test "scene surface plan keeps marker-budget fallback explicit" {
-  let plan = plan_scene_surface_for_platform(
+  let plan = @scene.plan_scene_surface_for_platform(
     fixture_scene(12),
     @core.Wechat,
     preference=PreferCanvasSurface,
-    budget=scene_render_budget(max_layers=4, max_markers=4, max_static_assets=4),
+    budget=@scene.scene_render_budget(
+      max_layers=4,
+      max_markers=4,
+      max_static_assets=4,
+    ),
   )
   assert_true(plan.requested_mode is CanvasSurface)
   assert_true(plan.mode is LightweightMarkup)
@@ -105,9 +112,9 @@ test "scene surface plan keeps marker-budget fallback explicit" {
 
 ///|
 test "budgeted scene view caps visible markers and preserves stable events" {
-  let root = static_scene_view_with_budget(
+  let root = @scene.static_scene_view_with_budget(
     fixture_scene(12),
-    scene_render_budget(max_layers=4, max_markers=4, max_static_assets=4),
+    @scene.scene_render_budget(max_layers=4, max_markers=4, max_static_assets=4),
   )
   let render = @core.plan(root, @core.Wechat)
   assert_eq(attr_value(root.attrs, "data-scene-mode"), "lightweight-markup")
@@ -130,12 +137,12 @@ test "budgeted scene view caps visible markers and preserves stable events" {
 
 ///|
 test "viewport scene view renders only spatially visible markers" {
-  let viewport = scene_viewport(x=32, y=48, width=32, height=40)
-  let root = static_scene_view_with_viewport(fixture_scene(12), viewport)
-  let plan = plan_scene_render_viewport(
+  let viewport = @scene.scene_viewport(x=32, y=48, width=32, height=40)
+  let root = @scene.static_scene_view_with_viewport(fixture_scene(12), viewport)
+  let plan = @scene.plan_scene_render_viewport(
     fixture_scene(12),
     viewport,
-    default_scene_render_budget(),
+    @scene.default_scene_render_budget(),
   )
   let render = @core.plan(root, @core.Wechat)
   assert_eq(plan.marker_count, 12)
@@ -169,10 +176,10 @@ test "viewport scene view renders only spatially visible markers" {
 
 ///|
 test "scene markers expose stable hit target dimensions" {
-  let root = static_scene_view(
-    scene("hit-map", scene_size(320, 240), [
-      layer("markers", 1, [
-        marker(
+  let root = @scene.static_scene_view(
+    @scene.scene("hit-map", @scene.scene_size(320, 240), [
+      @scene.layer("markers", 1, [
+        @scene.marker(
           id="tap-a",
           label="Tap A",
           x=24,
@@ -198,7 +205,7 @@ test "scene markers expose stable hit target dimensions" {
 ///|
 test "scene visual quality plan keeps complete maps clean" {
   let input = fixture_scene(4)
-  let plan = plan_scene_visual_quality(input)
+  let plan = @scene.plan_scene_visual_quality(input)
   assert_eq(plan.marker_count, 4)
   assert_eq(plan.markers_without_status_count, 0)
   assert_eq(plan.markers_without_tap_count, 0)
@@ -212,10 +219,10 @@ test "scene visual quality plan keeps complete maps clean" {
 
 ///|
 test "scene visual quality plan reports weak map surfaces" {
-  let input = scene("weak-map", scene_size(120, 80), [
-    layer("markers", 1, [
-      marker(id="a", label="A", x=10, y=20),
-      marker(
+  let input = @scene.scene("weak-map", @scene.scene_size(120, 80), [
+    @scene.layer("markers", 1, [
+      @scene.marker(id="a", label="A", x=10, y=20),
+      @scene.marker(
         id="b",
         label="B",
         x=40,
@@ -226,11 +233,15 @@ test "scene visual quality plan reports weak map surfaces" {
       ),
     ]),
   ])
-  let plan = plan_scene_visual_quality_with_budget(
+  let plan = @scene.plan_scene_visual_quality_with_budget(
     input,
-    scene_render_budget(max_layers=1, max_markers=1, max_static_assets=0),
-    scene_asset_budget(max_assets=0, max_package_bytes=1, max_remote_assets=0),
-    default_scene_visual_quality_budget(),
+    @scene.scene_render_budget(max_layers=1, max_markers=1, max_static_assets=0),
+    @scene.scene_asset_budget(
+      max_assets=0,
+      max_package_bytes=1,
+      max_remote_assets=0,
+    ),
+    @scene.default_scene_visual_quality_budget(),
   )
   assert_eq(plan.markers_without_status_count, 1)
   assert_eq(plan.markers_without_tap_count, 1)
@@ -251,15 +262,15 @@ test "scene visual quality plan reports weak map surfaces" {
 
 ///|
 test "viewport scene visual quality ignores offscreen weak objects" {
-  let input = scene(
+  let input = @scene.scene(
     "viewport-quality-map",
-    scene_size(1200, 640),
+    @scene.scene_size(1200, 640),
     [
-      layer(
+      @scene.layer(
         "markers",
         1,
         [
-          marker(
+          @scene.marker(
             id="visible",
             label="Visible",
             x=96,
@@ -268,10 +279,10 @@ test "viewport scene visual quality ignores offscreen weak objects" {
             tap_message="select-visible",
             asset_ref="pin",
           ),
-          marker(id="offscreen", label="Offscreen", x=900, y=500),
+          @scene.marker(id="offscreen", label="Offscreen", x=900, y=500),
         ],
         regions=[
-          region(
+          @scene.region(
             id="offscreen-region",
             label="Offscreen Region",
             x=860,
@@ -282,14 +293,14 @@ test "viewport scene visual quality ignores offscreen weak objects" {
         ],
       ),
     ],
-    assets=[sprite_asset("pin", "/assets/pin.png", 2048)],
+    assets=[@scene.sprite_asset("pin", "/assets/pin.png", 2048)],
   )
-  let plan = plan_scene_visual_quality_viewport(
+  let plan = @scene.plan_scene_visual_quality_viewport(
     input,
-    scene_viewport(x=0, y=0, width=320, height=240),
-    default_scene_render_budget(),
-    default_scene_asset_budget(),
-    default_scene_visual_quality_budget(),
+    @scene.scene_viewport(x=0, y=0, width=320, height=240),
+    @scene.default_scene_render_budget(),
+    @scene.default_scene_asset_budget(),
+    @scene.default_scene_visual_quality_budget(),
   )
   assert_eq(plan.render_plan.marker_count, 2)
   assert_eq(plan.render_plan.visible_marker_count, 1)
@@ -307,12 +318,12 @@ test "viewport scene visual quality ignores offscreen weak objects" {
 
 ///|
 test "scene visual quality plan reports small tappable hit targets" {
-  let input = scene(
+  let input = @scene.scene(
     "touch-map",
-    scene_size(320, 240),
+    @scene.scene_size(320, 240),
     [
-      layer("markers", 1, [
-        marker(
+      @scene.layer("markers", 1, [
+        @scene.marker(
           id="small",
           label="Small",
           x=24,
@@ -325,9 +336,9 @@ test "scene visual quality plan reports small tappable hit targets" {
         ),
       ]),
     ],
-    assets=[sprite_asset("pin", "/assets/pin.png", 2048)],
+    assets=[@scene.sprite_asset("pin", "/assets/pin.png", 2048)],
   )
-  let plan = plan_scene_visual_quality(input)
+  let plan = @scene.plan_scene_visual_quality(input)
   assert_eq(plan.small_hit_target_count, 1)
   assert_true(plan.diagnostics.contains("scene-small-hit-targets:1/0"))
   assert_true(plan.summary.contains("small_hit_targets=1"))

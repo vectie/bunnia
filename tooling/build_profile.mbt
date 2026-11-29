@@ -1,143 +1,146 @@
 ///|
+#derive(Debug, Eq)
 pub struct BuildProfile {
   name : String
   route : String
-  page_count : Int
-  node_count : Int
-  component_count : Int
-  event_count : Int
-  windowed_list_count : Int
-  list_total_count : Int
-  list_visible_count : Int
-  unwindowed_list_child_count : Int
-  unkeyed_list_child_count : Int
-  duplicate_list_key_count : Int
-  file_count : Int
-  total_bytes : Int
-  initial_data_bytes : Int
-  event_patch_bytes : Int
-  event_patch_operation_count : Int
-  max_page_first_screen_bytes : Int
-  max_page_update_payload_bytes : Int
-  max_page_update_operation_count : Int
-  patch_bytes : Int
-  effect_count : Int
-  cloud_function_count : Int
-  stream_effect_count : Int
-  communication_count : Int
-  communication_visible_count : Int
-  communication_unresolved_review_count : Int
-  communication_artifact_ref_count : Int
-  tool_result_count : Int
-  tool_result_visible_count : Int
-  tool_result_pending_ack_count : Int
-  tool_result_missing_ack_count : Int
-  tool_result_artifact_ref_count : Int
-  agent_delta_count : Int
-  agent_duplicate_stream_chunk_count : Int
-  backend_endpoint_count : Int
-  backend_streaming_count : Int
-  backend_review_required_count : Int
-  backend_cancel_count : Int
-  backend_retry_count : Int
-  snapshot_delta_count : Int
-  snapshot_section_update_count : Int
-  snapshot_append_item_count : Int
-  snapshot_full_replace_count : Int
-  scene_marker_count : Int
-  scene_visible_marker_count : Int
-  scene_region_count : Int
-  scene_visible_region_count : Int
-  scene_asset_count : Int
-  scene_package_bytes : Int
-  scene_remote_asset_count : Int
-  generated_scene_asset_count : Int
-  generated_scene_remote_asset_count : Int
-  scene_insecure_remote_asset_count : Int
-  scene_unapproved_remote_asset_count : Int
-  scene_deferred_asset_count : Int
-  scene_thread_link_count : Int
-  scene_thread_visible_link_count : Int
-  scene_thread_unread_total : Int
-  scene_thread_orphan_link_count : Int
-  scene_camera_count : Int
-  scene_camera_clamped_count : Int
-  scene_static_surface_count : Int
-  scene_canvas_surface_count : Int
-  scene_lightweight_surface_count : Int
-  scene_surface_fallback_count : Int
-  scene_quality_issue_count : Int
-  degraded_scene_count : Int
-  route_diagnostic_route_count : Int
-  route_diagnostic_count : Int
+  page_count : Int32
+  node_count : Int32
+  component_count : Int32
+  event_count : Int32
+  windowed_list_count : Int32
+  list_total_count : Int32
+  list_visible_count : Int32
+  unwindowed_list_child_count : Int32
+  unkeyed_list_child_count : Int32
+  duplicate_list_key_count : Int32
+  file_count : Int32
+  total_bytes : Int32
+  initial_data_bytes : Int32
+  event_patch_bytes : Int32
+  event_patch_operation_count : Int32
+  max_page_first_screen_bytes : Int32
+  max_page_update_payload_bytes : Int32
+  max_page_update_operation_count : Int32
+  patch_bytes : Int32
+  effect_count : Int32
+  cloud_function_count : Int32
+  stream_effect_count : Int32
+  communication_count : Int32
+  communication_visible_count : Int32
+  communication_unresolved_review_count : Int32
+  communication_artifact_ref_count : Int32
+  tool_result_count : Int32
+  tool_result_visible_count : Int32
+  tool_result_pending_ack_count : Int32
+  tool_result_missing_ack_count : Int32
+  tool_result_artifact_ref_count : Int32
+  agent_delta_count : Int32
+  agent_duplicate_stream_chunk_count : Int32
+  backend_endpoint_count : Int32
+  backend_streaming_count : Int32
+  backend_review_required_count : Int32
+  backend_cancel_count : Int32
+  backend_retry_count : Int32
+  snapshot_delta_count : Int32
+  snapshot_section_update_count : Int32
+  snapshot_append_item_count : Int32
+  snapshot_full_replace_count : Int32
+  scene_marker_count : Int32
+  scene_visible_marker_count : Int32
+  scene_region_count : Int32
+  scene_visible_region_count : Int32
+  scene_asset_count : Int32
+  scene_package_bytes : Int32
+  scene_remote_asset_count : Int32
+  generated_scene_asset_count : Int32
+  generated_scene_remote_asset_count : Int32
+  scene_insecure_remote_asset_count : Int32
+  scene_unapproved_remote_asset_count : Int32
+  scene_deferred_asset_count : Int32
+  scene_thread_link_count : Int32
+  scene_thread_visible_link_count : Int32
+  scene_thread_unread_total : Int32
+  scene_thread_orphan_link_count : Int32
+  scene_camera_count : Int32
+  scene_camera_clamped_count : Int32
+  scene_static_surface_count : Int32
+  scene_canvas_surface_count : Int32
+  scene_lightweight_surface_count : Int32
+  scene_surface_fallback_count : Int32
+  scene_quality_issue_count : Int32
+  degraded_scene_count : Int32
+  route_diagnostic_route_count : Int32
+  route_diagnostic_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct BuildProfileBudget {
-  max_route_diagnostic_routes : Int
-  max_route_diagnostics : Int
-  max_unwindowed_list_children : Int
-  max_unkeyed_list_children : Int
-  max_duplicate_list_keys : Int
-  max_communication_unresolved_reviews : Int
-  max_tool_result_missing_acks : Int
-  max_agent_duplicate_stream_chunks : Int
-  max_snapshot_full_replaces : Int
-  max_scene_thread_orphans : Int
-  max_scene_camera_clamped : Int
-  max_scene_surface_fallbacks : Int
-  max_scene_insecure_remote_assets : Int
-  max_scene_unapproved_remote_assets : Int
-  max_scene_deferred_assets : Int
-  max_scene_quality_issues : Int
-  max_degraded_scenes : Int
-} derive(Debug, Eq)
+  max_route_diagnostic_routes : Int32
+  max_route_diagnostics : Int32
+  max_unwindowed_list_children : Int32
+  max_unkeyed_list_children : Int32
+  max_duplicate_list_keys : Int32
+  max_communication_unresolved_reviews : Int32
+  max_tool_result_missing_acks : Int32
+  max_agent_duplicate_stream_chunks : Int32
+  max_snapshot_full_replaces : Int32
+  max_scene_thread_orphans : Int32
+  max_scene_camera_clamped : Int32
+  max_scene_surface_fallbacks : Int32
+  max_scene_insecure_remote_assets : Int32
+  max_scene_unapproved_remote_assets : Int32
+  max_scene_deferred_assets : Int32
+  max_scene_quality_issues : Int32
+  max_degraded_scenes : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct BuildProfileGate {
   budget_profile : String
-  max_route_diagnostic_routes : Int
-  max_route_diagnostics : Int
-  max_unwindowed_list_children : Int
-  max_unkeyed_list_children : Int
-  max_duplicate_list_keys : Int
-  max_communication_unresolved_reviews : Int
-  max_tool_result_missing_acks : Int
-  max_agent_duplicate_stream_chunks : Int
-  max_snapshot_full_replaces : Int
-  max_scene_thread_orphans : Int
-  max_scene_camera_clamped : Int
-  max_scene_surface_fallbacks : Int
-  max_scene_insecure_remote_assets : Int
-  max_scene_unapproved_remote_assets : Int
-  max_scene_deferred_assets : Int
-  max_scene_quality_issues : Int
-  max_degraded_scenes : Int
+  max_route_diagnostic_routes : Int32
+  max_route_diagnostics : Int32
+  max_unwindowed_list_children : Int32
+  max_unkeyed_list_children : Int32
+  max_duplicate_list_keys : Int32
+  max_communication_unresolved_reviews : Int32
+  max_tool_result_missing_acks : Int32
+  max_agent_duplicate_stream_chunks : Int32
+  max_snapshot_full_replaces : Int32
+  max_scene_thread_orphans : Int32
+  max_scene_camera_clamped : Int32
+  max_scene_surface_fallbacks : Int32
+  max_scene_insecure_remote_assets : Int32
+  max_scene_unapproved_remote_assets : Int32
+  max_scene_deferred_assets : Int32
+  max_scene_quality_issues : Int32
+  max_degraded_scenes : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn build_profile_budget(
-  max_route_diagnostic_routes~ : Int,
-  max_route_diagnostics~ : Int,
-  max_unwindowed_list_children~ : Int,
-  max_unkeyed_list_children~ : Int,
-  max_duplicate_list_keys~ : Int,
-  max_communication_unresolved_reviews~ : Int,
-  max_tool_result_missing_acks~ : Int,
-  max_agent_duplicate_stream_chunks~ : Int,
-  max_snapshot_full_replaces~ : Int,
-  max_scene_thread_orphans~ : Int,
-  max_scene_camera_clamped~ : Int,
-  max_scene_surface_fallbacks~ : Int,
-  max_scene_insecure_remote_assets~ : Int,
-  max_scene_unapproved_remote_assets~ : Int,
-  max_scene_deferred_assets~ : Int,
-  max_scene_quality_issues~ : Int,
-  max_degraded_scenes~ : Int,
+  max_route_diagnostic_routes~ : Int32,
+  max_route_diagnostics~ : Int32,
+  max_unwindowed_list_children~ : Int32,
+  max_unkeyed_list_children~ : Int32,
+  max_duplicate_list_keys~ : Int32,
+  max_communication_unresolved_reviews~ : Int32,
+  max_tool_result_missing_acks~ : Int32,
+  max_agent_duplicate_stream_chunks~ : Int32,
+  max_snapshot_full_replaces~ : Int32,
+  max_scene_thread_orphans~ : Int32,
+  max_scene_camera_clamped~ : Int32,
+  max_scene_surface_fallbacks~ : Int32,
+  max_scene_insecure_remote_assets~ : Int32,
+  max_scene_unapproved_remote_assets~ : Int32,
+  max_scene_deferred_assets~ : Int32,
+  max_scene_quality_issues~ : Int32,
+  max_degraded_scenes~ : Int32,
 ) -> BuildProfileBudget {
   {
     max_route_diagnostic_routes,
@@ -164,7 +167,7 @@ pub fn build_profile_budget(
 pub fn gate_build_profile(
   profile : BuildProfile,
   budget : BuildProfileBudget,
-  budget_profile? : String = "custom",
+  budget_profile~ : String = "custom",
 ) -> BuildProfileGate {
   let diagnostics : Array[String] = []
   if profile.route_diagnostic_route_count > budget.max_route_diagnostic_routes {
@@ -284,18 +287,18 @@ pub fn gate_build_profile(
 pub fn profile_wechat_project(
   project : @wechat.WechatProject,
   patches : @core.PatchPlan,
-  effect_plans? : Array[@effects.EffectPlan] = [],
-  communication_plans? : Array[@agent.CommunicationPlan] = [],
-  tool_result_plans? : Array[@agent.ToolResultPlan] = [],
-  agent_delta_plans? : Array[@agent.AgentDeltaPlan] = [],
-  backend_plans? : Array[@effects.BackendPlan] = [],
-  snapshot_plans? : Array[@effects.SnapshotDeltaPlan] = [],
-  asset_plans? : Array[@scene.SceneAssetPlan] = [],
-  thread_plans? : Array[@scene.SceneThreadPlan] = [],
-  camera_plans? : Array[@scene.SceneCameraPlan] = [],
-  scene_plans? : Array[@scene.SceneRenderPlan] = [],
-  surface_plans? : Array[@scene.SceneSurfacePlan] = [],
-  quality_plans? : Array[@scene.SceneVisualQualityPlan] = [],
+  effect_plans~ : Array[@effects.EffectPlan] = [],
+  communication_plans~ : Array[@agent.CommunicationPlan] = [],
+  tool_result_plans~ : Array[@agent.ToolResultPlan] = [],
+  agent_delta_plans~ : Array[@agent.AgentDeltaPlan] = [],
+  backend_plans~ : Array[@effects.BackendPlan] = [],
+  snapshot_plans~ : Array[@effects.SnapshotDeltaPlan] = [],
+  asset_plans~ : Array[@scene.SceneAssetPlan] = [],
+  thread_plans~ : Array[@scene.SceneThreadPlan] = [],
+  camera_plans~ : Array[@scene.SceneCameraPlan] = [],
+  scene_plans~ : Array[@scene.SceneRenderPlan] = [],
+  surface_plans~ : Array[@scene.SceneSurfacePlan] = [],
+  quality_plans~ : Array[@scene.SceneVisualQualityPlan] = [],
 ) -> BuildProfile {
   let diagnostics : Array[String] = []
   push_manifest_route_diagnostics(diagnostics, project.manifest.pages)
@@ -504,56 +507,56 @@ pub fn profile_wechat_project(
 fn profile_summary(
   project : @wechat.WechatProject,
   patches : @core.PatchPlan,
-  effect_count : Int,
-  cloud_function_count : Int,
-  stream_effect_count : Int,
-  communication_count : Int,
-  communication_visible_count : Int,
-  communication_unresolved_review_count : Int,
-  communication_artifact_ref_count : Int,
-  tool_result_count : Int,
-  tool_result_visible_count : Int,
-  tool_result_pending_ack_count : Int,
-  tool_result_missing_ack_count : Int,
-  tool_result_artifact_ref_count : Int,
-  agent_delta_count : Int,
-  agent_duplicate_stream_chunk_count : Int,
-  backend_endpoint_count : Int,
-  backend_streaming_count : Int,
-  backend_review_required_count : Int,
-  backend_cancel_count : Int,
-  backend_retry_count : Int,
-  snapshot_delta_count : Int,
-  snapshot_section_update_count : Int,
-  snapshot_append_item_count : Int,
-  snapshot_full_replace_count : Int,
-  scene_marker_count : Int,
-  scene_visible_marker_count : Int,
-  scene_region_count : Int,
-  scene_visible_region_count : Int,
-  scene_asset_count : Int,
-  scene_package_bytes : Int,
-  scene_remote_asset_count : Int,
-  generated_scene_asset_count : Int,
-  generated_scene_remote_asset_count : Int,
-  scene_insecure_remote_asset_count : Int,
-  scene_unapproved_remote_asset_count : Int,
-  scene_deferred_asset_count : Int,
-  scene_thread_link_count : Int,
-  scene_thread_visible_link_count : Int,
-  scene_thread_unread_total : Int,
-  scene_thread_orphan_link_count : Int,
-  scene_camera_count : Int,
-  scene_camera_clamped_count : Int,
-  scene_static_surface_count : Int,
-  scene_canvas_surface_count : Int,
-  scene_lightweight_surface_count : Int,
-  scene_surface_fallback_count : Int,
-  scene_quality_issue_count : Int,
-  degraded_scene_count : Int,
-  route_diagnostic_route_count : Int,
-  route_diagnostic_count : Int,
-  diagnostic_count : Int,
+  effect_count : Int32,
+  cloud_function_count : Int32,
+  stream_effect_count : Int32,
+  communication_count : Int32,
+  communication_visible_count : Int32,
+  communication_unresolved_review_count : Int32,
+  communication_artifact_ref_count : Int32,
+  tool_result_count : Int32,
+  tool_result_visible_count : Int32,
+  tool_result_pending_ack_count : Int32,
+  tool_result_missing_ack_count : Int32,
+  tool_result_artifact_ref_count : Int32,
+  agent_delta_count : Int32,
+  agent_duplicate_stream_chunk_count : Int32,
+  backend_endpoint_count : Int32,
+  backend_streaming_count : Int32,
+  backend_review_required_count : Int32,
+  backend_cancel_count : Int32,
+  backend_retry_count : Int32,
+  snapshot_delta_count : Int32,
+  snapshot_section_update_count : Int32,
+  snapshot_append_item_count : Int32,
+  snapshot_full_replace_count : Int32,
+  scene_marker_count : Int32,
+  scene_visible_marker_count : Int32,
+  scene_region_count : Int32,
+  scene_visible_region_count : Int32,
+  scene_asset_count : Int32,
+  scene_package_bytes : Int32,
+  scene_remote_asset_count : Int32,
+  generated_scene_asset_count : Int32,
+  generated_scene_remote_asset_count : Int32,
+  scene_insecure_remote_asset_count : Int32,
+  scene_unapproved_remote_asset_count : Int32,
+  scene_deferred_asset_count : Int32,
+  scene_thread_link_count : Int32,
+  scene_thread_visible_link_count : Int32,
+  scene_thread_unread_total : Int32,
+  scene_thread_orphan_link_count : Int32,
+  scene_camera_count : Int32,
+  scene_camera_clamped_count : Int32,
+  scene_static_surface_count : Int32,
+  scene_canvas_surface_count : Int32,
+  scene_lightweight_surface_count : Int32,
+  scene_surface_fallback_count : Int32,
+  scene_quality_issue_count : Int32,
+  degraded_scene_count : Int32,
+  route_diagnostic_route_count : Int32,
+  route_diagnostic_count : Int32,
+  diagnostic_count : Int32,
 ) -> String {
   "Bunnia build profile: name=\{project.name} route=\{project.route} pages=\{project.page_count} nodes=\{page_node_count(project.pages)} components=\{page_component_count(project.pages)} events=\{page_event_count(project.pages)} windowed_lists=\{page_windowed_list_count(project.pages)} list_items=\{page_list_visible_count(project.pages)}/\{page_list_total_count(project.pages)} unwindowed_list_children=\{page_unwindowed_list_child_count(project.pages)} unkeyed_list_children=\{page_unkeyed_list_child_count(project.pages)} duplicate_list_keys=\{page_duplicate_list_key_count(project.pages)} files=\{project.report.file_count} bytes=\{project.report.total_bytes} initial_data=\{project.report.initial_data_bytes} event_patches=\{project.report.event_patch_bytes} event_patch_ops=\{project.report.event_patch_operation_count} max_first_screen=\{project.report.max_page_first_screen_bytes} max_update_payload=\{project.report.max_page_update_payload_bytes} max_update_ops=\{project.report.max_page_update_operation_count} patch_bytes=\{patches.total_estimated_bytes} effects=\{effect_count} cloud_functions=\{cloud_function_count} streams=\{stream_effect_count} communications=\{communication_visible_count}/\{communication_count} communication_unresolved_reviews=\{communication_unresolved_review_count} communication_artifacts=\{communication_artifact_ref_count} tool_results=\{tool_result_visible_count}/\{tool_result_count} tool_result_pending_acks=\{tool_result_pending_ack_count} tool_result_missing_acks=\{tool_result_missing_ack_count} tool_result_artifacts=\{tool_result_artifact_ref_count} agent_deltas=\{agent_delta_count} agent_duplicate_stream_chunks=\{agent_duplicate_stream_chunk_count} backend_endpoints=\{backend_endpoint_count} backend_streams=\{backend_streaming_count} backend_reviews=\{backend_review_required_count} backend_cancels=\{backend_cancel_count} backend_retries=\{backend_retry_count} snapshot_deltas=\{snapshot_delta_count} snapshot_sections=\{snapshot_section_update_count} snapshot_appends=\{snapshot_append_item_count} snapshot_full_replaces=\{snapshot_full_replace_count} scene_markers=\{scene_visible_marker_count}/\{scene_marker_count} scene_regions=\{scene_visible_region_count}/\{scene_region_count} scene_assets=\{scene_asset_count} scene_package_bytes=\{scene_package_bytes} scene_remote_assets=\{scene_remote_asset_count} generated_scene_assets=\{generated_scene_asset_count} generated_scene_remote_assets=\{generated_scene_remote_asset_count} scene_insecure_remote_assets=\{scene_insecure_remote_asset_count} scene_unapproved_remote_assets=\{scene_unapproved_remote_asset_count} scene_deferred_assets=\{scene_deferred_asset_count} scene_threads=\{scene_thread_visible_link_count}/\{scene_thread_link_count} scene_thread_unread=\{scene_thread_unread_total} scene_thread_orphans=\{scene_thread_orphan_link_count} scene_cameras=\{scene_camera_count} scene_camera_clamped=\{scene_camera_clamped_count} scene_surfaces=static:\{scene_static_surface_count},canvas:\{scene_canvas_surface_count},lightweight:\{scene_lightweight_surface_count} scene_surface_fallbacks=\{scene_surface_fallback_count} scene_quality_issues=\{scene_quality_issue_count} degraded_scenes=\{degraded_scene_count} route_diagnostic_routes=\{route_diagnostic_route_count} route_diagnostics=\{route_diagnostic_count} diagnostics=\{diagnostic_count}"
 }
@@ -578,7 +581,7 @@ fn push_manifest_route_diagnostic(
   let render_prefix = "wechat-render:"
   if item.has_prefix(render_prefix) {
     diagnostics.push(
-      "render:\{item.sub(start=render_prefix.length(), end=item.length()).to_owned()}",
+      "render:\{item.exact_view(start=render_prefix.length(), end=item.length()).to_owned()}",
     )
   } else {
     diagnostics.push("wechat:\{item}")
@@ -599,7 +602,7 @@ fn manifest_route_diagnostic_exists(
 }
 
 ///|
-fn page_node_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
+fn page_node_count(pages : Array[@wechat.WechatProjectPage]) -> Int32 {
   let mut total = 0
   for item in pages {
     total += item.page.plan.node_count
@@ -608,7 +611,7 @@ fn page_node_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
 }
 
 ///|
-fn page_component_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
+fn page_component_count(pages : Array[@wechat.WechatProjectPage]) -> Int32 {
   let mut total = 0
   for item in pages {
     total += item.page.plan.component_kinds.length()
@@ -617,7 +620,7 @@ fn page_component_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
 }
 
 ///|
-fn page_event_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
+fn page_event_count(pages : Array[@wechat.WechatProjectPage]) -> Int32 {
   let mut total = 0
   for item in pages {
     total += item.page.plan.event_messages.length()
@@ -626,7 +629,7 @@ fn page_event_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
 }
 
 ///|
-fn page_windowed_list_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
+fn page_windowed_list_count(pages : Array[@wechat.WechatProjectPage]) -> Int32 {
   let mut total = 0
   for item in pages {
     total += item.page.plan.windowed_list_count
@@ -635,7 +638,7 @@ fn page_windowed_list_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
 }
 
 ///|
-fn page_list_total_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
+fn page_list_total_count(pages : Array[@wechat.WechatProjectPage]) -> Int32 {
   let mut total = 0
   for item in pages {
     total += item.page.plan.list_total_count
@@ -644,7 +647,7 @@ fn page_list_total_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
 }
 
 ///|
-fn page_list_visible_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
+fn page_list_visible_count(pages : Array[@wechat.WechatProjectPage]) -> Int32 {
   let mut total = 0
   for item in pages {
     total += item.page.plan.list_visible_count
@@ -655,7 +658,7 @@ fn page_list_visible_count(pages : Array[@wechat.WechatProjectPage]) -> Int {
 ///|
 fn page_unwindowed_list_child_count(
   pages : Array[@wechat.WechatProjectPage],
-) -> Int {
+) -> Int32 {
   let mut total = 0
   for item in pages {
     total += item.page.plan.unwindowed_list_child_count
@@ -666,7 +669,7 @@ fn page_unwindowed_list_child_count(
 ///|
 fn page_unkeyed_list_child_count(
   pages : Array[@wechat.WechatProjectPage],
-) -> Int {
+) -> Int32 {
   let mut total = 0
   for item in pages {
     total += item.page.plan.unkeyed_list_child_count
@@ -677,7 +680,7 @@ fn page_unkeyed_list_child_count(
 ///|
 fn page_duplicate_list_key_count(
   pages : Array[@wechat.WechatProjectPage],
-) -> Int {
+) -> Int32 {
   let mut total = 0
   for item in pages {
     total += item.page.plan.duplicate_list_key_count
@@ -689,7 +692,7 @@ fn page_duplicate_list_key_count(
 fn collect_effect_diagnostics(
   diagnostics : Array[String],
   plans : Array[@effects.EffectPlan],
-) -> (Int, Int, Int) {
+) -> (Int32, Int32, Int32) {
   let mut effect_count = 0
   let mut cloud_function_count = 0
   let mut stream_effect_count = 0
@@ -706,7 +709,7 @@ fn collect_effect_diagnostics(
 fn collect_communication_diagnostics(
   diagnostics : Array[String],
   plans : Array[@agent.CommunicationPlan],
-) -> (Int, Int, Int, Int) {
+) -> (Int32, Int32, Int32, Int32) {
   let mut communication_count = 0
   let mut visible_count = 0
   let mut unresolved_review_count = 0
@@ -727,7 +730,7 @@ fn collect_communication_diagnostics(
 fn collect_tool_result_diagnostics(
   diagnostics : Array[String],
   plans : Array[@agent.ToolResultPlan],
-) -> (Int, Int, Int, Int, Int) {
+) -> (Int32, Int32, Int32, Int32, Int32) {
   let mut total_count = 0
   let mut visible_count = 0
   let mut pending_ack_count = 0
@@ -750,7 +753,7 @@ fn collect_tool_result_diagnostics(
 fn collect_agent_delta_diagnostics(
   diagnostics : Array[String],
   plans : Array[@agent.AgentDeltaPlan],
-) -> (Int, Int) {
+) -> (Int32, Int32) {
   let mut delta_count = 0
   let mut duplicate_stream_chunk_count = 0
   for plan in plans {
@@ -765,7 +768,7 @@ fn collect_agent_delta_diagnostics(
 fn collect_backend_diagnostics(
   diagnostics : Array[String],
   plans : Array[@effects.BackendPlan],
-) -> (Int, Int, Int, Int, Int) {
+) -> (Int32, Int32, Int32, Int32, Int32) {
   let mut endpoint_count = 0
   let mut streaming_count = 0
   let mut review_required_count = 0
@@ -788,7 +791,7 @@ fn collect_backend_diagnostics(
 fn collect_snapshot_diagnostics(
   diagnostics : Array[String],
   plans : Array[@effects.SnapshotDeltaPlan],
-) -> (Int, Int, Int, Int) {
+) -> (Int32, Int32, Int32, Int32) {
   let mut delta_count = 0
   let mut section_update_count = 0
   let mut append_item_count = 0
@@ -807,7 +810,7 @@ fn collect_snapshot_diagnostics(
 fn collect_asset_diagnostics(
   diagnostics : Array[String],
   plans : Array[@scene.SceneAssetPlan],
-) -> (Int, Int, Int, Int, Int, Int) {
+) -> (Int32, Int32, Int32, Int32, Int32, Int32) {
   let mut count = 0
   let mut package_bytes = 0
   let mut remote_count = 0
@@ -833,7 +836,7 @@ fn collect_asset_diagnostics(
 fn collect_thread_diagnostics(
   diagnostics : Array[String],
   plans : Array[@scene.SceneThreadPlan],
-) -> (Int, Int, Int, Int) {
+) -> (Int32, Int32, Int32, Int32) {
   let mut link_count = 0
   let mut visible_link_count = 0
   let mut unread_total = 0
@@ -852,7 +855,7 @@ fn collect_thread_diagnostics(
 fn collect_camera_diagnostics(
   diagnostics : Array[String],
   plans : Array[@scene.SceneCameraPlan],
-) -> (Int, Int) {
+) -> (Int32, Int32) {
   let mut count = 0
   let mut clamped_count = 0
   for plan in plans {
@@ -869,7 +872,7 @@ fn collect_camera_diagnostics(
 fn collect_scene_diagnostics(
   diagnostics : Array[String],
   plans : Array[@scene.SceneRenderPlan],
-) -> (Int, Int, Int, Int) {
+) -> (Int32, Int32, Int32, Int32) {
   let mut markers = 0
   let mut visible_markers = 0
   let mut regions = 0
@@ -888,7 +891,7 @@ fn collect_scene_diagnostics(
 fn collect_surface_diagnostics(
   diagnostics : Array[String],
   plans : Array[@scene.SceneSurfacePlan],
-) -> (Int, Int, Int, Int) {
+) -> (Int32, Int32, Int32, Int32) {
   let mut static_count = 0
   let mut canvas_count = 0
   let mut lightweight_count = 0
@@ -911,7 +914,7 @@ fn collect_surface_diagnostics(
 fn collect_quality_diagnostics(
   diagnostics : Array[String],
   plans : Array[@scene.SceneVisualQualityPlan],
-) -> (Int, Int) {
+) -> (Int32, Int32) {
   let mut issue_count = 0
   let mut degraded_count = 0
   for plan in plans {

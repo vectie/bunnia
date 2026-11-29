@@ -2,7 +2,7 @@
 fn accept_book_memory(
   books : Array[MiniTownBook],
   book_id : String,
-  delta : Int,
+  delta : Int32,
 ) -> Array[MiniTownBook] {
   let output : Array[MiniTownBook] = []
   for book in books {

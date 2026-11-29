@@ -45,7 +45,7 @@ pub fn ownership_stats(
 fn count_owned_buildings_by_visibility(
   projection : MiniTownProjection,
   visibility : String,
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for building in owned_buildings(projection) {
     if building.visibility == visibility {
@@ -56,7 +56,7 @@ fn count_owned_buildings_by_visibility(
 }
 
 ///|
-fn count_shared_buildings(projection : MiniTownProjection) -> Int {
+fn count_shared_buildings(projection : MiniTownProjection) -> Int32 {
   let mut count = 0
   for building in projection.buildings {
     if building.owner_id == projection.organization_id {

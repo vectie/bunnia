@@ -1,6 +1,6 @@
 ///|
 test "moontown generated project keeps seeded page data contract" {
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   assert_true(
     !file_content(project.files, "pages/moontown/discover.wxml").contains(
       "data-cursor=",

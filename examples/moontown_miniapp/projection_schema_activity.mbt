@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownActivityItem {
   id : String
   kind : String
@@ -8,9 +9,10 @@ pub struct MiniTownActivityItem {
   target_ref : String
   building_id : String
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownAuditEvent {
   id : String
   kind : String
@@ -22,9 +24,10 @@ pub struct MiniTownAuditEvent {
   status : String
   visibility : String
   timestamp : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownModerationCase {
   id : String
   building_id : String
@@ -35,7 +38,7 @@ pub struct MiniTownModerationCase {
   status : String
   action_label : String
   action_message : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_activity_item(
@@ -48,7 +51,7 @@ pub fn mini_town_activity_item(
   building_id~ : String,
   status~ : String,
 ) -> MiniTownActivityItem {
-  { id, kind, title, summary, actor_id, target_ref, building_id, status }
+  { id, kind, title, summary, actor_id, target_ref, building_id, status, }
 }
 
 ///|
@@ -87,8 +90,8 @@ pub fn mini_town_moderation_case(
   title~ : String,
   summary~ : String,
   status~ : String,
-  action_label? : String = "Review",
-  action_message? : String = "tab-messages",
+  action_label~ : String = "Review",
+  action_message~ : String = "tab-messages",
 ) -> MiniTownModerationCase {
   {
     id,

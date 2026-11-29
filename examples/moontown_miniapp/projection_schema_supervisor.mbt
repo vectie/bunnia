@@ -1,15 +1,17 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownSetupChoice {
   id : String
   label : String
   summary : String
   selected : Bool
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownSupervisorDraft {
   profile_id : String
-  version : Int
+  version : Int32
   name : String
   avatar_ref : String
   archetype_id : String
@@ -23,9 +25,10 @@ pub struct MiniTownSupervisorDraft {
   consent_bookkeeper_review : Bool
   consent_terms : Bool
   terms_version : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownSupervisorSetup {
   state : String
   current_step : String
@@ -37,9 +40,10 @@ pub struct MiniTownSupervisorSetup {
   activated : Bool
   runtime_status : String
   bookkeeper_status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownSupervisorControl {
   agent_id : String
   profile_id : String
@@ -47,11 +51,12 @@ pub struct MiniTownSupervisorControl {
   avatar_ref : String
   status : String
   controllable : Bool
-  child_count : Int
-  child_limit : Int
-} derive(Debug, Eq)
+  child_count : Int32
+  child_limit : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownChildWorker {
   agent_id : String
   supervisor_agent_id : String
@@ -60,9 +65,10 @@ pub struct MiniTownChildWorker {
   task_title : String
   run_id : String
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownAcceptanceReceipt {
   id : String
   submission_id : String
@@ -74,22 +80,22 @@ pub struct MiniTownAcceptanceReceipt {
   summary : String
   status : String
   deep_link : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_setup_choice(
   id~ : String,
   label~ : String,
   summary~ : String,
-  selected? : Bool = false,
+  selected~ : Bool = false,
 ) -> MiniTownSetupChoice {
-  { id, label, summary, selected }
+  { id, label, summary, selected, }
 }
 
 ///|
 pub fn mini_town_supervisor_draft(
   profile_id~ : String,
-  version~ : Int,
+  version~ : Int32,
   name~ : String,
   avatar_ref~ : String,
   archetype_id~ : String,
@@ -99,10 +105,10 @@ pub fn mini_town_supervisor_draft(
   workspace_id~ : String,
   building_id~ : String,
   book_id~ : String,
-  consent_agent_control? : Bool = false,
-  consent_bookkeeper_review? : Bool = false,
-  consent_terms? : Bool = false,
-  terms_version? : String = "2026-08",
+  consent_agent_control~ : Bool = false,
+  consent_bookkeeper_review~ : Bool = false,
+  consent_terms~ : Bool = false,
+  terms_version~ : String = "2026-08",
 ) -> MiniTownSupervisorDraft {
   {
     profile_id,
@@ -131,10 +137,10 @@ pub fn mini_town_supervisor_setup(
   archetypes~ : Array[MiniTownSetupChoice],
   tones~ : Array[MiniTownSetupChoice],
   capabilities~ : Array[MiniTownSetupChoice],
-  ready? : Bool = false,
-  activated? : Bool = false,
-  runtime_status? : String = "not_started",
-  bookkeeper_status? : String = "not_requested",
+  ready~ : Bool = false,
+  activated~ : Bool = false,
+  runtime_status~ : String = "not_started",
+  bookkeeper_status~ : String = "not_requested",
 ) -> MiniTownSupervisorSetup {
   {
     state,
@@ -157,9 +163,9 @@ pub fn mini_town_supervisor_control(
   name~ : String,
   avatar_ref~ : String,
   status~ : String,
-  controllable? : Bool = true,
-  child_count? : Int = 0,
-  child_limit? : Int = 3,
+  controllable~ : Bool = true,
+  child_count~ : Int32 = 0,
+  child_limit~ : Int32 = 3,
 ) -> MiniTownSupervisorControl {
   {
     agent_id,
@@ -183,7 +189,7 @@ pub fn mini_town_child_worker(
   run_id~ : String,
   status~ : String,
 ) -> MiniTownChildWorker {
-  { agent_id, supervisor_agent_id, name, task_id, task_title, run_id, status }
+  { agent_id, supervisor_agent_id, name, task_id, task_title, run_id, status, }
 }
 
 ///|

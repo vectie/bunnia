@@ -1,6 +1,6 @@
 ///|
 test "moontown miniapp renders the supervisor control inbox" {
-  let messages = tab_page(demo_projection(), "messages")
+  let messages = tab_page(@moontown_miniapp.demo_projection(), "messages")
   assert_true(has_no_forbidden_ordinary_copy(messages.wxml))
   assert_true(messages.wxml.contains("data-active-tab=\"messages\""))
   assert_true(messages.wxml.contains("<text>Inbox</text>"))
@@ -65,7 +65,10 @@ test "moontown miniapp renders the supervisor control inbox" {
 
 ///|
 test "moontown Messages exposes recovery controls when work fails" {
-  let projection = reject_review(demo_projection(), "review-policy-memory")
+  let projection = @moontown_miniapp.reject_review(
+    @moontown_miniapp.demo_projection(),
+    "review-policy-memory",
+  )
   let messages = tab_page(projection, "messages")
   assert_true(messages.wxml.contains("<text>Inbox</text>"))
   assert_true(messages.wxml.contains("moontown-message-notices"))

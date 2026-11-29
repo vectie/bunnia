@@ -130,23 +130,6 @@ fn notification_row_visibility(notice : MiniTownNotification) -> String {
 }
 
 ///|
-fn notification_avatar_label(kind : String) -> String {
-  if kind == "agent-run" {
-    "A"
-  } else if kind == "review" {
-    "R"
-  } else if kind == "interaction" {
-    "I"
-  } else if kind == "follow" {
-    "F"
-  } else if kind == "subscription" {
-    "S"
-  } else {
-    "M"
-  }
-}
-
-///|
 fn notification_unread_indicator(notice : MiniTownNotification) -> @bunnia.Node {
   if notice.unread {
     @bunnia.view_with_attrs([@bunnia.class_name("moontown-chat-unread-dot")], [])

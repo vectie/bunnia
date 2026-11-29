@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownDiscoveryItem {
   id : String
   kind : String
@@ -7,15 +8,16 @@ pub struct MiniTownDiscoveryItem {
   target_ref : String
   visibility : String
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownDiscoveryFilter {
   id : String
   label : String
   kind : String
   placeable_only : Bool
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_discovery_item(
@@ -27,7 +29,7 @@ pub fn mini_town_discovery_item(
   visibility~ : String,
   status~ : String,
 ) -> MiniTownDiscoveryItem {
-  { id, kind, title, summary, target_ref, visibility, status }
+  { id, kind, title, summary, target_ref, visibility, status, }
 }
 
 ///|
@@ -35,7 +37,7 @@ pub fn mini_town_discovery_filter(
   id~ : String,
   label~ : String,
   kind~ : String,
-  placeable_only? : Bool = false,
+  placeable_only~ : Bool = false,
 ) -> MiniTownDiscoveryFilter {
-  { id, label, kind, placeable_only }
+  { id, label, kind, placeable_only, }
 }

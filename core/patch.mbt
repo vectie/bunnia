@@ -1,40 +1,47 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum PatchKind {
   Set
   Append
   Remove
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct Patch {
   kind : PatchKind
   path : String
   value_json : String
-  estimated_bytes : Int
-} derive(Debug, Eq)
+  estimated_bytes : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct PatchBudget {
-  max_patches : Int
-  max_patch_bytes : Int
-} derive(Debug, Eq)
+  max_patches : Int32
+  max_patch_bytes : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct PatchPlan {
   patches : Array[Patch]
-  total_estimated_bytes : Int
+  total_estimated_bytes : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
-pub fn patch_budget(max_patches~ : Int, max_patch_bytes~ : Int) -> PatchBudget {
-  { max_patches, max_patch_bytes }
+pub fn patch_budget(
+  max_patches~ : Int32,
+  max_patch_bytes~ : Int32,
+) -> PatchBudget {
+  { max_patches, max_patch_bytes, }
 }
 
 ///|
 pub fn default_patch_budget() -> PatchBudget {
-  { max_patches: 64, max_patch_bytes: 8192 }
+  { max_patches: 64, max_patch_bytes: 8192, }
 }
 
 ///|

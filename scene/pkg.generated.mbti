@@ -25,11 +25,11 @@ pub fn default_scene_thread_budget() -> SceneThreadBudget
 
 pub fn default_scene_visual_quality_budget() -> SceneVisualQualityBudget
 
-pub fn image_asset(String, String, Int) -> SceneAsset
+pub fn image_asset(String, String, Int32) -> SceneAsset
 
-pub fn layer(String, Int, Array[SceneMarker], regions? : Array[SceneRegion]) -> SceneLayer
+pub fn layer(String, Int32, Array[SceneMarker], regions? : Array[SceneRegion]) -> SceneLayer
 
-pub fn marker(id~ : String, label~ : String, x~ : Int, y~ : Int, status? : String, tap_message? : String, asset_ref? : String, hit_width? : Int, hit_height? : Int) -> SceneMarker
+pub fn marker(id~ : String, label~ : String, x~ : Int32, y~ : Int32, status? : String, tap_message? : String, asset_ref? : String, hit_width? : Int32, hit_height? : Int32) -> SceneMarker
 
 pub fn plan_scene_assets(Array[SceneAsset]) -> SceneAssetPlan
 
@@ -65,57 +65,57 @@ pub fn plan_scene_visual_quality_viewport(Scene, SceneViewport, SceneRenderBudge
 
 pub fn plan_scene_visual_quality_with_budget(Scene, SceneRenderBudget, SceneAssetBudget, SceneVisualQualityBudget) -> SceneVisualQualityPlan
 
-pub fn region(id~ : String, label~ : String, x~ : Int, y~ : Int, width~ : Int, height~ : Int, status? : String, tap_message? : String) -> SceneRegion
+pub fn region(id~ : String, label~ : String, x~ : Int32, y~ : Int32, width~ : Int32, height~ : Int32, status? : String, tap_message? : String) -> SceneRegion
 
 pub fn remote_image_asset(String, String) -> SceneAsset
 
 pub fn scene(String, SceneSize, Array[SceneLayer], assets? : Array[SceneAsset]) -> Scene
 
-pub fn scene_asset(id~ : String, kind~ : SceneAssetKind, src~ : String, estimated_bytes? : Int, remote? : Bool) -> SceneAsset
+pub fn scene_asset(id~ : String, kind~ : SceneAssetKind, src~ : String, estimated_bytes? : Int32, remote? : Bool) -> SceneAsset
 
-pub fn scene_asset_budget(max_assets~ : Int, max_package_bytes~ : Int, max_remote_assets~ : Int) -> SceneAssetBudget
+pub fn scene_asset_budget(max_assets~ : Int32, max_package_bytes~ : Int32, max_remote_assets~ : Int32) -> SceneAssetBudget
 
 pub fn scene_asset_kind_id(SceneAssetKind) -> String
 
 pub fn scene_asset_policy(approved_remote_domains~ : Array[String], require_https? : Bool) -> SceneAssetPolicy
 
-pub fn scene_camera(scene_id~ : String, x~ : Int, y~ : Int, width~ : Int, height~ : Int, zoom_percent? : Int) -> SceneCamera
+pub fn scene_camera(scene_id~ : String, x~ : Int32, y~ : Int32, width~ : Int32, height~ : Int32, zoom_percent? : Int32) -> SceneCamera
 
-pub fn scene_camera_budget(min_zoom_percent? : Int, max_zoom_percent? : Int, min_viewport_width? : Int, min_viewport_height? : Int) -> SceneCameraBudget
+pub fn scene_camera_budget(min_zoom_percent? : Int32, max_zoom_percent? : Int32, min_viewport_width? : Int32, min_viewport_height? : Int32) -> SceneCameraBudget
 
-pub fn scene_camera_from_viewport(String, SceneViewport, zoom_percent? : Int) -> SceneCamera
+pub fn scene_camera_from_viewport(String, SceneViewport, zoom_percent? : Int32) -> SceneCamera
 
-pub fn scene_marker_count(Scene) -> Int
+pub fn scene_marker_count(Scene) -> Int32
 
-pub fn scene_marker_thread_link(id~ : String, scene_id~ : String, marker_id~ : String, thread_id~ : String, subject_ref? : String, status? : String, unread_count? : Int, open_message? : String) -> SceneThreadLink
+pub fn scene_marker_thread_link(id~ : String, scene_id~ : String, marker_id~ : String, thread_id~ : String, subject_ref? : String, status? : String, unread_count? : Int32, open_message? : String) -> SceneThreadLink
 
 pub fn scene_quality_id(SceneQualityLevel) -> String
 
-pub fn scene_region_count(Scene) -> Int
+pub fn scene_region_count(Scene) -> Int32
 
-pub fn scene_region_thread_link(id~ : String, scene_id~ : String, region_id~ : String, thread_id~ : String, subject_ref? : String, status? : String, unread_count? : Int, open_message? : String) -> SceneThreadLink
+pub fn scene_region_thread_link(id~ : String, scene_id~ : String, region_id~ : String, thread_id~ : String, subject_ref? : String, status? : String, unread_count? : Int32, open_message? : String) -> SceneThreadLink
 
-pub fn scene_render_budget(max_layers~ : Int, max_markers~ : Int, max_static_assets~ : Int, max_regions? : Int) -> SceneRenderBudget
+pub fn scene_render_budget(max_layers~ : Int32, max_markers~ : Int32, max_static_assets~ : Int32, max_regions? : Int32) -> SceneRenderBudget
 
 pub fn scene_render_mode_id(SceneRenderMode) -> String
 
-pub fn scene_size(Int, Int) -> SceneSize
+pub fn scene_size(Int32, Int32) -> SceneSize
 
 pub fn scene_surface_preference_id(SceneSurfacePreference) -> String
 
-pub fn scene_thread_budget(max_visible_links? : Int, max_unread_total? : Int, max_orphan_links? : Int, max_links_without_open_message? : Int) -> SceneThreadBudget
+pub fn scene_thread_budget(max_visible_links? : Int32, max_unread_total? : Int32, max_orphan_links? : Int32, max_links_without_open_message? : Int32) -> SceneThreadBudget
 
-pub fn scene_thread_link(id~ : String, scene_id~ : String, subject_kind~ : String, subject_id~ : String, thread_id~ : String, subject_ref? : String, status? : String, unread_count? : Int, open_message? : String) -> SceneThreadLink
+pub fn scene_thread_link(id~ : String, scene_id~ : String, subject_kind~ : String, subject_id~ : String, thread_id~ : String, subject_ref? : String, status? : String, unread_count? : Int32, open_message? : String) -> SceneThreadLink
 
 pub fn scene_thread_overlay(Array[SceneThreadLink]) -> @core.Node
 
-pub fn scene_viewport(x~ : Int, y~ : Int, width~ : Int, height~ : Int) -> SceneViewport
+pub fn scene_viewport(x~ : Int32, y~ : Int32, width~ : Int32, height~ : Int32) -> SceneViewport
 
-pub fn scene_visible_marker_count(Scene, SceneViewport) -> Int
+pub fn scene_visible_marker_count(Scene, SceneViewport) -> Int32
 
-pub fn scene_visible_region_count(Scene, SceneViewport) -> Int
+pub fn scene_visible_region_count(Scene, SceneViewport) -> Int32
 
-pub fn scene_visual_quality_budget(min_width~ : Int, min_height~ : Int, max_markers_without_status~ : Int, max_markers_without_tap~ : Int, max_markers_without_asset_ref~ : Int, max_unresolved_asset_refs~ : Int, max_regions_without_status? : Int, max_regions_without_tap? : Int, min_hit_width? : Int, min_hit_height? : Int, max_small_hit_targets? : Int) -> SceneVisualQualityBudget
+pub fn scene_visual_quality_budget(min_width~ : Int32, min_height~ : Int32, max_markers_without_status~ : Int32, max_markers_without_tap~ : Int32, max_markers_without_asset_ref~ : Int32, max_unresolved_asset_refs~ : Int32, max_regions_without_status? : Int32, max_regions_without_tap? : Int32, min_hit_width? : Int32, min_hit_height? : Int32, max_small_hit_targets? : Int32) -> SceneVisualQualityBudget
 
 pub fn select_scene_marker(String, String) -> @core.Patch
 
@@ -129,11 +129,11 @@ pub fn select_scene_thread(String, String, String, String) -> @core.Patch
 
 pub fn set_scene_camera(String, SceneCamera) -> @core.Patch
 
-pub fn set_scene_camera_position(String, Int, Int) -> @core.Patch
+pub fn set_scene_camera_position(String, Int32, Int32) -> @core.Patch
 
 pub fn set_scene_camera_viewport(String, SceneViewport) -> @core.Patch
 
-pub fn set_scene_camera_zoom(String, Int) -> @core.Patch
+pub fn set_scene_camera_zoom(String, Int32) -> @core.Patch
 
 pub fn set_scene_marker_status(String, String, String) -> @core.Patch
 
@@ -141,9 +141,9 @@ pub fn set_scene_region_status(String, String, String) -> @core.Patch
 
 pub fn set_scene_thread_status(String, String, String) -> @core.Patch
 
-pub fn set_scene_thread_unread(String, String, Int) -> @core.Patch
+pub fn set_scene_thread_unread(String, String, Int32) -> @core.Patch
 
-pub fn sprite_asset(String, String, Int) -> SceneAsset
+pub fn sprite_asset(String, String, Int32) -> SceneAsset
 
 pub fn static_scene_view(Scene) -> @core.Node
 
@@ -155,81 +155,90 @@ pub fn static_scene_view_with_viewport(Scene, SceneViewport, budget? : SceneRend
 
 pub fn static_scene_with_threads(Scene, Array[SceneThreadLink]) -> @core.Node
 
-pub fn static_scene_with_windowed_threads(Scene, Array[SceneThreadLink], total_count~ : Int, offset? : Int) -> @core.Node
+pub fn static_scene_with_windowed_threads(Scene, Array[SceneThreadLink], total_count~ : Int32, offset? : Int32) -> @core.Node
 
-pub fn tile_asset(String, String, Int) -> SceneAsset
+pub fn tile_asset(String, String, Int32) -> SceneAsset
 
-pub fn windowed_anchored_scene_thread_overlay(Scene, Array[SceneThreadLink], total_count~ : Int, offset? : Int) -> @core.Node
+pub fn windowed_anchored_scene_thread_overlay(Scene, Array[SceneThreadLink], total_count~ : Int32, offset? : Int32) -> @core.Node
 
-pub fn windowed_anchored_scene_thread_overlay_with_viewport(Scene, SceneViewport, Array[SceneThreadLink], total_count~ : Int, offset? : Int) -> @core.Node
+pub fn windowed_anchored_scene_thread_overlay_with_viewport(Scene, SceneViewport, Array[SceneThreadLink], total_count~ : Int32, offset? : Int32) -> @core.Node
 
-pub fn windowed_scene_thread_overlay(Array[SceneThreadLink], total_count~ : Int, offset? : Int) -> @core.Node
+pub fn windowed_scene_thread_overlay(Array[SceneThreadLink], total_count~ : Int32, offset? : Int32) -> @core.Node
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct Scene {
   id : String
   size : SceneSize
   layers : Array[SceneLayer]
   assets : Array[SceneAsset]
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneAsset {
   id : String
   kind : SceneAssetKind
   src : String
-  estimated_bytes : Int
+  estimated_bytes : Int32
   remote : Bool
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneAssetBudget {
-  max_assets : Int
-  max_package_bytes : Int
-  max_remote_assets : Int
-} derive(Eq, @debug.Debug)
+  max_assets : Int32
+  max_package_bytes : Int32
+  max_remote_assets : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SceneAssetKind {
   Image
   Sprite
   Tile
   RemoteImage
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneAssetPlan {
   assets : Array[SceneAsset]
-  package_bytes : Int
-  remote_assets : Int
-  insecure_remote_asset_count : Int
-  unapproved_remote_asset_count : Int
+  package_bytes : Int32
+  remote_assets : Int32
+  insecure_remote_asset_count : Int32
+  unapproved_remote_asset_count : Int32
   unapproved_remote_asset_ids : Array[String]
-  deferred_asset_count : Int
+  deferred_asset_count : Int32
   deferred_asset_ids : Array[String]
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneAssetPolicy {
   approved_remote_domains : Array[String]
   require_https : Bool
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneCamera {
   scene_id : String
-  x : Int
-  y : Int
-  width : Int
-  height : Int
-  zoom_percent : Int
-} derive(Eq, @debug.Debug)
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+  zoom_percent : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneCameraBudget {
-  min_zoom_percent : Int
-  max_zoom_percent : Int
-  min_viewport_width : Int
-  min_viewport_height : Int
-} derive(Eq, @debug.Debug)
+  min_zoom_percent : Int32
+  max_zoom_percent : Int32
+  min_viewport_width : Int32
+  min_viewport_height : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneCameraPlan {
   scene_id : String
   requested : SceneCamera
@@ -238,75 +247,84 @@ pub struct SceneCameraPlan {
   clamped : Bool
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneLayer {
   id : String
-  z_index : Int
+  z_index : Int32
   markers : Array[SceneMarker]
   regions : Array[SceneRegion]
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneMarker {
   id : String
   label : String
-  x : Int
-  y : Int
+  x : Int32
+  y : Int32
   status : String
   tap_message : String
   asset_ref : String
-  hit_width : Int
-  hit_height : Int
-} derive(Eq, @debug.Debug)
+  hit_width : Int32
+  hit_height : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SceneQualityLevel {
   FullQuality
   BalancedQuality
   LightweightQuality
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneRegion {
   id : String
   label : String
-  x : Int
-  y : Int
-  width : Int
-  height : Int
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
   status : String
   tap_message : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneRenderBudget {
-  max_layers : Int
-  max_markers : Int
-  max_regions : Int
-  max_static_assets : Int
-} derive(Eq, @debug.Debug)
+  max_layers : Int32
+  max_markers : Int32
+  max_regions : Int32
+  max_static_assets : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SceneRenderMode {
   StaticMarkup
   CanvasSurface
   LightweightMarkup
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneRenderPlan {
   mode : SceneRenderMode
   quality : SceneQualityLevel
-  layer_count : Int
-  marker_count : Int
-  visible_marker_count : Int
-  region_count : Int
-  visible_region_count : Int
-  asset_count : Int
+  layer_count : Int32
+  marker_count : Int32
+  visible_marker_count : Int32
+  region_count : Int32
+  visible_region_count : Int32
+  asset_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneSize {
-  width : Int
-  height : Int
-} derive(Eq, @debug.Debug)
+  width : Int32
+  height : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneSurfacePlan {
   adapter : @core.PlatformAdapter
   render_plan : SceneRenderPlan
@@ -316,21 +334,24 @@ pub struct SceneSurfacePlan {
   fallback : Bool
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SceneSurfacePreference {
   PreferStaticSurface
   PreferCanvasSurface
   PreferLightweightSurface
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneThreadBudget {
-  max_visible_links : Int
-  max_unread_total : Int
-  max_orphan_links : Int
-  max_links_without_open_message : Int
-} derive(Eq, @debug.Debug)
+  max_visible_links : Int32
+  max_unread_total : Int32
+  max_orphan_links : Int32
+  max_links_without_open_message : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneThreadLink {
   id : String
   scene_id : String
@@ -339,62 +360,65 @@ pub struct SceneThreadLink {
   thread_id : String
   subject_ref : String
   status : String
-  unread_count : Int
+  unread_count : Int32
   open_message : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneThreadPlan {
   scene_id : String
-  total_link_count : Int
-  visible_link_count : Int
-  hidden_link_count : Int
-  unread_total : Int
-  links_with_unread_count : Int
-  orphan_link_count : Int
-  links_without_open_message_count : Int
+  total_link_count : Int32
+  visible_link_count : Int32
+  hidden_link_count : Int32
+  unread_total : Int32
+  links_with_unread_count : Int32
+  orphan_link_count : Int32
+  links_without_open_message_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneViewport {
-  x : Int
-  y : Int
-  width : Int
-  height : Int
-} derive(Eq, @debug.Debug)
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneVisualQualityBudget {
-  min_width : Int
-  min_height : Int
-  max_markers_without_status : Int
-  max_markers_without_tap : Int
-  max_markers_without_asset_ref : Int
-  max_unresolved_asset_refs : Int
-  max_regions_without_status : Int
-  max_regions_without_tap : Int
-  min_hit_width : Int
-  min_hit_height : Int
-  max_small_hit_targets : Int
-} derive(Eq, @debug.Debug)
+  min_width : Int32
+  min_height : Int32
+  max_markers_without_status : Int32
+  max_markers_without_tap : Int32
+  max_markers_without_asset_ref : Int32
+  max_unresolved_asset_refs : Int32
+  max_regions_without_status : Int32
+  max_regions_without_tap : Int32
+  min_hit_width : Int32
+  min_hit_height : Int32
+  max_small_hit_targets : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SceneVisualQualityPlan {
   render_plan : SceneRenderPlan
   asset_plan : SceneAssetPlan
-  marker_count : Int
-  region_count : Int
-  markers_without_status_count : Int
-  markers_without_tap_count : Int
-  markers_without_asset_ref_count : Int
-  unresolved_asset_ref_count : Int
-  regions_without_status_count : Int
-  regions_without_tap_count : Int
-  small_hit_target_count : Int
+  marker_count : Int32
+  region_count : Int32
+  markers_without_status_count : Int32
+  markers_without_tap_count : Int32
+  markers_without_asset_ref_count : Int32
+  unresolved_asset_ref_count : Int32
+  regions_without_status_count : Int32
+  regions_without_tap_count : Int32
+  small_hit_target_count : Int32
   degraded : Bool
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
 // Type aliases
 
 // Traits
-

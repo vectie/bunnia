@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum EffectKind {
   Request
   Navigate
@@ -9,37 +10,39 @@ pub(all) enum EffectKind {
   Stream
   Cancel
   Retry
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct Effect {
   id : String
   kind : EffectKind
   target : String
   payload_key : String
   message : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct EffectPlan {
   platform : @core.Platform
   adapter : @core.PlatformAdapter
-  effect_count : Int
-  cloud_function_count : Int
-  stream_effect_count : Int
+  effect_count : Int32
+  cloud_function_count : Int32
+  stream_effect_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn effect(
   id~ : String,
   kind~ : EffectKind,
   target~ : String,
-  payload_key? : String = "",
-  message? : String = "",
+  payload_key~ : String = "",
+  message~ : String = "",
 ) -> Effect {
-  { id, kind, target, payload_key, message }
+  { id, kind, target, payload_key, message, }
 }
 
 ///|

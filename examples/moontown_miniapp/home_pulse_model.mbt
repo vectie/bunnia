@@ -19,5 +19,5 @@ fn home_pulse_row(
   action_message~ : String,
   target_tab~ : String,
 ) -> HomePulseRow {
-  { id, title, summary, status, action_label, action_message, target_tab }
+  { id, title, summary, status, action_label, action_message, target_tab, }
 }

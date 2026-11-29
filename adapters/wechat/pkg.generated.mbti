@@ -8,7 +8,7 @@ import {
 }
 
 // Values
-pub fn build_budget(max_pages~ : Int, max_files~ : Int, max_total_bytes~ : Int, max_wxml_bytes~ : Int, max_wxss_bytes~ : Int, max_js_bytes~ : Int, max_initial_data_bytes~ : Int, max_event_patch_bytes~ : Int, max_event_patch_operations~ : Int, max_page_first_screen_bytes~ : Int, max_page_update_payload_bytes~ : Int, max_page_update_operations~ : Int) -> WechatBuildBudget
+pub fn build_budget(max_pages~ : Int32, max_files~ : Int32, max_total_bytes~ : Int32, max_wxml_bytes~ : Int32, max_wxss_bytes~ : Int32, max_js_bytes~ : Int32, max_initial_data_bytes~ : Int32, max_event_patch_bytes~ : Int32, max_event_patch_operations~ : Int32, max_page_first_screen_bytes~ : Int32, max_page_update_payload_bytes~ : Int32, max_page_update_operations~ : Int32) -> WechatBuildBudget
 
 pub fn default_build_budget() -> WechatBuildBudget
 
@@ -63,112 +63,120 @@ pub fn runtime(initial_data_json? : String, event_patches? : Array[WechatEventPa
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct WechatBuildBudget {
-  max_pages : Int
-  max_files : Int
-  max_total_bytes : Int
-  max_wxml_bytes : Int
-  max_wxss_bytes : Int
-  max_js_bytes : Int
-  max_initial_data_bytes : Int
-  max_event_patch_bytes : Int
-  max_event_patch_operations : Int
-  max_page_first_screen_bytes : Int
-  max_page_update_payload_bytes : Int
-  max_page_update_operations : Int
-} derive(Eq, @debug.Debug)
+  max_pages : Int32
+  max_files : Int32
+  max_total_bytes : Int32
+  max_wxml_bytes : Int32
+  max_wxss_bytes : Int32
+  max_js_bytes : Int32
+  max_initial_data_bytes : Int32
+  max_event_patch_bytes : Int32
+  max_event_patch_operations : Int32
+  max_page_first_screen_bytes : Int32
+  max_page_update_payload_bytes : Int32
+  max_page_update_operations : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatBuildReport {
-  page_count : Int
-  file_count : Int
-  total_bytes : Int
-  wxml_bytes : Int
-  wxss_bytes : Int
-  js_bytes : Int
-  initial_data_bytes : Int
-  event_patch_bytes : Int
-  event_patch_operation_count : Int
-  missing_event_patch_count : Int
-  orphan_event_patch_count : Int
-  max_page_first_screen_bytes : Int
-  max_page_update_payload_bytes : Int
-  max_page_update_operation_count : Int
-  recommended_main_package_bytes : Int
+  page_count : Int32
+  file_count : Int32
+  total_bytes : Int32
+  wxml_bytes : Int32
+  wxss_bytes : Int32
+  js_bytes : Int32
+  initial_data_bytes : Int32
+  event_patch_bytes : Int32
+  event_patch_operation_count : Int32
+  missing_event_patch_count : Int32
+  orphan_event_patch_count : Int32
+  max_page_first_screen_bytes : Int32
+  max_page_update_payload_bytes : Int32
+  max_page_update_operation_count : Int32
+  recommended_main_package_bytes : Int32
   package_size_advisory : String
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatEventPatch {
   message : String
   patches : Array[@core.Patch]
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatFile {
   path : String
   content : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatManifestFile {
   path : String
   kind : String
   route : String
-  bytes : Int
-} derive(Eq, @debug.Debug)
+  bytes : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatManifestPage {
   name : String
   route : String
-  node_count : Int
-  depth : Int
-  windowed_list_count : Int
-  list_total_count : Int
-  list_visible_count : Int
-  unwindowed_list_child_count : Int
-  unkeyed_list_child_count : Int
-  duplicate_list_key_count : Int
-  component_count : Int
-  event_count : Int
-  backend_event_count : Int
-  backend_stream_count : Int
-  backend_review_count : Int
-  backend_cancel_count : Int
-  backend_retry_count : Int
-  scene_count : Int
-  scene_marker_count : Int
-  scene_visible_marker_count : Int
-  scene_region_count : Int
-  scene_visible_region_count : Int
-  scene_asset_count : Int
+  node_count : Int32
+  depth : Int32
+  windowed_list_count : Int32
+  list_total_count : Int32
+  list_visible_count : Int32
+  unwindowed_list_child_count : Int32
+  unkeyed_list_child_count : Int32
+  duplicate_list_key_count : Int32
+  component_count : Int32
+  event_count : Int32
+  backend_event_count : Int32
+  backend_stream_count : Int32
+  backend_review_count : Int32
+  backend_cancel_count : Int32
+  backend_retry_count : Int32
+  scene_count : Int32
+  scene_marker_count : Int32
+  scene_visible_marker_count : Int32
+  scene_region_count : Int32
+  scene_visible_region_count : Int32
+  scene_asset_count : Int32
   scene_assets : Array[WechatManifestSceneAsset]
-  scene_package_bytes : Int
-  scene_remote_asset_count : Int
-  degraded_scene_count : Int
-  missing_event_patch_count : Int
-  orphan_event_patch_count : Int
-  initial_data_bytes : Int
-  event_patch_bytes : Int
-  event_patch_operation_count : Int
-  first_screen_bytes : Int
-  update_payload_bytes : Int
-  update_operation_count : Int
-  file_bytes : Int
+  scene_package_bytes : Int32
+  scene_remote_asset_count : Int32
+  degraded_scene_count : Int32
+  missing_event_patch_count : Int32
+  orphan_event_patch_count : Int32
+  initial_data_bytes : Int32
+  event_patch_bytes : Int32
+  event_patch_operation_count : Int32
+  first_screen_bytes : Int32
+  update_payload_bytes : Int32
+  update_operation_count : Int32
+  file_bytes : Int32
   render_budget : @core.RenderBudget
   render_diagnostics : Array[String]
   diagnostics : Array[String]
-  diagnostic_count : Int
+  diagnostic_count : Int32
   status : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatManifestSceneAsset {
   route : String
   id : String
   kind : String
   src : String
   remote : Bool
-  estimated_bytes : Int
-} derive(Eq, @debug.Debug)
+  estimated_bytes : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatPage {
   wxml : String
   wxss : String
@@ -177,61 +185,65 @@ pub struct WechatPage {
   plan : @core.RenderPlan
   render_budget : @core.RenderBudget
   scene_assets : Array[WechatSceneAsset]
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatProject {
   name : String
   route : String
   page : WechatPage
   pages : Array[WechatProjectPage]
-  page_count : Int
+  page_count : Int32
   manifest : WechatProjectManifest
   files : Array[WechatFile]
-  total_bytes : Int
+  total_bytes : Int32
   report : WechatBuildReport
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatProjectManifest {
   name : String
   entry_route : String
-  page_count : Int
-  app_file_count : Int
-  app_total_bytes : Int
-  scene_asset_count : Int
-  scene_remote_asset_count : Int
-  scene_package_bytes : Int
-  diagnostic_route_count : Int
-  diagnostic_count : Int
+  page_count : Int32
+  app_file_count : Int32
+  app_total_bytes : Int32
+  scene_asset_count : Int32
+  scene_remote_asset_count : Int32
+  scene_package_bytes : Int32
+  diagnostic_route_count : Int32
+  diagnostic_count : Int32
   pages : Array[WechatManifestPage]
   files : Array[WechatManifestFile]
   scene_assets : Array[WechatManifestSceneAsset]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatProjectPage {
   name : String
   route : String
   page : WechatPage
   runtime : WechatRuntime
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatRuntime {
   initial_data_json : String
   event_patches : Array[WechatEventPatch]
   page_methods_js : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct WechatSceneAsset {
   id : String
   kind : String
   src : String
   source_path : String
   remote : Bool
-  estimated_bytes : Int
-} derive(Eq, @debug.Debug)
+  estimated_bytes : Int32
+}
 
 // Type aliases
 
 // Traits
-

@@ -80,7 +80,7 @@ fn run_action_button(action : MiniTownRunAction) -> @bunnia.Node {
   ]
   if action.target_ref.has_prefix("building:") {
     let building_id = action.target_ref
-      .sub(start=9, end=action.target_ref.length())
+      .exact_view(start=9, end=action.target_ref.length())
       .to_owned()
     attrs.push(@bunnia.data("building-id", building_id))
     attrs.push(town_place_route_attr(building_id))
@@ -89,7 +89,7 @@ fn run_action_button(action : MiniTownRunAction) -> @bunnia.Node {
       @bunnia.data(
         "run-id",
         action.target_ref
-        .sub(start=4, end=action.target_ref.length())
+        .exact_view(start=4, end=action.target_ref.length())
         .to_owned(),
       ),
     )

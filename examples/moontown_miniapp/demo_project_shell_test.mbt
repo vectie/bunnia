@@ -1,13 +1,13 @@
 ///|
 test "moontown generated project keeps shell files pages assets and ordinary guards" {
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   assert_true(has_no_forbidden_generated_ordinary_wxml(project.files))
   assert_true(has_reviewer_diagnostics_allowlist(project.files))
   assert_true(generated_contract_data_stays_out_of_ordinary_wxml(project.files))
   assert_true(generated_wxss_has_tile_visual_system(project.files))
   assert_true(
     backend_contract_contains(
-      demo_backend_contract(),
+      @moontown_miniapp.demo_backend_contract(),
       "update-private-building",
       "/miniapp/buildings/update",
     ),

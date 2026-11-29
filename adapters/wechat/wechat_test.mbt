@@ -10,7 +10,7 @@ fn test_backend_contract() -> @effects.BackendContract {
 
 ///|
 test "wechat project config permits the local DevTools backend loop" {
-  let project = generate_project(
+  let project = @wechat.generate_project(
     name="Local Backend",
     route="pages/local/index",
     root=@core.page([@core.text("Local")]),
@@ -21,7 +21,7 @@ test "wechat project config permits the local DevTools backend loop" {
 
 ///|
 test "wechat generator preserves binding operators and escapes literal XML" {
-  let project = generate_project(
+  let project = @wechat.generate_project(
     name="WXML Escape",
     route="pages/escape/index",
     root=@core.page([
@@ -41,7 +41,7 @@ test "wechat generator preserves binding operators and escapes literal XML" {
 
 ///|
 test "wechat request adapter records replayable request data" {
-  let js = generate_request_adapter(test_backend_contract())
+  let js = @wechat.generate_request_adapter(test_backend_contract())
   assert_true(js.contains("const requestPayload"))
   assert_true(js.contains("endpoint.p ? page.data[endpoint.p]"))
   assert_true(js.contains("replayKey"))
@@ -53,7 +53,7 @@ test "wechat request adapter records replayable request data" {
 
 ///|
 test "wechat request adapter carries session headers and response keys" {
-  let js = generate_request_adapter(test_backend_contract())
+  let js = @wechat.generate_request_adapter(test_backend_contract())
   assert_true(js.contains("s:\"bunniaSessionId\""))
   assert_true(js.contains("h:\"x-miniapp-session\""))
   assert_true(js.contains("header: __bunniaRequestHeaders(page, endpointId)"))
@@ -67,7 +67,7 @@ test "wechat request adapter carries session headers and response keys" {
 
 ///|
 test "wechat request adapter maps backend result states" {
-  let js = generate_request_adapter(test_backend_contract())
+  let js = @wechat.generate_request_adapter(test_backend_contract())
   assert_true(js.contains("state'] = 'ready'"))
   assert_true(js.contains("state'] = 'failed'"))
   assert_true(js.contains("message.indexOf('timeout')"))
@@ -108,18 +108,18 @@ test "wechat backend dispatch handles agent cancel and retry endpoint kinds" {
       "retry-agent-run", "/agent/run/retry", "runRetry", "retryResult",
     ),
   ])
-  let project = generate_project_with_runtime_and_backend(
+  let project = @wechat.generate_project_with_runtime_and_backend(
     name="Agent Ops",
     route="pages/ops/index",
     root=@core.page([
       @core.button("Cancel", "cancel-agent-run"),
       @core.button("Retry", "retry-agent-run"),
     ]),
-    runtime=runtime(event_patches=[
-      event_patch("cancel-agent-run", [
+    runtime=@wechat.runtime(event_patches=[
+      @wechat.event_patch("cancel-agent-run", [
         @core.set_string("backend.cancel-agent-run.state", "cancelled"),
       ]),
-      event_patch("retry-agent-run", [
+      @wechat.event_patch("retry-agent-run", [
         @core.set_string("backend.retry-agent-run.state", "loading"),
       ]),
     ]),
@@ -158,7 +158,7 @@ test "wechat backend dispatch handles agent cancel and retry endpoint kinds" {
 
 ///|
 test "wechat event handler can navigate from route data" {
-  let project = generate_project(
+  let project = @wechat.generate_project(
     name="Route Navigation",
     route="pages/nav/index",
     root=@core.page([
@@ -184,7 +184,7 @@ test "wechat event handler can navigate from route data" {
 
 ///|
 test "wechat omits render-plan keys from production wxml" {
-  let project = generate_project(
+  let project = @wechat.generate_project(
     name="Key Compact",
     route="pages/key/index",
     root=@core.page([
@@ -209,11 +209,11 @@ test "wechat project backend module emits only route reachable endpoints" {
       "hidden-submit", "/hidden", "hiddenDraft", "hiddenResult",
     ),
   ])
-  let project = generate_project_with_runtime_and_backend(
+  let project = @wechat.generate_project_with_runtime_and_backend(
     name="Route Filter",
     route="pages/filter/index",
     root=@core.page([@core.button("Visible", "visible-submit")]),
-    runtime=runtime(),
+    runtime=@wechat.runtime(),
     backend_contract=contract,
   )
   let backend_js = file_content(project.files, "bunnia.backend.js")
@@ -225,7 +225,7 @@ test "wechat project backend module emits only route reachable endpoints" {
 
 ///|
 test "wechat runtime preserves patch operation kinds" {
-  let js = generate_set_data_call([
+  let js = @wechat.generate_set_data_call([
     @core.set_string("review.state", "approved"),
     @core.append_json("threads.thread-a.messages", "{\"id\":\"msg-1\"}"),
     @core.remove_path("draft.message"),
@@ -242,12 +242,12 @@ test "wechat runtime preserves patch operation kinds" {
 
 ///|
 test "wechat projects share generated patch runtime" {
-  let project = generate_project_with_runtime(
+  let project = @wechat.generate_project_with_runtime(
     name="Runtime Split",
     route="pages/runtime/index",
     root=@core.page([@core.button("Open", "open")]),
-    runtime=runtime(event_patches=[
-      event_patch("open", [@core.set_string("state.open", "yes")]),
+    runtime=@wechat.runtime(event_patches=[
+      @wechat.event_patch("open", [@core.set_string("state.open", "yes")]),
     ]),
   )
   assert_true(has_file(project.files, "bunnia.runtime.js"))
@@ -277,11 +277,11 @@ test "wechat projects share generated patch runtime" {
 
 ///|
 test "wechat projects share default styles at app level" {
-  let project = generate_project_with_runtime(
+  let project = @wechat.generate_project_with_runtime(
     name="Style Split",
     route="pages/style/index",
     root=@core.page([@core.view([@core.text("Styled")])]),
-    runtime=default_runtime(),
+    runtime=@wechat.default_runtime(),
   )
   assert_true(has_file(project.files, "app.wxss"))
   assert_true(!has_file(project.files, "pages/style/index.wxss"))
@@ -299,31 +299,31 @@ test "wechat projects share default styles at app level" {
 test "wechat projects hoist repeated custom styles to app wxss" {
   let shared = ".shared-card { color: #123456; }"
   let unique = ".unique-card { color: #654321; }"
-  let first = project_page_with_wxss(
-    project_page(
+  let first = @wechat.project_page_with_wxss(
+    @wechat.project_page(
       name="First",
       route="pages/first/index",
       root=@core.page([@core.view([@core.text("First")])]),
     ),
     shared,
   )
-  let second = project_page_with_wxss(
-    project_page(
+  let second = @wechat.project_page_with_wxss(
+    @wechat.project_page(
       name="Second",
       route="pages/second/index",
       root=@core.page([@core.view([@core.text("Second")])]),
     ),
     shared,
   )
-  let third = project_page_with_wxss(
-    project_page(
+  let third = @wechat.project_page_with_wxss(
+    @wechat.project_page(
       name="Third",
       route="pages/third/index",
       root=@core.page([@core.view([@core.text("Third")])]),
     ),
     unique,
   )
-  let project = generate_project_from_pages(name="Shared Styles", pages=[
+  let project = @wechat.generate_project_from_pages(name="Shared Styles", pages=[
     first, second, third,
   ])
   let app_wxss = file_content(project.files, "app.wxss")
@@ -342,23 +342,23 @@ test "wechat projects hoist repeated custom styles to app wxss" {
 ///|
 test "wechat projects hoist a shared rule prefix and keep route deltas local" {
   let shared = ".paper{background:#fbf7ee}.button{color:#b45309}"
-  let first = project_page_with_wxss(
-    project_page(
+  let first = @wechat.project_page_with_wxss(
+    @wechat.project_page(
       name="First",
       route="pages/first/index",
       root=@core.page([@core.view([@core.text("First")])]),
     ),
     shared + ".first{display:block}",
   )
-  let second = project_page_with_wxss(
-    project_page(
+  let second = @wechat.project_page_with_wxss(
+    @wechat.project_page(
       name="Second",
       route="pages/second/index",
       root=@core.page([@core.view([@core.text("Second")])]),
     ),
     shared + ".second{display:grid}",
   )
-  let project = generate_project_from_pages(name="Shared Prefix", pages=[
+  let project = @wechat.generate_project_from_pages(name="Shared Prefix", pages=[
     first, second,
   ])
   let app_wxss = file_content(project.files, "app.wxss")
@@ -377,32 +377,35 @@ test "wechat projects hoist a shared rule prefix and keep route deltas local" {
 test "wechat projects omit a fully shared sheet even when its prefix is shared" {
   let shared = ".paper{background:#fbf7ee}.button{color:#b45309}"
   let repeated = shared + ".repeated{display:block}"
-  let project = generate_project_from_pages(name="Shared Sheet And Prefix", pages=[
-    project_page_with_wxss(
-      project_page(
-        name="First",
-        route="pages/first/index",
-        root=@core.page([@core.view([@core.text("First")])]),
+  let project = @wechat.generate_project_from_pages(
+    name="Shared Sheet And Prefix",
+    pages=[
+      @wechat.project_page_with_wxss(
+        @wechat.project_page(
+          name="First",
+          route="pages/first/index",
+          root=@core.page([@core.view([@core.text("First")])]),
+        ),
+        repeated,
       ),
-      repeated,
-    ),
-    project_page_with_wxss(
-      project_page(
-        name="Second",
-        route="pages/second/index",
-        root=@core.page([@core.view([@core.text("Second")])]),
+      @wechat.project_page_with_wxss(
+        @wechat.project_page(
+          name="Second",
+          route="pages/second/index",
+          root=@core.page([@core.view([@core.text("Second")])]),
+        ),
+        repeated,
       ),
-      repeated,
-    ),
-    project_page_with_wxss(
-      project_page(
-        name="Third",
-        route="pages/third/index",
-        root=@core.page([@core.view([@core.text("Third")])]),
+      @wechat.project_page_with_wxss(
+        @wechat.project_page(
+          name="Third",
+          route="pages/third/index",
+          root=@core.page([@core.view([@core.text("Third")])]),
+        ),
+        shared + ".third{display:grid}",
       ),
-      shared + ".third{display:grid}",
-    ),
-  ])
+    ],
+  )
   assert_eq(file_content(project.files, "pages/first/index.wxss"), "")
   assert_eq(file_content(project.files, "pages/second/index.wxss"), "")
   assert_eq(
@@ -429,7 +432,7 @@ test "wechat manifests expose route scene asset references" {
     @core.data("asset-kind", "remote-image"),
     @core.data("asset-remote", "true"),
   ])
-  let project = generate_project(
+  let project = @wechat.generate_project(
     name="Scene Asset Manifest",
     route="pages/assets/index",
     root=@core.page([
@@ -476,12 +479,12 @@ test "wechat manifests expose route scene asset references" {
 
 ///|
 test "wechat projects can package backend request adapter" {
-  let project = generate_project_with_runtime_and_backend(
+  let project = @wechat.generate_project_with_runtime_and_backend(
     name="Backend Split",
     route="pages/backend/index",
     root=@core.page([@core.button("Send", "send-message")]),
-    runtime=runtime(event_patches=[
-      event_patch("send-message", [
+    runtime=@wechat.runtime(event_patches=[
+      @wechat.event_patch("send-message", [
         @core.set_string("backend.send-message.state", "loading"),
       ]),
     ]),
@@ -518,25 +521,25 @@ test "wechat projects can package backend request adapter" {
 
 ///|
 test "backend-aware projects keep local-only routes backend-free" {
-  let local_page = project_page(
+  let local_page = @wechat.project_page(
     name="Local",
     route="pages/local/index",
     root=@core.page([@core.button("Local", "local-only")]),
-    runtime=runtime(event_patches=[
-      event_patch("local-only", [@core.set_string("state.local", "yes")]),
+    runtime=@wechat.runtime(event_patches=[
+      @wechat.event_patch("local-only", [@core.set_string("state.local", "yes")]),
     ]),
   )
-  let backend_page = project_page(
+  let backend_page = @wechat.project_page(
     name="Backend",
     route="pages/backend/index",
     root=@core.page([@core.button("Send", "send-message")]),
-    runtime=runtime(event_patches=[
-      event_patch("send-message", [
+    runtime=@wechat.runtime(event_patches=[
+      @wechat.event_patch("send-message", [
         @core.set_string("backend.send-message.state", "loading"),
       ]),
     ]),
   )
-  let project = generate_project_from_pages_with_backend(
+  let project = @wechat.generate_project_from_pages_with_backend(
     name="Mixed Backend",
     pages=[local_page, backend_page],
     backend_contract=test_backend_contract(),
@@ -557,15 +560,15 @@ test "backend-aware projects keep local-only routes backend-free" {
 
 ///|
 test "wechat manifests attribute reachable backend pressure per route" {
-  let local_page = project_page(
+  let local_page = @wechat.project_page(
     name="Local",
     route="pages/local/index",
     root=@core.page([@core.button("Local", "local-only")]),
-    runtime=runtime(event_patches=[
-      event_patch("local-only", [@core.set_string("state.local", "yes")]),
+    runtime=@wechat.runtime(event_patches=[
+      @wechat.event_patch("local-only", [@core.set_string("state.local", "yes")]),
     ]),
   )
-  let backend_page = project_page(
+  let backend_page = @wechat.project_page(
     name="Agent Backend",
     route="pages/agent/index",
     root=@core.page([
@@ -575,20 +578,20 @@ test "wechat manifests attribute reachable backend pressure per route" {
       @core.button("Cancel", "cancel-agent"),
       @core.button("Retry", "retry-agent"),
     ]),
-    runtime=runtime(event_patches=[
-      event_patch("send-agent", [
+    runtime=@wechat.runtime(event_patches=[
+      @wechat.event_patch("send-agent", [
         @core.set_string("backend.send-agent.state", "loading"),
       ]),
-      event_patch("stream-agent", [
+      @wechat.event_patch("stream-agent", [
         @core.set_string("backend.stream-agent.state", "loading"),
       ]),
-      event_patch("review-agent", [
+      @wechat.event_patch("review-agent", [
         @core.set_string("backend.review-agent.state", "loading"),
       ]),
-      event_patch("cancel-agent", [
+      @wechat.event_patch("cancel-agent", [
         @core.set_string("backend.cancel-agent.state", "loading"),
       ]),
-      event_patch("retry-agent", [
+      @wechat.event_patch("retry-agent", [
         @core.set_string("backend.retry-agent.state", "loading"),
       ]),
     ]),
@@ -611,7 +614,7 @@ test "wechat manifests attribute reachable backend pressure per route" {
     ),
     @effects.status_load_endpoint("unused-status", "/status", "status"),
   ])
-  let project = generate_project_from_pages_with_backend(
+  let project = @wechat.generate_project_from_pages_with_backend(
     name="Backend Pressure",
     pages=[local_page, backend_page],
     backend_contract=contract,
@@ -635,15 +638,15 @@ test "wechat manifests attribute reachable backend pressure per route" {
 
 ///|
 test "wechat build reports missing and orphan event patches" {
-  let project = generate_project_with_runtime(
+  let project = @wechat.generate_project_with_runtime(
     name="Runtime Coverage",
     root=@core.page([
       @core.button("Open", "open"),
       @core.button("Missing", "missing"),
     ]),
-    runtime=runtime(event_patches=[
-      event_patch("open", [@core.set_string("state.open", "yes")]),
-      event_patch("orphan", [@core.set_string("state.orphan", "yes")]),
+    runtime=@wechat.runtime(event_patches=[
+      @wechat.event_patch("open", [@core.set_string("state.open", "yes")]),
+      @wechat.event_patch("orphan", [@core.set_string("state.orphan", "yes")]),
     ]),
   )
   assert_eq(project.report.missing_event_patch_count, 1)
@@ -705,7 +708,7 @@ test "wechat build reports missing and orphan event patches" {
 }
 
 ///|
-fn has_file(files : Array[WechatFile], path : String) -> Bool {
+fn has_file(files : Array[@wechat.WechatFile], path : String) -> Bool {
   for item in files {
     if item.path == path {
       return true
@@ -715,7 +718,7 @@ fn has_file(files : Array[WechatFile], path : String) -> Bool {
 }
 
 ///|
-fn file_content(files : Array[WechatFile], path : String) -> String {
+fn file_content(files : Array[@wechat.WechatFile], path : String) -> String {
   for item in files {
     if item.path == path {
       return item.content

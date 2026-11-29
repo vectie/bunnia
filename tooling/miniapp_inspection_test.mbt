@@ -22,7 +22,7 @@ fn miniapp_fixture_project() -> @miniapp.MiniappProject {
 ///|
 test "miniapp inspection summarizes generic project pressure" {
   let project = miniapp_fixture_project()
-  let inspection = inspect_miniapp_project(
+  let inspection = @tooling.inspect_miniapp_project(
     target="alipay",
     example="miniapp_fixture",
     project,
@@ -42,19 +42,19 @@ test "miniapp inspection summarizes generic project pressure" {
 ///|
 test "miniapp inspection gate budgets files bytes and route pressure" {
   let project = miniapp_fixture_project()
-  let inspection = inspect_miniapp_project(
+  let inspection = @tooling.inspect_miniapp_project(
     target="alipay",
     example="miniapp_fixture",
     project,
   )
-  let relaxed = gate_miniapp_inspection(
+  let relaxed = @tooling.gate_miniapp_inspection(
     inspection,
-    miniapp_inspection_budget_for_profile("tight"),
+    @tooling.miniapp_inspection_budget_for_profile("tight"),
     budget_profile="tight",
   )
-  let strict = gate_miniapp_inspection(
+  let strict = @tooling.gate_miniapp_inspection(
     inspection,
-    miniapp_inspection_budget(
+    @tooling.miniapp_inspection_budget(
       max_pages=1,
       max_files=1,
       max_total_bytes=128,

@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum BackendEndpointKind {
   SnapshotLoad
   StatusLoad
@@ -12,18 +13,20 @@ pub(all) enum BackendEndpointKind {
   AgentOperationCancel
   AgentOperationRetry
   GenericEndpoint
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum HttpMethod {
   Get
   Post
   Put
   Patch
   Delete
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum BackendState {
   IdleState
   Loading
@@ -33,9 +36,10 @@ pub(all) enum BackendState {
   Timeout
   Malformed
   CancelledState
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct BackendEndpoint {
   id : String
   kind : BackendEndpointKind
@@ -43,38 +47,41 @@ pub struct BackendEndpoint {
   path : String
   payload_key : String
   response_key : String
-  timeout_ms : Int
+  timeout_ms : Int32
   streaming : Bool
   requires_review : Bool
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct BackendContract {
   id : String
   base_url_key : String
   session_token_key : String
   session_header_key : String
   endpoints : Array[BackendEndpoint]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct BackendBudget {
-  max_endpoints : Int
-  max_streaming : Int
-  max_review_required : Int
-} derive(Debug, Eq)
+  max_endpoints : Int32
+  max_streaming : Int32
+  max_review_required : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct BackendPlan {
   contract : BackendContract
-  endpoint_count : Int
-  streaming_count : Int
-  review_required_count : Int
-  cancel_count : Int
-  retry_count : Int
+  endpoint_count : Int32
+  streaming_count : Int32
+  review_required_count : Int32
+  cancel_count : Int32
+  retry_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn backend_endpoint(
@@ -82,11 +89,11 @@ pub fn backend_endpoint(
   kind~ : BackendEndpointKind,
   http_method~ : HttpMethod,
   path~ : String,
-  payload_key? : String = "",
-  response_key? : String = "",
-  timeout_ms? : Int = 10000,
-  streaming? : Bool = false,
-  requires_review? : Bool = false,
+  payload_key~ : String = "",
+  response_key~ : String = "",
+  timeout_ms~ : Int32 = 10000,
+  streaming~ : Bool = false,
+  requires_review~ : Bool = false,
 ) -> BackendEndpoint {
   {
     id,
@@ -104,26 +111,26 @@ pub fn backend_endpoint(
 ///|
 pub fn backend_contract(
   id~ : String,
-  base_url_key? : String = "backendBaseUrl",
-  session_token_key? : String = "bunniaSessionId",
-  session_header_key? : String = "x-miniapp-session",
+  base_url_key~ : String = "backendBaseUrl",
+  session_token_key~ : String = "bunniaSessionId",
+  session_header_key~ : String = "x-miniapp-session",
   endpoints~ : Array[BackendEndpoint],
 ) -> BackendContract {
-  { id, base_url_key, session_token_key, session_header_key, endpoints }
+  { id, base_url_key, session_token_key, session_header_key, endpoints, }
 }
 
 ///|
 pub fn backend_budget(
-  max_endpoints~ : Int,
-  max_streaming~ : Int,
-  max_review_required~ : Int,
+  max_endpoints~ : Int32,
+  max_streaming~ : Int32,
+  max_review_required~ : Int32,
 ) -> BackendBudget {
-  { max_endpoints, max_streaming, max_review_required }
+  { max_endpoints, max_streaming, max_review_required, }
 }
 
 ///|
 pub fn default_backend_budget() -> BackendBudget {
-  { max_endpoints: 32, max_streaming: 4, max_review_required: 12 }
+  { max_endpoints: 32, max_streaming: 4, max_review_required: 12, }
 }
 
 ///|
@@ -183,7 +190,7 @@ pub fn plan_backend_contract_with_budget(
 }
 
 ///|
-pub fn endpoint_effect(endpoint : BackendEndpoint, id? : String = "") -> Effect {
+pub fn endpoint_effect(endpoint : BackendEndpoint, id~ : String = "") -> Effect {
   let effect_id = if id == "" { endpoint.id } else { id }
   effect(
     id=effect_id,
@@ -398,8 +405,8 @@ pub fn generic_endpoint(
   id : String,
   path : String,
   http_method : HttpMethod,
-  payload_key? : String = "",
-  response_key? : String = "",
+  payload_key~ : String = "",
+  response_key~ : String = "",
 ) -> BackendEndpoint {
   backend_endpoint(
     id~,

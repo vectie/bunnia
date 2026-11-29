@@ -1,12 +1,14 @@
 ///|
+#derive(Debug, Eq)
 pub struct GeneratedSnapshotFile {
   path : String
   kind : String
-  bytes : Int
-  checksum : Int
-} derive(Debug, Eq)
+  bytes : Int32
+  checksum : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct GeneratedSnapshot {
   target : String
   example : String
@@ -14,37 +16,37 @@ pub struct GeneratedSnapshot {
   render_budget_profile : String
   project_name : String
   route : String
-  page_count : Int
-  file_count : Int
-  total_bytes : Int
-  max_first_screen_bytes : Int
-  max_update_payload_bytes : Int
-  max_update_operation_count : Int
-  route_diagnostic_route_count : Int
-  route_diagnostic_count : Int
-  unwindowed_list_child_count : Int
-  unkeyed_list_child_count : Int
-  duplicate_list_key_count : Int
-  communication_unresolved_review_count : Int
-  tool_result_missing_ack_count : Int
-  agent_duplicate_stream_chunk_count : Int
-  snapshot_full_replace_count : Int
-  scene_asset_count : Int
-  scene_remote_asset_count : Int
-  scene_thread_orphan_link_count : Int
-  scene_camera_clamped_count : Int
-  scene_surface_fallback_count : Int
-  scene_quality_issue_count : Int
-  degraded_scene_count : Int
+  page_count : Int32
+  file_count : Int32
+  total_bytes : Int32
+  max_first_screen_bytes : Int32
+  max_update_payload_bytes : Int32
+  max_update_operation_count : Int32
+  route_diagnostic_route_count : Int32
+  route_diagnostic_count : Int32
+  unwindowed_list_child_count : Int32
+  unkeyed_list_child_count : Int32
+  duplicate_list_key_count : Int32
+  communication_unresolved_review_count : Int32
+  tool_result_missing_ack_count : Int32
+  agent_duplicate_stream_chunk_count : Int32
+  snapshot_full_replace_count : Int32
+  scene_asset_count : Int32
+  scene_remote_asset_count : Int32
+  scene_thread_orphan_link_count : Int32
+  scene_camera_clamped_count : Int32
+  scene_surface_fallback_count : Int32
+  scene_quality_issue_count : Int32
+  degraded_scene_count : Int32
   top_route : String
-  route_risk_score : Int
-  profile_gate_diagnostic_count : Int
-  inspection_gate_diagnostic_count : Int
-  diagnostic_count : Int
+  route_risk_score : Int32
+  profile_gate_diagnostic_count : Int32
+  inspection_gate_diagnostic_count : Int32
+  diagnostic_count : Int32
   files : Array[GeneratedSnapshotFile]
   summary : String
   content : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn snapshot_wechat_project(
@@ -71,8 +73,8 @@ pub fn snapshot_wechat_project_with_report(
   project : @wechat.WechatProject,
   report : @wechat.WechatBuildReport,
   profile : BuildProfile,
-  budget_profile? : String = "default",
-  render_budget_profile? : String = "default",
+  budget_profile~ : String = "default",
+  render_budget_profile~ : String = "default",
 ) -> GeneratedSnapshot {
   let files : Array[GeneratedSnapshotFile] = []
   for item in project.files {
@@ -142,8 +144,8 @@ pub fn snapshot_miniapp_project(
   inspection : MiniappInspection,
   inspection_gate : MiniappInspectionGate,
   release : ReleaseReadinessReport,
-  budget_profile? : String = "default",
-  render_budget_profile? : String = "default",
+  budget_profile~ : String = "default",
+  render_budget_profile~ : String = "default",
 ) -> GeneratedSnapshot {
   let files : Array[GeneratedSnapshotFile] = []
   for item in project.files {
@@ -261,8 +263,8 @@ fn miniapp_snapshot_content(
   release : ReleaseReadinessReport,
   files : Array[GeneratedSnapshotFile],
   top_route : String,
-  route_risk_score : Int,
-  diagnostic_count : Int,
+  route_risk_score : Int32,
+  diagnostic_count : Int32,
   summary : String,
 ) -> String {
   let out = StringBuilder()
@@ -613,7 +615,7 @@ fn miniapp_top_route(pages : Array[@miniapp.MiniappManifestPage]) -> String {
 fn miniapp_route_risk_score(
   route : String,
   pages : Array[@miniapp.MiniappManifestPage],
-) -> Int {
+) -> Int32 {
   for page in pages {
     if page.route == route {
       return miniapp_page_risk_score(page)
@@ -623,7 +625,7 @@ fn miniapp_route_risk_score(
 }
 
 ///|
-fn miniapp_page_risk_score(page : @miniapp.MiniappManifestPage) -> Int {
+fn miniapp_page_risk_score(page : @miniapp.MiniappManifestPage) -> Int32 {
   page.file_bytes +
   page.node_count * 32 +
   page.depth * 64 +
@@ -637,7 +639,7 @@ fn miniapp_page_risk_score(page : @miniapp.MiniappManifestPage) -> Int {
 ///|
 fn max_miniapp_route_file_bytes(
   pages : Array[@miniapp.MiniappManifestPage],
-) -> Int {
+) -> Int32 {
   let mut max = 0
   for page in pages {
     if page.file_bytes > max {
@@ -684,7 +686,7 @@ fn file_kind(path : String) -> String {
 }
 
 ///|
-fn checksum_string(value : String) -> Int {
+fn checksum_string(value : String) -> Int32 {
   let mut checksum = 5381
   for i in 0..<value.length() {
     let weighted = value[i].to_int() % 4096 * (i % 251 + 1)

@@ -1,15 +1,16 @@
 ///|
+#derive(Debug, Eq)
 pub struct RenderBudget {
-  max_nodes : Int
-  max_depth : Int
-  max_events : Int
-  max_initial_data_bytes : Int
-  max_unwindowed_list_children : Int
-  max_scene_markers : Int
-  max_scene_regions : Int
-  max_scene_assets : Int
-  max_degraded_scenes : Int
-} derive(Debug, Eq)
+  max_nodes : Int32
+  max_depth : Int32
+  max_events : Int32
+  max_initial_data_bytes : Int32
+  max_unwindowed_list_children : Int32
+  max_scene_markers : Int32
+  max_scene_regions : Int32
+  max_scene_assets : Int32
+  max_degraded_scenes : Int32
+}
 
 ///|
 pub fn default_render_budget() -> RenderBudget {
@@ -28,15 +29,15 @@ pub fn default_render_budget() -> RenderBudget {
 
 ///|
 pub fn render_budget(
-  max_nodes~ : Int,
-  max_depth~ : Int,
-  max_events~ : Int,
-  max_initial_data_bytes~ : Int,
-  max_unwindowed_list_children? : Int = 64,
-  max_scene_markers? : Int = 600,
-  max_scene_regions? : Int = 300,
-  max_scene_assets? : Int = 64,
-  max_degraded_scenes? : Int = 0,
+  max_nodes~ : Int32,
+  max_depth~ : Int32,
+  max_events~ : Int32,
+  max_initial_data_bytes~ : Int32,
+  max_unwindowed_list_children~ : Int32 = 64,
+  max_scene_markers~ : Int32 = 600,
+  max_scene_regions~ : Int32 = 300,
+  max_scene_assets~ : Int32 = 64,
+  max_degraded_scenes~ : Int32 = 0,
 ) -> RenderBudget {
   {
     max_nodes,
@@ -52,32 +53,33 @@ pub fn render_budget(
 }
 
 ///|
+#derive(Debug, Eq)
 pub struct RenderPlan {
   platform : Platform
   adapter : PlatformAdapter
   root_kind : String
-  node_count : Int
-  depth : Int
-  windowed_list_count : Int
-  list_total_count : Int
-  list_visible_count : Int
-  unwindowed_list_child_count : Int
-  unkeyed_list_child_count : Int
-  duplicate_list_key_count : Int
-  canvas_count : Int
-  unsupported_canvas_count : Int
-  scene_count : Int
-  scene_marker_count : Int
-  scene_visible_marker_count : Int
-  scene_region_count : Int
-  scene_visible_region_count : Int
-  scene_asset_count : Int
-  degraded_scene_count : Int
+  node_count : Int32
+  depth : Int32
+  windowed_list_count : Int32
+  list_total_count : Int32
+  list_visible_count : Int32
+  unwindowed_list_child_count : Int32
+  unkeyed_list_child_count : Int32
+  duplicate_list_key_count : Int32
+  canvas_count : Int32
+  unsupported_canvas_count : Int32
+  scene_count : Int32
+  scene_marker_count : Int32
+  scene_visible_marker_count : Int32
+  scene_region_count : Int32
+  scene_visible_region_count : Int32
+  scene_asset_count : Int32
+  degraded_scene_count : Int32
   component_kinds : Array[String]
   event_messages : Array[String]
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for RenderPlan with fn output(self : RenderPlan, logger : &Logger) -> Unit {
@@ -211,7 +213,7 @@ pub fn plan_for_adapter_with_budget(
 }
 
 ///|
-fn component_kind_count(root : Node, kind : String) -> Int {
+fn component_kind_count(root : Node, kind : String) -> Int32 {
   let mut total = if root.kind == kind { 1 } else { 0 }
   for child in root.children {
     total += component_kind_count(child, kind)
@@ -220,7 +222,7 @@ fn component_kind_count(root : Node, kind : String) -> Int {
 }
 
 ///|
-fn duplicate_list_key_count(root : Node) -> Int {
+fn duplicate_list_key_count(root : Node) -> Int32 {
   let mut total = if is_repeated_surface(root) {
     immediate_duplicate_key_count(root)
   } else {
@@ -233,7 +235,7 @@ fn duplicate_list_key_count(root : Node) -> Int {
 }
 
 ///|
-fn immediate_duplicate_key_count(root : Node) -> Int {
+fn immediate_duplicate_key_count(root : Node) -> Int32 {
   let mut total = 0
   for i in 0..<root.children.length() {
     let child = root.children[i]
@@ -253,7 +255,7 @@ fn immediate_duplicate_key_count(root : Node) -> Int {
 }
 
 ///|
-fn unkeyed_list_child_count(root : Node) -> Int {
+fn unkeyed_list_child_count(root : Node) -> Int32 {
   let mut total = if is_repeated_surface(root) {
     immediate_unkeyed_child_count(root)
   } else {
@@ -266,7 +268,7 @@ fn unkeyed_list_child_count(root : Node) -> Int {
 }
 
 ///|
-fn unwindowed_list_child_count(root : Node) -> Int {
+fn unwindowed_list_child_count(root : Node) -> Int32 {
   let mut total = if is_repeated_surface(root) && !is_windowed_surface(root) {
     immediate_repeated_child_count(root)
   } else {
@@ -279,7 +281,7 @@ fn unwindowed_list_child_count(root : Node) -> Int {
 }
 
 ///|
-fn immediate_repeated_child_count(root : Node) -> Int {
+fn immediate_repeated_child_count(root : Node) -> Int32 {
   let mut total = 0
   for child in root.children {
     if child.kind != "text" {
@@ -290,7 +292,7 @@ fn immediate_repeated_child_count(root : Node) -> Int {
 }
 
 ///|
-fn immediate_unkeyed_child_count(root : Node) -> Int {
+fn immediate_unkeyed_child_count(root : Node) -> Int32 {
   let mut total = 0
   for child in root.children {
     if child.key == "" && child.kind != "text" {
@@ -337,7 +339,7 @@ fn attr_value(root : Node, name : String) -> String {
 }
 
 ///|
-fn attr_int(root : Node, name : String) -> Int? {
+fn attr_int(root : Node, name : String) -> Int32? {
   let value = attr_value(root, name)
   if value == "" {
     None
@@ -347,7 +349,7 @@ fn attr_int(root : Node, name : String) -> Int? {
 }
 
 ///|
-fn parse_non_negative_int(value : String) -> Int? {
+fn parse_non_negative_int(value : String) -> Int32? {
   let mut total = 0
   if value.length() == 0 {
     return None
@@ -380,7 +382,7 @@ fn is_scene_root(root : Node) -> Bool {
 }
 
 ///|
-fn scene_count(root : Node) -> Int {
+fn scene_count(root : Node) -> Int32 {
   let mut total = if is_scene_root(root) { 1 } else { 0 }
   for child in root.children {
     total += scene_count(child)
@@ -389,7 +391,7 @@ fn scene_count(root : Node) -> Int {
 }
 
 ///|
-fn scene_marker_count(root : Node) -> Int {
+fn scene_marker_count(root : Node) -> Int32 {
   if is_scene_root(root) {
     match attr_int(root, "data-markers-total") {
       Some(value) => value
@@ -405,7 +407,7 @@ fn scene_marker_count(root : Node) -> Int {
 }
 
 ///|
-fn scene_visible_marker_count(root : Node) -> Int {
+fn scene_visible_marker_count(root : Node) -> Int32 {
   if is_scene_root(root) {
     match attr_int(root, "data-markers-visible") {
       Some(value) => value
@@ -421,7 +423,7 @@ fn scene_visible_marker_count(root : Node) -> Int {
 }
 
 ///|
-fn scene_region_count(root : Node) -> Int {
+fn scene_region_count(root : Node) -> Int32 {
   if is_scene_root(root) {
     match attr_int(root, "data-regions-total") {
       Some(value) => value
@@ -437,7 +439,7 @@ fn scene_region_count(root : Node) -> Int {
 }
 
 ///|
-fn scene_visible_region_count(root : Node) -> Int {
+fn scene_visible_region_count(root : Node) -> Int32 {
   if is_scene_root(root) {
     match attr_int(root, "data-regions-visible") {
       Some(value) => value
@@ -453,7 +455,7 @@ fn scene_visible_region_count(root : Node) -> Int {
 }
 
 ///|
-fn rendered_scene_marker_count(root : Node) -> Int {
+fn rendered_scene_marker_count(root : Node) -> Int32 {
   let mut total = if attr_value(root, "data-marker-id") != "" { 1 } else { 0 }
   for child in root.children {
     total += rendered_scene_marker_count(child)
@@ -462,7 +464,7 @@ fn rendered_scene_marker_count(root : Node) -> Int {
 }
 
 ///|
-fn rendered_scene_region_count(root : Node) -> Int {
+fn rendered_scene_region_count(root : Node) -> Int32 {
   let mut total = if attr_value(root, "data-region-id") != "" { 1 } else { 0 }
   for child in root.children {
     total += rendered_scene_region_count(child)
@@ -471,7 +473,7 @@ fn rendered_scene_region_count(root : Node) -> Int {
 }
 
 ///|
-fn scene_asset_count(root : Node) -> Int {
+fn scene_asset_count(root : Node) -> Int32 {
   let mut total = if is_scene_root(root) {
     match attr_int(root, "data-scene-assets") {
       Some(value) => value
@@ -487,7 +489,7 @@ fn scene_asset_count(root : Node) -> Int {
 }
 
 ///|
-fn degraded_scene_count(root : Node) -> Int {
+fn degraded_scene_count(root : Node) -> Int32 {
   let mut total = if attr_equals(root, "data-scene-degraded", "true") {
     1
   } else {
@@ -500,7 +502,7 @@ fn degraded_scene_count(root : Node) -> Int {
 }
 
 ///|
-fn windowed_list_count(root : Node) -> Int {
+fn windowed_list_count(root : Node) -> Int32 {
   let mut total = if root.list_total_count > 0 || root.list_visible_count > 0 {
     1
   } else {
@@ -513,7 +515,7 @@ fn windowed_list_count(root : Node) -> Int {
 }
 
 ///|
-fn list_total_count(root : Node) -> Int {
+fn list_total_count(root : Node) -> Int32 {
   let mut total = root.list_total_count
   for child in root.children {
     total += list_total_count(child)
@@ -522,7 +524,7 @@ fn list_total_count(root : Node) -> Int {
 }
 
 ///|
-fn list_visible_count(root : Node) -> Int {
+fn list_visible_count(root : Node) -> Int32 {
   let mut total = root.list_visible_count
   for child in root.children {
     total += list_visible_count(child)

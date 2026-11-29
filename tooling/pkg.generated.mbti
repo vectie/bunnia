@@ -12,7 +12,7 @@ import {
 }
 
 // Values
-pub fn build_profile_budget(max_route_diagnostic_routes~ : Int, max_route_diagnostics~ : Int, max_unwindowed_list_children~ : Int, max_unkeyed_list_children~ : Int, max_duplicate_list_keys~ : Int, max_communication_unresolved_reviews~ : Int, max_tool_result_missing_acks~ : Int, max_agent_duplicate_stream_chunks~ : Int, max_snapshot_full_replaces~ : Int, max_scene_thread_orphans~ : Int, max_scene_camera_clamped~ : Int, max_scene_surface_fallbacks~ : Int, max_scene_insecure_remote_assets~ : Int, max_scene_unapproved_remote_assets~ : Int, max_scene_deferred_assets~ : Int, max_scene_quality_issues~ : Int, max_degraded_scenes~ : Int) -> BuildProfileBudget
+pub fn build_profile_budget(max_route_diagnostic_routes~ : Int32, max_route_diagnostics~ : Int32, max_unwindowed_list_children~ : Int32, max_unkeyed_list_children~ : Int32, max_duplicate_list_keys~ : Int32, max_communication_unresolved_reviews~ : Int32, max_tool_result_missing_acks~ : Int32, max_agent_duplicate_stream_chunks~ : Int32, max_snapshot_full_replaces~ : Int32, max_scene_thread_orphans~ : Int32, max_scene_camera_clamped~ : Int32, max_scene_surface_fallbacks~ : Int32, max_scene_insecure_remote_assets~ : Int32, max_scene_unapproved_remote_assets~ : Int32, max_scene_deferred_assets~ : Int32, max_scene_quality_issues~ : Int32, max_degraded_scenes~ : Int32) -> BuildProfileBudget
 
 pub fn build_profile_budget_for_profile(String) -> BuildProfileBudget
 
@@ -32,13 +32,13 @@ pub fn inspect_miniapp_project(target~ : String, example~ : String, @miniapp.Min
 
 pub fn inspect_wechat_project(target~ : String, example~ : String, @wechat.WechatProject, @wechat.WechatBuildReport) -> ProjectInspection
 
-pub fn inspection_budget(max_route_risk_score~ : Int, max_update_payload_bytes~ : Int, max_update_operations~ : Int, max_unwindowed_list_children~ : Int, max_unkeyed_list_children~ : Int, max_duplicate_list_keys~ : Int, max_backend_events~ : Int, max_backend_streams~ : Int, max_backend_reviews~ : Int, max_backend_cancels~ : Int, max_backend_retries~ : Int, max_scene_assets~ : Int, max_scene_remote_assets~ : Int, max_scene_package_bytes~ : Int) -> ProjectInspectionBudget
+pub fn inspection_budget(max_route_risk_score~ : Int32, max_update_payload_bytes~ : Int32, max_update_operations~ : Int32, max_unwindowed_list_children~ : Int32, max_unkeyed_list_children~ : Int32, max_duplicate_list_keys~ : Int32, max_backend_events~ : Int32, max_backend_streams~ : Int32, max_backend_reviews~ : Int32, max_backend_cancels~ : Int32, max_backend_retries~ : Int32, max_scene_assets~ : Int32, max_scene_remote_assets~ : Int32, max_scene_package_bytes~ : Int32) -> ProjectInspectionBudget
 
 pub fn inspection_budget_for_profile(String) -> ProjectInspectionBudget
 
 pub fn is_named_budget_profile(String) -> Bool
 
-pub fn miniapp_inspection_budget(max_pages~ : Int, max_files~ : Int, max_total_bytes~ : Int, max_route_diagnostic_routes~ : Int, max_route_diagnostics~ : Int, max_nodes~ : Int, max_depth~ : Int, max_events~ : Int, max_scene_markers~ : Int, max_scene_regions~ : Int, max_scene_assets~ : Int) -> MiniappInspectionBudget
+pub fn miniapp_inspection_budget(max_pages~ : Int32, max_files~ : Int32, max_total_bytes~ : Int32, max_route_diagnostic_routes~ : Int32, max_route_diagnostics~ : Int32, max_nodes~ : Int32, max_depth~ : Int32, max_events~ : Int32, max_scene_markers~ : Int32, max_scene_regions~ : Int32, max_scene_assets~ : Int32) -> MiniappInspectionBudget
 
 pub fn miniapp_inspection_budget_for_profile(String) -> MiniappInspectionBudget
 
@@ -77,124 +77,128 @@ pub fn wechat_build_budget_for_profile(String) -> @wechat.WechatBuildBudget
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct BuildProfile {
   name : String
   route : String
-  page_count : Int
-  node_count : Int
-  component_count : Int
-  event_count : Int
-  windowed_list_count : Int
-  list_total_count : Int
-  list_visible_count : Int
-  unwindowed_list_child_count : Int
-  unkeyed_list_child_count : Int
-  duplicate_list_key_count : Int
-  file_count : Int
-  total_bytes : Int
-  initial_data_bytes : Int
-  event_patch_bytes : Int
-  event_patch_operation_count : Int
-  max_page_first_screen_bytes : Int
-  max_page_update_payload_bytes : Int
-  max_page_update_operation_count : Int
-  patch_bytes : Int
-  effect_count : Int
-  cloud_function_count : Int
-  stream_effect_count : Int
-  communication_count : Int
-  communication_visible_count : Int
-  communication_unresolved_review_count : Int
-  communication_artifact_ref_count : Int
-  tool_result_count : Int
-  tool_result_visible_count : Int
-  tool_result_pending_ack_count : Int
-  tool_result_missing_ack_count : Int
-  tool_result_artifact_ref_count : Int
-  agent_delta_count : Int
-  agent_duplicate_stream_chunk_count : Int
-  backend_endpoint_count : Int
-  backend_streaming_count : Int
-  backend_review_required_count : Int
-  backend_cancel_count : Int
-  backend_retry_count : Int
-  snapshot_delta_count : Int
-  snapshot_section_update_count : Int
-  snapshot_append_item_count : Int
-  snapshot_full_replace_count : Int
-  scene_marker_count : Int
-  scene_visible_marker_count : Int
-  scene_region_count : Int
-  scene_visible_region_count : Int
-  scene_asset_count : Int
-  scene_package_bytes : Int
-  scene_remote_asset_count : Int
-  generated_scene_asset_count : Int
-  generated_scene_remote_asset_count : Int
-  scene_insecure_remote_asset_count : Int
-  scene_unapproved_remote_asset_count : Int
-  scene_deferred_asset_count : Int
-  scene_thread_link_count : Int
-  scene_thread_visible_link_count : Int
-  scene_thread_unread_total : Int
-  scene_thread_orphan_link_count : Int
-  scene_camera_count : Int
-  scene_camera_clamped_count : Int
-  scene_static_surface_count : Int
-  scene_canvas_surface_count : Int
-  scene_lightweight_surface_count : Int
-  scene_surface_fallback_count : Int
-  scene_quality_issue_count : Int
-  degraded_scene_count : Int
-  route_diagnostic_route_count : Int
-  route_diagnostic_count : Int
+  page_count : Int32
+  node_count : Int32
+  component_count : Int32
+  event_count : Int32
+  windowed_list_count : Int32
+  list_total_count : Int32
+  list_visible_count : Int32
+  unwindowed_list_child_count : Int32
+  unkeyed_list_child_count : Int32
+  duplicate_list_key_count : Int32
+  file_count : Int32
+  total_bytes : Int32
+  initial_data_bytes : Int32
+  event_patch_bytes : Int32
+  event_patch_operation_count : Int32
+  max_page_first_screen_bytes : Int32
+  max_page_update_payload_bytes : Int32
+  max_page_update_operation_count : Int32
+  patch_bytes : Int32
+  effect_count : Int32
+  cloud_function_count : Int32
+  stream_effect_count : Int32
+  communication_count : Int32
+  communication_visible_count : Int32
+  communication_unresolved_review_count : Int32
+  communication_artifact_ref_count : Int32
+  tool_result_count : Int32
+  tool_result_visible_count : Int32
+  tool_result_pending_ack_count : Int32
+  tool_result_missing_ack_count : Int32
+  tool_result_artifact_ref_count : Int32
+  agent_delta_count : Int32
+  agent_duplicate_stream_chunk_count : Int32
+  backend_endpoint_count : Int32
+  backend_streaming_count : Int32
+  backend_review_required_count : Int32
+  backend_cancel_count : Int32
+  backend_retry_count : Int32
+  snapshot_delta_count : Int32
+  snapshot_section_update_count : Int32
+  snapshot_append_item_count : Int32
+  snapshot_full_replace_count : Int32
+  scene_marker_count : Int32
+  scene_visible_marker_count : Int32
+  scene_region_count : Int32
+  scene_visible_region_count : Int32
+  scene_asset_count : Int32
+  scene_package_bytes : Int32
+  scene_remote_asset_count : Int32
+  generated_scene_asset_count : Int32
+  generated_scene_remote_asset_count : Int32
+  scene_insecure_remote_asset_count : Int32
+  scene_unapproved_remote_asset_count : Int32
+  scene_deferred_asset_count : Int32
+  scene_thread_link_count : Int32
+  scene_thread_visible_link_count : Int32
+  scene_thread_unread_total : Int32
+  scene_thread_orphan_link_count : Int32
+  scene_camera_count : Int32
+  scene_camera_clamped_count : Int32
+  scene_static_surface_count : Int32
+  scene_canvas_surface_count : Int32
+  scene_lightweight_surface_count : Int32
+  scene_surface_fallback_count : Int32
+  scene_quality_issue_count : Int32
+  degraded_scene_count : Int32
+  route_diagnostic_route_count : Int32
+  route_diagnostic_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct BuildProfileBudget {
-  max_route_diagnostic_routes : Int
-  max_route_diagnostics : Int
-  max_unwindowed_list_children : Int
-  max_unkeyed_list_children : Int
-  max_duplicate_list_keys : Int
-  max_communication_unresolved_reviews : Int
-  max_tool_result_missing_acks : Int
-  max_agent_duplicate_stream_chunks : Int
-  max_snapshot_full_replaces : Int
-  max_scene_thread_orphans : Int
-  max_scene_camera_clamped : Int
-  max_scene_surface_fallbacks : Int
-  max_scene_insecure_remote_assets : Int
-  max_scene_unapproved_remote_assets : Int
-  max_scene_deferred_assets : Int
-  max_scene_quality_issues : Int
-  max_degraded_scenes : Int
-} derive(Eq, @debug.Debug)
+  max_route_diagnostic_routes : Int32
+  max_route_diagnostics : Int32
+  max_unwindowed_list_children : Int32
+  max_unkeyed_list_children : Int32
+  max_duplicate_list_keys : Int32
+  max_communication_unresolved_reviews : Int32
+  max_tool_result_missing_acks : Int32
+  max_agent_duplicate_stream_chunks : Int32
+  max_snapshot_full_replaces : Int32
+  max_scene_thread_orphans : Int32
+  max_scene_camera_clamped : Int32
+  max_scene_surface_fallbacks : Int32
+  max_scene_insecure_remote_assets : Int32
+  max_scene_unapproved_remote_assets : Int32
+  max_scene_deferred_assets : Int32
+  max_scene_quality_issues : Int32
+  max_degraded_scenes : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct BuildProfileGate {
   budget_profile : String
-  max_route_diagnostic_routes : Int
-  max_route_diagnostics : Int
-  max_unwindowed_list_children : Int
-  max_unkeyed_list_children : Int
-  max_duplicate_list_keys : Int
-  max_communication_unresolved_reviews : Int
-  max_tool_result_missing_acks : Int
-  max_agent_duplicate_stream_chunks : Int
-  max_snapshot_full_replaces : Int
-  max_scene_thread_orphans : Int
-  max_scene_camera_clamped : Int
-  max_scene_surface_fallbacks : Int
-  max_scene_insecure_remote_assets : Int
-  max_scene_unapproved_remote_assets : Int
-  max_scene_deferred_assets : Int
-  max_scene_quality_issues : Int
-  max_degraded_scenes : Int
+  max_route_diagnostic_routes : Int32
+  max_route_diagnostics : Int32
+  max_unwindowed_list_children : Int32
+  max_unkeyed_list_children : Int32
+  max_duplicate_list_keys : Int32
+  max_communication_unresolved_reviews : Int32
+  max_tool_result_missing_acks : Int32
+  max_agent_duplicate_stream_chunks : Int32
+  max_snapshot_full_replaces : Int32
+  max_scene_thread_orphans : Int32
+  max_scene_camera_clamped : Int32
+  max_scene_surface_fallbacks : Int32
+  max_scene_insecure_remote_assets : Int32
+  max_scene_unapproved_remote_assets : Int32
+  max_scene_deferred_assets : Int32
+  max_scene_quality_issues : Int32
+  max_degraded_scenes : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct CiPlan {
   target : String
   target_known : Bool
@@ -202,53 +206,55 @@ pub struct CiPlan {
   target_generator_available : Bool
   budget_profile : String
   render_budget_profile : String
-  inspection_max_route_risk_score : Int
-  inspection_max_update_payload_bytes : Int
-  inspection_max_update_operations : Int
-  inspection_max_unwindowed_list_children : Int
-  inspection_max_unkeyed_list_children : Int
-  inspection_max_duplicate_list_keys : Int
-  inspection_max_backend_events : Int
-  inspection_max_backend_streams : Int
-  inspection_max_backend_reviews : Int
-  inspection_max_backend_cancels : Int
-  inspection_max_backend_retries : Int
-  inspection_max_scene_assets : Int
-  inspection_max_scene_remote_assets : Int
-  inspection_max_scene_package_bytes : Int
+  inspection_max_route_risk_score : Int32
+  inspection_max_update_payload_bytes : Int32
+  inspection_max_update_operations : Int32
+  inspection_max_unwindowed_list_children : Int32
+  inspection_max_unkeyed_list_children : Int32
+  inspection_max_duplicate_list_keys : Int32
+  inspection_max_backend_events : Int32
+  inspection_max_backend_streams : Int32
+  inspection_max_backend_reviews : Int32
+  inspection_max_backend_cancels : Int32
+  inspection_max_backend_retries : Int32
+  inspection_max_scene_assets : Int32
+  inspection_max_scene_remote_assets : Int32
+  inspection_max_scene_package_bytes : Int32
   inspection_gate_summary : String
-  profile_max_route_diagnostic_routes : Int
-  profile_max_route_diagnostics : Int
-  profile_max_unwindowed_list_children : Int
-  profile_max_unkeyed_list_children : Int
-  profile_max_duplicate_list_keys : Int
-  profile_max_communication_unresolved_reviews : Int
-  profile_max_tool_result_missing_acks : Int
-  profile_max_agent_duplicate_stream_chunks : Int
-  profile_max_snapshot_full_replaces : Int
-  profile_max_scene_thread_orphans : Int
-  profile_max_scene_camera_clamped : Int
-  profile_max_scene_surface_fallbacks : Int
-  profile_max_scene_insecure_remote_assets : Int
-  profile_max_scene_unapproved_remote_assets : Int
-  profile_max_scene_deferred_assets : Int
-  profile_max_scene_quality_issues : Int
-  profile_max_degraded_scenes : Int
+  profile_max_route_diagnostic_routes : Int32
+  profile_max_route_diagnostics : Int32
+  profile_max_unwindowed_list_children : Int32
+  profile_max_unkeyed_list_children : Int32
+  profile_max_duplicate_list_keys : Int32
+  profile_max_communication_unresolved_reviews : Int32
+  profile_max_tool_result_missing_acks : Int32
+  profile_max_agent_duplicate_stream_chunks : Int32
+  profile_max_snapshot_full_replaces : Int32
+  profile_max_scene_thread_orphans : Int32
+  profile_max_scene_camera_clamped : Int32
+  profile_max_scene_surface_fallbacks : Int32
+  profile_max_scene_insecure_remote_assets : Int32
+  profile_max_scene_unapproved_remote_assets : Int32
+  profile_max_scene_deferred_assets : Int32
+  profile_max_scene_quality_issues : Int32
+  profile_max_degraded_scenes : Int32
   profile_gate_summary : String
   examples : Array[String]
   snapshot_dir : String
-  step_count : Int
+  step_count : Int32
   steps : Array[CiPlanStep]
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct CiPlanStep {
   name : String
   command : String
   purpose : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct GeneratedSnapshot {
   target : String
   example : String
@@ -256,115 +262,124 @@ pub struct GeneratedSnapshot {
   render_budget_profile : String
   project_name : String
   route : String
-  page_count : Int
-  file_count : Int
-  total_bytes : Int
-  max_first_screen_bytes : Int
-  max_update_payload_bytes : Int
-  max_update_operation_count : Int
-  route_diagnostic_route_count : Int
-  route_diagnostic_count : Int
-  unwindowed_list_child_count : Int
-  unkeyed_list_child_count : Int
-  duplicate_list_key_count : Int
-  communication_unresolved_review_count : Int
-  tool_result_missing_ack_count : Int
-  agent_duplicate_stream_chunk_count : Int
-  snapshot_full_replace_count : Int
-  scene_asset_count : Int
-  scene_remote_asset_count : Int
-  scene_thread_orphan_link_count : Int
-  scene_camera_clamped_count : Int
-  scene_surface_fallback_count : Int
-  scene_quality_issue_count : Int
-  degraded_scene_count : Int
+  page_count : Int32
+  file_count : Int32
+  total_bytes : Int32
+  max_first_screen_bytes : Int32
+  max_update_payload_bytes : Int32
+  max_update_operation_count : Int32
+  route_diagnostic_route_count : Int32
+  route_diagnostic_count : Int32
+  unwindowed_list_child_count : Int32
+  unkeyed_list_child_count : Int32
+  duplicate_list_key_count : Int32
+  communication_unresolved_review_count : Int32
+  tool_result_missing_ack_count : Int32
+  agent_duplicate_stream_chunk_count : Int32
+  snapshot_full_replace_count : Int32
+  scene_asset_count : Int32
+  scene_remote_asset_count : Int32
+  scene_thread_orphan_link_count : Int32
+  scene_camera_clamped_count : Int32
+  scene_surface_fallback_count : Int32
+  scene_quality_issue_count : Int32
+  degraded_scene_count : Int32
   top_route : String
-  route_risk_score : Int
-  profile_gate_diagnostic_count : Int
-  inspection_gate_diagnostic_count : Int
-  diagnostic_count : Int
+  route_risk_score : Int32
+  profile_gate_diagnostic_count : Int32
+  inspection_gate_diagnostic_count : Int32
+  diagnostic_count : Int32
   files : Array[GeneratedSnapshotFile]
   summary : String
   content : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct GeneratedSnapshotFile {
   path : String
   kind : String
-  bytes : Int
-  checksum : Int
-} derive(Eq, @debug.Debug)
+  bytes : Int32
+  checksum : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct MiniappInspection {
   target : String
   example : String
-  page_count : Int
-  file_count : Int
-  total_bytes : Int
-  diagnostic_route_count : Int
-  diagnostic_count : Int
-  max_node_count : Int
-  max_depth : Int
-  max_event_count : Int
-  max_scene_marker_count : Int
-  max_scene_region_count : Int
-  max_scene_asset_count : Int
+  page_count : Int32
+  file_count : Int32
+  total_bytes : Int32
+  diagnostic_route_count : Int32
+  diagnostic_count : Int32
+  max_node_count : Int32
+  max_depth : Int32
+  max_event_count : Int32
+  max_scene_marker_count : Int32
+  max_scene_region_count : Int32
+  max_scene_asset_count : Int32
   status : String
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct MiniappInspectionBudget {
-  max_pages : Int
-  max_files : Int
-  max_total_bytes : Int
-  max_route_diagnostic_routes : Int
-  max_route_diagnostics : Int
-  max_nodes : Int
-  max_depth : Int
-  max_events : Int
-  max_scene_markers : Int
-  max_scene_regions : Int
-  max_scene_assets : Int
-} derive(Eq, @debug.Debug)
+  max_pages : Int32
+  max_files : Int32
+  max_total_bytes : Int32
+  max_route_diagnostic_routes : Int32
+  max_route_diagnostics : Int32
+  max_nodes : Int32
+  max_depth : Int32
+  max_events : Int32
+  max_scene_markers : Int32
+  max_scene_regions : Int32
+  max_scene_assets : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct MiniappInspectionGate {
   budget_profile : String
-  max_pages : Int
-  max_files : Int
-  max_total_bytes : Int
-  max_route_diagnostic_routes : Int
-  max_route_diagnostics : Int
-  max_nodes : Int
-  max_depth : Int
-  max_events : Int
-  max_scene_markers : Int
-  max_scene_regions : Int
-  max_scene_assets : Int
+  max_pages : Int32
+  max_files : Int32
+  max_total_bytes : Int32
+  max_route_diagnostic_routes : Int32
+  max_route_diagnostics : Int32
+  max_nodes : Int32
+  max_depth : Int32
+  max_events : Int32
+  max_scene_markers : Int32
+  max_scene_regions : Int32
+  max_scene_assets : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct PlatformComponentMapping {
   bunnia_kind : String
   platform_component : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct PlatformEventMapping {
   bunnia_event : String
   platform_event : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PlatformGeneratorStatus {
   GeneratorAvailable
   GeneratorDeferred
   TargetUnknown
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct PlatformLifecycleMapping {
   bunnia_lifecycle : String
   platform_lifecycle : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct PlatformLimitsReport {
   target : String
   label : String
@@ -381,13 +396,15 @@ pub struct PlatformLimitsReport {
   supports_stream : Bool
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct PlatformRequestMapping {
   bunnia_request : String
   platform_api : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct PlatformTargetSupport {
   target : String
   label : String
@@ -398,125 +415,131 @@ pub struct PlatformTargetSupport {
   generator_available : Bool
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct ProjectInspection {
   target : String
   example : String
-  route_count : Int
+  route_count : Int32
   routes : Array[RouteInspection]
   top_route : String
-  total_diagnostics : Int
-  max_first_screen_bytes : Int
-  max_update_payload_bytes : Int
-  max_update_operation_count : Int
-  max_unwindowed_list_child_count : Int
-  max_unkeyed_list_child_count : Int
-  max_duplicate_list_key_count : Int
-  max_backend_event_count : Int
-  max_backend_stream_count : Int
-  max_backend_review_count : Int
-  max_backend_cancel_count : Int
-  max_backend_retry_count : Int
-  max_scene_marker_count : Int
-  max_scene_region_count : Int
-  max_scene_asset_count : Int
-  max_scene_remote_asset_count : Int
-  max_scene_package_bytes : Int
-  risk_score : Int
+  total_diagnostics : Int32
+  max_first_screen_bytes : Int32
+  max_update_payload_bytes : Int32
+  max_update_operation_count : Int32
+  max_unwindowed_list_child_count : Int32
+  max_unkeyed_list_child_count : Int32
+  max_duplicate_list_key_count : Int32
+  max_backend_event_count : Int32
+  max_backend_stream_count : Int32
+  max_backend_review_count : Int32
+  max_backend_cancel_count : Int32
+  max_backend_retry_count : Int32
+  max_scene_marker_count : Int32
+  max_scene_region_count : Int32
+  max_scene_asset_count : Int32
+  max_scene_remote_asset_count : Int32
+  max_scene_package_bytes : Int32
+  risk_score : Int32
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct ProjectInspectionBudget {
-  max_route_risk_score : Int
-  max_update_payload_bytes : Int
-  max_update_operations : Int
-  max_unwindowed_list_children : Int
-  max_unkeyed_list_children : Int
-  max_duplicate_list_keys : Int
-  max_backend_events : Int
-  max_backend_streams : Int
-  max_backend_reviews : Int
-  max_backend_cancels : Int
-  max_backend_retries : Int
-  max_scene_assets : Int
-  max_scene_remote_assets : Int
-  max_scene_package_bytes : Int
-} derive(Eq, @debug.Debug)
+  max_route_risk_score : Int32
+  max_update_payload_bytes : Int32
+  max_update_operations : Int32
+  max_unwindowed_list_children : Int32
+  max_unkeyed_list_children : Int32
+  max_duplicate_list_keys : Int32
+  max_backend_events : Int32
+  max_backend_streams : Int32
+  max_backend_reviews : Int32
+  max_backend_cancels : Int32
+  max_backend_retries : Int32
+  max_scene_assets : Int32
+  max_scene_remote_assets : Int32
+  max_scene_package_bytes : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct ProjectInspectionGate {
   budget_profile : String
-  max_route_risk_score : Int
-  max_update_payload_bytes : Int
-  max_update_operations : Int
-  max_unwindowed_list_children : Int
-  max_unkeyed_list_children : Int
-  max_duplicate_list_keys : Int
-  max_backend_events : Int
-  max_backend_streams : Int
-  max_backend_reviews : Int
-  max_backend_cancels : Int
-  max_backend_retries : Int
-  max_scene_assets : Int
-  max_scene_remote_assets : Int
-  max_scene_package_bytes : Int
+  max_route_risk_score : Int32
+  max_update_payload_bytes : Int32
+  max_update_operations : Int32
+  max_unwindowed_list_children : Int32
+  max_unkeyed_list_children : Int32
+  max_duplicate_list_keys : Int32
+  max_backend_events : Int32
+  max_backend_streams : Int32
+  max_backend_reviews : Int32
+  max_backend_cancels : Int32
+  max_backend_retries : Int32
+  max_scene_assets : Int32
+  max_scene_remote_assets : Int32
+  max_scene_package_bytes : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct ReleaseReadinessReport {
   target : String
   example : String
   budget_profile : String
   status : String
-  checklist_count : Int
-  passed_count : Int
-  diagnostic_count : Int
+  checklist_count : Int32
+  passed_count : Int32
+  diagnostic_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct RouteInspection {
   route : String
   status : String
-  diagnostics : Int
-  first_screen_bytes : Int
-  update_payload_bytes : Int
-  update_operation_count : Int
-  node_count : Int
-  event_count : Int
-  unwindowed_list_child_count : Int
-  unkeyed_list_child_count : Int
-  duplicate_list_key_count : Int
-  backend_event_count : Int
-  backend_stream_count : Int
-  backend_review_count : Int
-  backend_cancel_count : Int
-  backend_retry_count : Int
-  scene_marker_count : Int
-  scene_visible_marker_count : Int
-  scene_region_count : Int
-  scene_visible_region_count : Int
-  scene_asset_count : Int
-  scene_remote_asset_count : Int
-  scene_package_bytes : Int
-  risk_score : Int
+  diagnostics : Int32
+  first_screen_bytes : Int32
+  update_payload_bytes : Int32
+  update_operation_count : Int32
+  node_count : Int32
+  event_count : Int32
+  unwindowed_list_child_count : Int32
+  unkeyed_list_child_count : Int32
+  duplicate_list_key_count : Int32
+  backend_event_count : Int32
+  backend_stream_count : Int32
+  backend_review_count : Int32
+  backend_cancel_count : Int32
+  backend_retry_count : Int32
+  scene_marker_count : Int32
+  scene_visible_marker_count : Int32
+  scene_region_count : Int32
+  scene_visible_region_count : Int32
+  scene_asset_count : Int32
+  scene_remote_asset_count : Int32
+  scene_package_bytes : Int32
+  risk_score : Int32
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct ScaffoldFile {
   path : String
   content : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct ScaffoldPlan {
   name : String
   module_name : String
   files : Array[ScaffoldFile]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
 // Type aliases
 
 // Traits
-

@@ -1,8 +1,8 @@
 ///|
-fn camera_fixture_scene() -> Scene {
-  scene("camera-map", scene_size(720, 520), [
-    layer("markers", 1, [
-      marker(
+fn camera_fixture_scene() -> @scene.Scene {
+  @scene.scene("camera-map", @scene.scene_size(720, 520), [
+    @scene.layer("markers", 1, [
+      @scene.marker(
         id="near",
         label="Near",
         x=80,
@@ -10,7 +10,7 @@ fn camera_fixture_scene() -> Scene {
         status="ready",
         tap_message="select-near",
       ),
-      marker(
+      @scene.marker(
         id="far",
         label="Far",
         x=620,
@@ -34,9 +34,9 @@ fn camera_attr_value(attrs : Array[@core.Attr], name : String) -> String {
 
 ///|
 test "scene camera plan clamps pan and derives zoomed viewport" {
-  let plan = plan_scene_camera_with_budget(
+  let plan = @scene.plan_scene_camera_with_budget(
     camera_fixture_scene(),
-    scene_camera(
+    @scene.scene_camera(
       scene_id="camera-map",
       x=700,
       y=480,
@@ -44,7 +44,7 @@ test "scene camera plan clamps pan and derives zoomed viewport" {
       height=260,
       zoom_percent=200,
     ),
-    default_scene_camera_budget(),
+    @scene.default_scene_camera_budget(),
   )
   assert_eq(plan.viewport.width, 180)
   assert_eq(plan.viewport.height, 130)
@@ -58,9 +58,9 @@ test "scene camera plan clamps pan and derives zoomed viewport" {
 
 ///|
 test "scene camera plan diagnoses invalid scene and zoom budget" {
-  let plan = plan_scene_camera_with_budget(
+  let plan = @scene.plan_scene_camera_with_budget(
     camera_fixture_scene(),
-    scene_camera(
+    @scene.scene_camera(
       scene_id="wrong-map",
       x=-20,
       y=-10,
@@ -68,7 +68,7 @@ test "scene camera plan diagnoses invalid scene and zoom budget" {
       height=80,
       zoom_percent=600,
     ),
-    scene_camera_budget(
+    @scene.scene_camera_budget(
       min_zoom_percent=50,
       max_zoom_percent=300,
       min_viewport_width=64,
@@ -88,9 +88,9 @@ test "scene camera plan diagnoses invalid scene and zoom budget" {
 
 ///|
 test "scene camera view filters markers and exposes camera data" {
-  let root = static_scene_view_with_camera(
+  let root = @scene.static_scene_view_with_camera(
     camera_fixture_scene(),
-    scene_camera(
+    @scene.scene_camera(
       scene_id="camera-map",
       x=0,
       y=0,
@@ -110,7 +110,7 @@ test "scene camera view filters markers and exposes camera data" {
 
 ///|
 test "scene camera patches stay targeted" {
-  let camera = scene_camera(
+  let camera = @scene.scene_camera(
     scene_id="camera-map",
     x=16,
     y=32,
@@ -118,12 +118,12 @@ test "scene camera patches stay targeted" {
     height=260,
     zoom_percent=125,
   )
-  let full = set_scene_camera("camera-map", camera)
-  let position = set_scene_camera_position("camera-map", 24, 48)
-  let zoom = set_scene_camera_zoom("camera-map", 150)
-  let viewport = set_scene_camera_viewport(
+  let full = @scene.set_scene_camera("camera-map", camera)
+  let position = @scene.set_scene_camera_position("camera-map", 24, 48)
+  let zoom = @scene.set_scene_camera_zoom("camera-map", 150)
+  let viewport = @scene.set_scene_camera_viewport(
     "camera-map",
-    scene_viewport(x=24, y=48, width=320, height=240),
+    @scene.scene_viewport(x=24, y=48, width=320, height=240),
   )
   assert_eq(full.path, "scenes.camera-map.camera")
   assert_true(full.value_json.contains("\"zoomPercent\":125"))

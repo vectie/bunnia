@@ -9,8 +9,8 @@ test "generated snapshots record deterministic file pressure" {
     ]),
   )
   let patches = @core.plan_patches([@core.set_string("state.open", "yes")])
-  let profile = profile_wechat_project(project, patches)
-  let snapshot = snapshot_wechat_project(
+  let profile = @tooling.profile_wechat_project(project, patches)
+  let snapshot = @tooling.snapshot_wechat_project(
     target="wechat",
     example="snapshot_fixture",
     project,
@@ -154,17 +154,17 @@ test "generic miniapp snapshots record route and file pressure" {
       max_scene_assets=8,
     ),
   )
-  let inspection = inspect_miniapp_project(
+  let inspection = @tooling.inspect_miniapp_project(
     target="tiktok",
     example="generic_snapshot",
     project,
   )
-  let inspection_gate = gate_miniapp_inspection(
+  let inspection_gate = @tooling.gate_miniapp_inspection(
     inspection,
-    miniapp_inspection_budget_for_profile("tight"),
+    @tooling.miniapp_inspection_budget_for_profile("tight"),
     budget_profile="tight",
   )
-  let release = miniapp_release_readiness_report(
+  let release = @tooling.miniapp_release_readiness_report(
     target="tiktok",
     example="generic_snapshot",
     budget_profile="tight",
@@ -172,7 +172,7 @@ test "generic miniapp snapshots record route and file pressure" {
     inspection,
     inspection_gate,
   )
-  let snapshot = snapshot_miniapp_project(
+  let snapshot = @tooling.snapshot_miniapp_project(
     target="tiktok",
     example="generic_snapshot",
     project,
@@ -236,7 +236,7 @@ test "generated snapshots expose agent and map pressure counters" {
       }),
     ]),
   )
-  let profile = profile_wechat_project(
+  let profile = @tooling.profile_wechat_project(
     project,
     @core.plan_patches([]),
     communication_plans=[
@@ -310,7 +310,7 @@ test "generated snapshots expose agent and map pressure counters" {
     ],
     quality_plans=[@scene.plan_scene_visual_quality(scene)],
   )
-  let snapshot = snapshot_wechat_project(
+  let snapshot = @tooling.snapshot_wechat_project(
     target="wechat",
     example="snapshot_pressure",
     project,
@@ -378,11 +378,11 @@ test "generated snapshots expose route scene asset references" {
       ]),
     ]),
   )
-  let snapshot = snapshot_wechat_project(
+  let snapshot = @tooling.snapshot_wechat_project(
     target="wechat",
     example="snapshot_scene_assets",
     project,
-    profile_wechat_project(project, @core.plan_patches([])),
+    @tooling.profile_wechat_project(project, @core.plan_patches([])),
   )
   assert_eq(snapshot.scene_asset_count, 2)
   assert_eq(snapshot.scene_remote_asset_count, 1)
@@ -425,11 +425,11 @@ test "generated snapshots classify backend adapter files" {
       ),
     ]),
   )
-  let snapshot = snapshot_wechat_project(
+  let snapshot = @tooling.snapshot_wechat_project(
     target="wechat",
     example="snapshot_backend_fixture",
     project,
-    profile_wechat_project(project, @core.plan_patches([])),
+    @tooling.profile_wechat_project(project, @core.plan_patches([])),
   )
   assert_true(snapshot.summary.contains("files=11"))
   assert_true(
@@ -444,7 +444,7 @@ test "generated snapshots record profile gate diagnostics" {
     route="pages/profile-gate/index",
     root=@core.page([@core.text("Profile gate")]),
   )
-  let profile = profile_wechat_project(
+  let profile = @tooling.profile_wechat_project(
     project,
     @core.plan_patches([]),
     agent_delta_plans=[
@@ -463,7 +463,7 @@ test "generated snapshots record profile gate diagnostics" {
       ]),
     ],
   )
-  let snapshot = snapshot_wechat_project_with_report(
+  let snapshot = @tooling.snapshot_wechat_project_with_report(
     target="wechat",
     example="snapshot_profile_gate",
     project,
@@ -506,7 +506,7 @@ test "generated snapshots can record active build report diagnostics" {
       @wechat.event_patch("open", [@core.set_string("state.open", "yes")]),
     ]),
   )
-  let profile = profile_wechat_project(
+  let profile = @tooling.profile_wechat_project(
     project,
     @core.plan_patches([@core.set_string("state.open", "yes")]),
   )
@@ -528,7 +528,7 @@ test "generated snapshots can record active build report diagnostics" {
       max_page_update_operations=0,
     ),
   )
-  let snapshot = snapshot_wechat_project_with_report(
+  let snapshot = @tooling.snapshot_wechat_project_with_report(
     target="wechat",
     example="snapshot_budget_fixture",
     project,
@@ -610,11 +610,11 @@ test "generated snapshots include route-scoped manifest diagnostics" {
       max_initial_data_bytes=8,
     ),
   )
-  let snapshot = snapshot_wechat_project(
+  let snapshot = @tooling.snapshot_wechat_project(
     target="wechat",
     example="snapshot_route_diagnostics",
     project,
-    profile_wechat_project(project, @core.plan_patches([])),
+    @tooling.profile_wechat_project(project, @core.plan_patches([])),
   )
   assert_eq(snapshot.route_diagnostic_route_count, 1)
   assert_eq(snapshot.route_diagnostic_count, 2)
@@ -669,17 +669,17 @@ test "generated snapshots change checksums when generated file content changes" 
     root=@core.page([@core.button("Open now", "open")]),
     runtime~,
   )
-  let first_snapshot = snapshot_wechat_project(
+  let first_snapshot = @tooling.snapshot_wechat_project(
     target="wechat",
     example="snapshot_fixture",
     first,
-    profile_wechat_project(first, @core.plan_patches([])),
+    @tooling.profile_wechat_project(first, @core.plan_patches([])),
   )
-  let second_snapshot = snapshot_wechat_project(
+  let second_snapshot = @tooling.snapshot_wechat_project(
     target="wechat",
     example="snapshot_fixture",
     second,
-    profile_wechat_project(second, @core.plan_patches([])),
+    @tooling.profile_wechat_project(second, @core.plan_patches([])),
   )
   assert_true(first_snapshot.content != second_snapshot.content)
   assert_eq(first_snapshot.files.length(), second_snapshot.files.length())

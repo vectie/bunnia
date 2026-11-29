@@ -17,7 +17,7 @@ pub fn agent_stream_endpoint(String, String, String, String) -> BackendEndpoint
 
 pub fn append_snapshot_item_delta(String, String, String, String) -> SnapshotDelta
 
-pub fn backend_budget(max_endpoints~ : Int, max_streaming~ : Int, max_review_required~ : Int) -> BackendBudget
+pub fn backend_budget(max_endpoints~ : Int32, max_streaming~ : Int32, max_review_required~ : Int32) -> BackendBudget
 
 pub fn backend_cancelled(BackendRequest) -> BackendResult
 
@@ -25,7 +25,7 @@ pub fn backend_contract(id~ : String, base_url_key? : String, session_token_key?
 
 pub fn backend_contract_effects(BackendContract) -> Array[Effect]
 
-pub fn backend_endpoint(id~ : String, kind~ : BackendEndpointKind, http_method~ : HttpMethod, path~ : String, payload_key? : String, response_key? : String, timeout_ms? : Int, streaming? : Bool, requires_review? : Bool) -> BackendEndpoint
+pub fn backend_endpoint(id~ : String, kind~ : BackendEndpointKind, http_method~ : HttpMethod, path~ : String, payload_key? : String, response_key? : String, timeout_ms? : Int32, streaming? : Bool, requires_review? : Bool) -> BackendEndpoint
 
 pub fn backend_endpoint_kind_id(BackendEndpointKind) -> String
 
@@ -126,20 +126,23 @@ pub fn tool_ack_endpoint(String, String, String) -> BackendEndpoint
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct BackendBudget {
-  max_endpoints : Int
-  max_streaming : Int
-  max_review_required : Int
-} derive(Eq, @debug.Debug)
+  max_endpoints : Int32
+  max_streaming : Int32
+  max_review_required : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub struct BackendContract {
   id : String
   base_url_key : String
   session_token_key : String
   session_header_key : String
   endpoints : Array[BackendEndpoint]
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct BackendEndpoint {
   id : String
   kind : BackendEndpointKind
@@ -147,11 +150,12 @@ pub struct BackendEndpoint {
   path : String
   payload_key : String
   response_key : String
-  timeout_ms : Int
+  timeout_ms : Int32
   streaming : Bool
   requires_review : Bool
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BackendEndpointKind {
   SnapshotLoad
   StatusLoad
@@ -165,41 +169,46 @@ pub(all) enum BackendEndpointKind {
   AgentOperationCancel
   AgentOperationRetry
   GenericEndpoint
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct BackendPlan {
   contract : BackendContract
-  endpoint_count : Int
-  streaming_count : Int
-  review_required_count : Int
-  cancel_count : Int
-  retry_count : Int
+  endpoint_count : Int32
+  streaming_count : Int32
+  review_required_count : Int32
+  cancel_count : Int32
+  retry_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct BackendRequest {
   id : String
   endpoint_id : String
   payload_json : String
   replay_key : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct BackendResult {
   request : BackendRequest
   kind : BackendResultKind
   response_json : String
   error_message : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BackendResultKind {
   BackendSuccess
   BackendFailure
   BackendTimeout
   BackendMalformed
   BackendCancelled
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BackendState {
   IdleState
   Loading
@@ -209,16 +218,18 @@ pub(all) enum BackendState {
   Timeout
   Malformed
   CancelledState
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct Effect {
   id : String
   kind : EffectKind
   target : String
   payload_key : String
   message : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum EffectKind {
   Request
   Navigate
@@ -229,26 +240,29 @@ pub(all) enum EffectKind {
   Stream
   Cancel
   Retry
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct EffectPlan {
   platform : @core.Platform
   adapter : @core.PlatformAdapter
-  effect_count : Int
-  cloud_function_count : Int
-  stream_effect_count : Int
+  effect_count : Int32
+  cloud_function_count : Int32
+  stream_effect_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum HttpMethod {
   Get
   Post
   Put
   Patch
   Delete
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SnapshotDelta {
   kind : SnapshotDeltaKind
   scope : String
@@ -256,26 +270,27 @@ pub struct SnapshotDelta {
   item_id : String
   value_json : String
   patch : @core.Patch
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SnapshotDeltaKind {
   SnapshotSetSection
   SnapshotAppendItem
   SnapshotRemoveSection
   SnapshotReplaceAll
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub struct SnapshotDeltaPlan {
   deltas : Array[SnapshotDelta]
   patch_plan : @core.PatchPlan
-  section_update_count : Int
-  append_item_count : Int
-  full_snapshot_count : Int
+  section_update_count : Int32
+  append_item_count : Int32
+  full_snapshot_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Eq, @debug.Debug)
+}
 
 // Type aliases
 
 // Traits
-

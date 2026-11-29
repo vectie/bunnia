@@ -1,6 +1,6 @@
 ///|
 test "moontown miniapp generated page renders map and shell" {
-  let page = demo_wechat_page()
+  let page = @moontown_miniapp.demo_wechat_page()
   assert_true(page.wxml.contains("Moontown"))
   assert_true(page.wxml.contains("moontown-map-fullscreen"))
   assert_true(!page.wxml.contains("movable-area"))

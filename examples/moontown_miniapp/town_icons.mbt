@@ -33,7 +33,7 @@ fn marketplace_hidden_input(name : String, value : String) -> @bunnia.Node {
 fn marketplace_submit_button(
   label : String,
   icon : String,
-  emphasis? : String = "secondary",
+  emphasis~ : String = "secondary",
 ) -> @bunnia.Node {
   @bunnia.node(
     kind="button",

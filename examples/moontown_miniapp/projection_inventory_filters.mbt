@@ -38,5 +38,5 @@ pub fn switch_ownership_filter(
   projection : MiniTownProjection,
   filter_id : String,
 ) -> MiniTownProjection {
-  { ..projection, active_ownership_filter_id: filter_id }
+  { ..projection, active_ownership_filter_id: filter_id, }
 }

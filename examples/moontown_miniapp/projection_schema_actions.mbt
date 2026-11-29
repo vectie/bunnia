@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownRunAction {
   id : String
   label : String
@@ -7,9 +8,10 @@ pub struct MiniTownRunAction {
   allowed : Bool
   reason : String
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownLifecycleAction {
   id : String
   label : String
@@ -19,9 +21,10 @@ pub struct MiniTownLifecycleAction {
   allowed : Bool
   reason : String
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownSetupGate {
   id : String
   label : String
@@ -30,9 +33,10 @@ pub struct MiniTownSetupGate {
   action_message : String
   complete : Bool
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MiniTownPublicationStep {
   id : String
   label : String
@@ -41,7 +45,7 @@ pub struct MiniTownPublicationStep {
   complete : Bool
   blocked : Bool
   status : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn mini_town_run_action(
@@ -53,7 +57,7 @@ pub fn mini_town_run_action(
   reason~ : String,
   status~ : String,
 ) -> MiniTownRunAction {
-  { id, label, message, target_ref, allowed, reason, status }
+  { id, label, message, target_ref, allowed, reason, status, }
 }
 
 ///|
@@ -67,7 +71,7 @@ pub fn mini_town_lifecycle_action(
   reason~ : String,
   status~ : String,
 ) -> MiniTownLifecycleAction {
-  { id, label, message, target_ref, book_id, allowed, reason, status }
+  { id, label, message, target_ref, book_id, allowed, reason, status, }
 }
 
 ///|

@@ -1,5 +1,5 @@
 ///|
-fn blocked_publication_count(projection : MiniTownProjection) -> Int {
+fn blocked_publication_count(projection : MiniTownProjection) -> Int32 {
   let mut count = 0
   for building in owned_buildings(projection) {
     if (

@@ -1,21 +1,23 @@
 ///|
+#derive(Debug, Eq)
 pub struct ScaffoldFile {
   path : String
   content : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct ScaffoldPlan {
   name : String
   module_name : String
   files : Array[ScaffoldFile]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn scaffold_project(
   name~ : String,
-  module_name? : String = "",
+  module_name~ : String = "",
 ) -> ScaffoldPlan {
   let module_id = if module_name == "" { "local/\{name}" } else { module_name }
   let readme_content = readme(name)
@@ -48,7 +50,7 @@ pub fn scaffold_project(
 
 ///|
 pub fn scaffold_file(path : String, content : String) -> ScaffoldFile {
-  { path, content }
+  { path, content, }
 }
 
 ///|

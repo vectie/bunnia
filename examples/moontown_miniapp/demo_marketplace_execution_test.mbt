@@ -1,7 +1,7 @@
 ///|
 test "messages exposes the marketplace request decision to MoonClaw receipt loop" {
-  let page = tab_page(demo_projection(), "messages")
-  let project = demo_wechat_project()
+  let page = tab_page(@moontown_miniapp.demo_projection(), "messages")
+  let project = @moontown_miniapp.demo_wechat_project()
   let messages_js = file_content(project.files, "pages/moontown/messages.js")
   let backend_js = file_content(project.files, "bunnia.backend.js")
   assert_true(page.wxml.contains("Marketplace work requests"))
@@ -15,7 +15,7 @@ test "messages exposes the marketplace request decision to MoonClaw receipt loop
   assert_true(page.wxml.contains("data-expected-version=\"{{item.version}}\""))
   assert_true(
     backend_contract_contains(
-      demo_backend_contract(),
+      @moontown_miniapp.demo_backend_contract(),
       "decide-marketplace-action-request",
       "/miniapp/marketplace/action-requests/decision",
     ),
@@ -36,7 +36,7 @@ test "messages exposes the marketplace request decision to MoonClaw receipt loop
 
 ///|
 test "discover exposes an independent publication review queue" {
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   let discover = file_content(project.files, "pages/moontown/discover.wxml")
   let discover_js = file_content(project.files, "pages/moontown/discover.js")
   let backend_js = file_content(project.files, "bunnia.backend.js")
@@ -48,7 +48,7 @@ test "discover exposes an independent publication review queue" {
   assert_true(discover_js.contains("marketplaceReviewQueue.items"))
   assert_true(
     backend_contract_contains(
-      demo_backend_contract(),
+      @moontown_miniapp.demo_backend_contract(),
       "load-marketplace-review-queue",
       "/miniapp/marketplace/review-queue",
     ),

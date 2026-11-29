@@ -1,47 +1,50 @@
 ///|
+#derive(Debug, Eq)
 pub struct CommunicationFilter {
   thread_id : String
   actor_id : String
   kind_id : String
   include_resolved_reviews : Bool
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct CommunicationBudget {
-  max_visible_count : Int
-  max_review_request_count : Int
-  max_unresolved_review_count : Int
-  max_artifact_ref_count : Int
-} derive(Debug, Eq)
+  max_visible_count : Int32
+  max_review_request_count : Int32
+  max_unresolved_review_count : Int32
+  max_artifact_ref_count : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct CommunicationPlan {
-  total_count : Int
-  filtered_count : Int
-  visible_count : Int
-  hidden_count : Int
+  total_count : Int32
+  filtered_count : Int32
+  visible_count : Int32
+  hidden_count : Int32
   visible_items : Array[Communication]
-  review_request_count : Int
-  unresolved_review_count : Int
-  handoff_count : Int
-  broadcast_count : Int
-  tool_result_count : Int
-  recovery_notice_count : Int
-  artifact_ref_count : Int
-  running_count : Int
-  failed_count : Int
+  review_request_count : Int32
+  unresolved_review_count : Int32
+  handoff_count : Int32
+  broadcast_count : Int32
+  tool_result_count : Int32
+  recovery_notice_count : Int32
+  artifact_ref_count : Int32
+  running_count : Int32
+  failed_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn communication_filter(
-  thread_id? : String = "",
-  actor_id? : String = "",
-  kind_id? : String = "",
-  include_resolved_reviews? : Bool = true,
+  thread_id~ : String = "",
+  actor_id~ : String = "",
+  kind_id~ : String = "",
+  include_resolved_reviews~ : Bool = true,
 ) -> CommunicationFilter {
-  { thread_id, actor_id, kind_id, include_resolved_reviews }
+  { thread_id, actor_id, kind_id, include_resolved_reviews, }
 }
 
 ///|
@@ -51,10 +54,10 @@ pub fn all_communication_filter() -> CommunicationFilter {
 
 ///|
 pub fn communication_budget(
-  max_visible_count? : Int = 80,
-  max_review_request_count? : Int = 32,
-  max_unresolved_review_count? : Int = 16,
-  max_artifact_ref_count? : Int = 32,
+  max_visible_count~ : Int32 = 80,
+  max_review_request_count~ : Int32 = 32,
+  max_unresolved_review_count~ : Int32 = 16,
+  max_artifact_ref_count~ : Int32 = 32,
 ) -> CommunicationBudget {
   {
     max_visible_count,
@@ -104,7 +107,7 @@ pub fn plan_communications_with_budget(
 pub fn plan_filtered_communications(
   items : Array[Communication],
   filter : CommunicationFilter,
-  budget? : CommunicationBudget = default_communication_budget(),
+  budget~ : CommunicationBudget = default_communication_budget(),
 ) -> CommunicationPlan {
   let filtered = filter_communications(items, filter)
   let visible_count = clamp_visible_count(
@@ -170,7 +173,7 @@ fn communication_matches_filter(
 }
 
 ///|
-fn clamp_visible_count(total : Int, max_visible_count : Int) -> Int {
+fn clamp_visible_count(total : Int32, max_visible_count : Int32) -> Int32 {
   if max_visible_count < 0 {
     0
   } else if max_visible_count < total {
@@ -182,11 +185,11 @@ fn clamp_visible_count(total : Int, max_visible_count : Int) -> Int {
 
 ///|
 fn communication_diagnostics(
-  filtered_count~ : Int,
-  visible_count~ : Int,
-  review_request_count~ : Int,
-  unresolved_review_count~ : Int,
-  artifact_ref_count~ : Int,
+  filtered_count~ : Int32,
+  visible_count~ : Int32,
+  review_request_count~ : Int32,
+  unresolved_review_count~ : Int32,
+  artifact_ref_count~ : Int32,
   budget~ : CommunicationBudget,
 ) -> Array[String] {
   let diagnostics : Array[String] = []
@@ -214,12 +217,12 @@ fn communication_diagnostics(
 }
 
 ///|
-fn count_review_requests(items : Array[Communication]) -> Int {
+fn count_review_requests(items : Array[Communication]) -> Int32 {
   count_kind(items, ReviewRequest)
 }
 
 ///|
-fn count_unresolved_reviews(items : Array[Communication]) -> Int {
+fn count_unresolved_reviews(items : Array[Communication]) -> Int32 {
   let mut count = 0
   for item in items {
     if unresolved_review_request(item) {
@@ -230,7 +233,7 @@ fn count_unresolved_reviews(items : Array[Communication]) -> Int {
 }
 
 ///|
-fn count_kind(items : Array[Communication], kind : CommunicationKind) -> Int {
+fn count_kind(items : Array[Communication], kind : CommunicationKind) -> Int32 {
   let mut count = 0
   for item in items {
     if item.kind == kind {
@@ -241,7 +244,7 @@ fn count_kind(items : Array[Communication], kind : CommunicationKind) -> Int {
 }
 
 ///|
-fn count_status(items : Array[Communication], status : RunStatus) -> Int {
+fn count_status(items : Array[Communication], status : RunStatus) -> Int32 {
   let mut count = 0
   for item in items {
     if item.status == status {
@@ -252,7 +255,7 @@ fn count_status(items : Array[Communication], status : RunStatus) -> Int {
 }
 
 ///|
-fn count_artifact_refs(items : Array[Communication]) -> Int {
+fn count_artifact_refs(items : Array[Communication]) -> Int32 {
   let mut count = 0
   for item in items {
     if item.artifact_ref != "" {

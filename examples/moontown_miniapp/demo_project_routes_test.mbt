@@ -1,6 +1,6 @@
 ///|
 test "moontown generated project keeps route patch contracts for tabs and actions" {
-  let project = demo_wechat_project()
+  let project = @moontown_miniapp.demo_wechat_project()
   assert_true(
     file_content(project.files, "pages/moontown/home.data.js").contains(
       "\"shell\":{\"activeTab\":\"home\"",

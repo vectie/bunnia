@@ -1,6 +1,6 @@
 ///|
 test "moontown miniapp renders Realm and Home tab surfaces around the same map" {
-  let projection = demo_projection()
+  let projection = @moontown_miniapp.demo_projection()
   let realm = tab_page(projection, "realm")
   assert_true(has_no_forbidden_ordinary_copy(realm.wxml))
   assert_true(realm.wxml.contains("moontown-map-fullscreen"))
@@ -128,7 +128,10 @@ test "moontown miniapp renders Realm and Home tab surfaces around the same map" 
   assert_true(!home.wxml.contains("Reference feature pages"))
   assert_true(!home.wxml.contains("moontown-right-hud"))
 
-  let onboarded_home = tab_page(complete_onboarding(projection), "home")
+  let onboarded_home = tab_page(
+    @moontown_miniapp.complete_onboarding(projection),
+    "home",
+  )
   assert_true(has_no_forbidden_ordinary_copy(onboarded_home.wxml))
   assert_true(!onboarded_home.wxml.contains("First Visit"))
   assert_true(!onboarded_home.wxml.contains("Enter Moontown"))

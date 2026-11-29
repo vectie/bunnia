@@ -11,5 +11,5 @@ fn object_lifecycle_stage(
   label~ : String,
   status~ : String,
 ) -> ObjectLifecycleStage {
-  { id, label, status }
+  { id, label, status, }
 }

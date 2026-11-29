@@ -1,12 +1,14 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum SnapshotDeltaKind {
   SnapshotSetSection
   SnapshotAppendItem
   SnapshotRemoveSection
   SnapshotReplaceAll
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SnapshotDelta {
   kind : SnapshotDeltaKind
   scope : String
@@ -14,18 +16,19 @@ pub struct SnapshotDelta {
   item_id : String
   value_json : String
   patch : @core.Patch
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SnapshotDeltaPlan {
   deltas : Array[SnapshotDelta]
   patch_plan : @core.PatchPlan
-  section_update_count : Int
-  append_item_count : Int
-  full_snapshot_count : Int
+  section_update_count : Int32
+  append_item_count : Int32
+  full_snapshot_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn set_snapshot_section_delta(
@@ -139,12 +142,12 @@ pub fn snapshot_delta_kind_id(kind : SnapshotDeltaKind) -> String {
 fn snapshot_delta(
   kind~ : SnapshotDeltaKind,
   scope~ : String,
-  section? : String = "",
-  item_id? : String = "",
-  value_json? : String = "null",
+  section~ : String = "",
+  item_id~ : String = "",
+  value_json~ : String = "null",
   patch~ : @core.Patch,
 ) -> SnapshotDelta {
-  { kind, scope, section, item_id, value_json, patch }
+  { kind, scope, section, item_id, value_json, patch, }
 }
 
 ///|

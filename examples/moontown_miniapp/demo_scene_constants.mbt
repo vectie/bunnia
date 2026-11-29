@@ -1,25 +1,25 @@
 ///|
-fn moontown_map_width() -> Int {
+fn moontown_map_width() -> Int32 {
   1280
 }
 
 ///|
-fn moontown_map_height() -> Int {
+fn moontown_map_height() -> Int32 {
   720
 }
 
 ///|
-fn moontown_map_display_scale() -> Int {
+fn moontown_map_display_scale() -> Int32 {
   2
 }
 
 ///|
-fn moontown_map_display_width() -> Int {
+fn moontown_map_display_width() -> Int32 {
   moontown_map_width() * moontown_map_display_scale()
 }
 
 ///|
-fn moontown_map_display_height() -> Int {
+fn moontown_map_display_height() -> Int32 {
   moontown_map_height() * moontown_map_display_scale()
 }
 
@@ -34,7 +34,7 @@ fn moontown_map_asset_source() -> String {
 }
 
 ///|
-fn moontown_map_asset_bytes() -> Int {
+fn moontown_map_asset_bytes() -> Int32 {
   219912
 }
 
@@ -49,7 +49,7 @@ fn supervisor_avatar_asset_source() -> String {
 }
 
 ///|
-fn supervisor_avatar_asset_bytes() -> Int {
+fn supervisor_avatar_asset_bytes() -> Int32 {
   26008
 }
 

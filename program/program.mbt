@@ -17,10 +17,10 @@ pub struct Program[Model, Msg] {
 ///|
 pub fn[Model] step(
   model~ : Model,
-  effects? : Array[@effects.Effect] = [],
-  patches? : Array[@core.Patch] = [],
+  effects~ : Array[@effects.Effect] = [],
+  patches~ : Array[@core.Patch] = [],
 ) -> Step[Model] {
-  { model, effects, patches }
+  { model, effects, patches, }
 }
 
 ///|
@@ -29,9 +29,9 @@ pub fn[Model, Msg] program(
   model~ : Model,
   view~ : (Model) -> @core.Node,
   update~ : (Model, Msg) -> Step[Model],
-  init_effects? : Array[@effects.Effect] = [],
+  init_effects~ : Array[@effects.Effect] = [],
 ) -> Program[Model, Msg] {
-  { id, model, effects: init_effects, view, update }
+  { id, model, effects: init_effects, view, update, }
 }
 
 ///|

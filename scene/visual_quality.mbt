@@ -1,49 +1,51 @@
 ///|
+#derive(Debug, Eq)
 pub struct SceneVisualQualityBudget {
-  min_width : Int
-  min_height : Int
-  max_markers_without_status : Int
-  max_markers_without_tap : Int
-  max_markers_without_asset_ref : Int
-  max_unresolved_asset_refs : Int
-  max_regions_without_status : Int
-  max_regions_without_tap : Int
-  min_hit_width : Int
-  min_hit_height : Int
-  max_small_hit_targets : Int
-} derive(Debug, Eq)
+  min_width : Int32
+  min_height : Int32
+  max_markers_without_status : Int32
+  max_markers_without_tap : Int32
+  max_markers_without_asset_ref : Int32
+  max_unresolved_asset_refs : Int32
+  max_regions_without_status : Int32
+  max_regions_without_tap : Int32
+  min_hit_width : Int32
+  min_hit_height : Int32
+  max_small_hit_targets : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneVisualQualityPlan {
   render_plan : SceneRenderPlan
   asset_plan : SceneAssetPlan
-  marker_count : Int
-  region_count : Int
-  markers_without_status_count : Int
-  markers_without_tap_count : Int
-  markers_without_asset_ref_count : Int
-  unresolved_asset_ref_count : Int
-  regions_without_status_count : Int
-  regions_without_tap_count : Int
-  small_hit_target_count : Int
+  marker_count : Int32
+  region_count : Int32
+  markers_without_status_count : Int32
+  markers_without_tap_count : Int32
+  markers_without_asset_ref_count : Int32
+  unresolved_asset_ref_count : Int32
+  regions_without_status_count : Int32
+  regions_without_tap_count : Int32
+  small_hit_target_count : Int32
   degraded : Bool
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn scene_visual_quality_budget(
-  min_width~ : Int,
-  min_height~ : Int,
-  max_markers_without_status~ : Int,
-  max_markers_without_tap~ : Int,
-  max_markers_without_asset_ref~ : Int,
-  max_unresolved_asset_refs~ : Int,
-  max_regions_without_status? : Int = 0,
-  max_regions_without_tap? : Int = 0,
-  min_hit_width? : Int = 44,
-  min_hit_height? : Int = 44,
-  max_small_hit_targets? : Int = 0,
+  min_width~ : Int32,
+  min_height~ : Int32,
+  max_markers_without_status~ : Int32,
+  max_markers_without_tap~ : Int32,
+  max_markers_without_asset_ref~ : Int32,
+  max_unresolved_asset_refs~ : Int32,
+  max_regions_without_status~ : Int32 = 0,
+  max_regions_without_tap~ : Int32 = 0,
+  min_hit_width~ : Int32 = 44,
+  min_hit_height~ : Int32 = 44,
+  max_small_hit_targets~ : Int32 = 0,
 ) -> SceneVisualQualityBudget {
   {
     min_width,
@@ -192,7 +194,7 @@ fn plan_scene_visual_quality_from_plans(
 fn scene_quality_counts(
   input : Scene,
   budget : SceneVisualQualityBudget,
-) -> (Int, Int, Int, Int, Int, Int, Int) {
+) -> (Int32, Int32, Int32, Int32, Int32, Int32, Int32) {
   let mut markers_without_status_count = 0
   let mut markers_without_tap_count = 0
   let mut markers_without_asset_ref_count = 0
@@ -257,11 +259,11 @@ fn push_scene_size_diagnostics(
 
 ///|
 fn push_marker_quality_diagnostics(
-  markers_without_status_count : Int,
-  markers_without_tap_count : Int,
-  markers_without_asset_ref_count : Int,
-  unresolved_asset_ref_count : Int,
-  small_hit_target_count : Int,
+  markers_without_status_count : Int32,
+  markers_without_tap_count : Int32,
+  markers_without_asset_ref_count : Int32,
+  unresolved_asset_ref_count : Int32,
+  small_hit_target_count : Int32,
   budget : SceneVisualQualityBudget,
   diagnostics : Array[String],
 ) -> Unit {
@@ -294,8 +296,8 @@ fn push_marker_quality_diagnostics(
 
 ///|
 fn push_region_quality_diagnostics(
-  regions_without_status_count : Int,
-  regions_without_tap_count : Int,
+  regions_without_status_count : Int32,
+  regions_without_tap_count : Int32,
   budget : SceneVisualQualityBudget,
   diagnostics : Array[String],
 ) -> Unit {

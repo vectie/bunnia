@@ -1,11 +1,13 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum ActorKind {
   Human
   Agent
   System
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum RunStatus {
   Idle
   Running
@@ -13,9 +15,10 @@ pub(all) enum RunStatus {
   Done
   Failed
   Cancelled
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum ReviewState {
   NotRequired
   Pending
@@ -23,16 +26,18 @@ pub(all) enum ReviewState {
   Rejected
   CancelledReview
   FailedReview
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct Actor {
   id : String
   label : String
   kind : ActorKind
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct Message {
   id : String
   actor_id : String
@@ -40,18 +45,20 @@ pub struct Message {
   text : String
   artifact_ref : String
   status : RunStatus
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct ReviewAction {
   id : String
   label : String
   state : ReviewState
   approve_message : String
   reject_message : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct ToolResultCard {
   id : String
   tool_name : String
@@ -61,11 +68,11 @@ pub struct ToolResultCard {
   status : RunStatus
   open_message : String
   acknowledge_message : String
-} derive(Debug, Eq)
+}
 
 ///|
-pub fn actor(id~ : String, label~ : String, kind? : ActorKind = Agent) -> Actor {
-  { id, label, kind }
+pub fn actor(id~ : String, label~ : String, kind~ : ActorKind = Agent) -> Actor {
+  { id, label, kind, }
 }
 
 ///|
@@ -74,10 +81,10 @@ pub fn message(
   actor_id~ : String,
   thread_id~ : String,
   text~ : String,
-  artifact_ref? : String = "",
-  status? : RunStatus = Done,
+  artifact_ref~ : String = "",
+  status~ : RunStatus = Done,
 ) -> Message {
-  { id, actor_id, thread_id, text, artifact_ref, status }
+  { id, actor_id, thread_id, text, artifact_ref, status, }
 }
 
 ///|
@@ -86,9 +93,9 @@ pub fn review_action(
   label~ : String,
   approve_message~ : String,
   reject_message~ : String,
-  state? : ReviewState = Pending,
+  state~ : ReviewState = Pending,
 ) -> ReviewAction {
-  { id, label, state, approve_message, reject_message }
+  { id, label, state, approve_message, reject_message, }
 }
 
 ///|
@@ -97,10 +104,10 @@ pub fn tool_result_card(
   tool_name~ : String,
   title~ : String,
   summary~ : String,
-  artifact_ref? : String = "",
-  status? : RunStatus = Done,
-  open_message? : String = "",
-  acknowledge_message? : String = "",
+  artifact_ref~ : String = "",
+  status~ : RunStatus = Done,
+  open_message~ : String = "",
+  acknowledge_message~ : String = "",
 ) -> ToolResultCard {
   {
     id,
@@ -153,8 +160,8 @@ pub fn message_feed(messages : Array[Message]) -> @core.Node {
 ///|
 pub fn windowed_message_feed(
   messages : Array[Message],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> @core.Node {
   let rows : Array[@core.Node] = []
   for item in messages {
@@ -212,8 +219,8 @@ pub fn tool_result_card_list(cards : Array[ToolResultCard]) -> @core.Node {
 ///|
 pub fn windowed_tool_result_card_list(
   cards : Array[ToolResultCard],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> @core.Node {
   let rows : Array[@core.Node] = []
   for card in cards {

@@ -19,5 +19,5 @@ fn building_context_card(
   action_label~ : String,
   action_message~ : String,
 ) -> BuildingContextCard {
-  { id, title, summary, meta, status, action_label, action_message }
+  { id, title, summary, meta, status, action_label, action_message, }
 }

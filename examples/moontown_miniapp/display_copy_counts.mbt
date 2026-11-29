@@ -8,7 +8,7 @@ fn ready_word(ready : Bool) -> String {
 }
 
 ///|
-fn count_label(count : Int, singular : String, plural : String) -> String {
+fn count_label(count : Int32, singular : String, plural : String) -> String {
   if count == 1 {
     "1 \{singular}"
   } else {
@@ -18,7 +18,7 @@ fn count_label(count : Int, singular : String, plural : String) -> String {
 
 ///|
 fn optional_count_label(
-  count : Int,
+  count : Int32,
   singular : String,
   plural : String,
 ) -> String {
@@ -31,7 +31,7 @@ fn optional_count_label(
 
 ///|
 fn empty_count_label(
-  count : Int,
+  count : Int32,
   empty : String,
   singular : String,
   plural : String,

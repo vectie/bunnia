@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum CommunicationKind {
   MessageEvent
   Handoff
@@ -7,18 +8,20 @@ pub(all) enum CommunicationKind {
   Approval
   ToolResult
   RecoveryNotice
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct Thread {
   id : String
   title : String
   owner_actor_id : String
   subject_ref : String
   status : RunStatus
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct Communication {
   id : String
   thread_id : String
@@ -30,17 +33,17 @@ pub struct Communication {
   timestamp : String
   status : RunStatus
   open_message : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn thread(
   id~ : String,
   title~ : String,
   owner_actor_id~ : String,
-  subject_ref? : String = "",
-  status? : RunStatus = Running,
+  subject_ref~ : String = "",
+  status~ : RunStatus = Running,
 ) -> Thread {
-  { id, title, owner_actor_id, subject_ref, status }
+  { id, title, owner_actor_id, subject_ref, status, }
 }
 
 ///|
@@ -49,12 +52,12 @@ pub fn communication(
   thread_id~ : String,
   kind~ : CommunicationKind,
   from_actor_id~ : String,
-  to_actor_id? : String = "",
+  to_actor_id~ : String = "",
   text~ : String,
-  artifact_ref? : String = "",
-  timestamp? : String = "",
-  status? : RunStatus = Done,
-  open_message? : String = "",
+  artifact_ref~ : String = "",
+  timestamp~ : String = "",
+  status~ : RunStatus = Done,
+  open_message~ : String = "",
 ) -> Communication {
   {
     id,
@@ -76,8 +79,8 @@ pub fn message_event(
   thread_id~ : String,
   from_actor_id~ : String,
   text~ : String,
-  artifact_ref? : String = "",
-  open_message? : String = "",
+  artifact_ref~ : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   communication(
     id~,
@@ -97,7 +100,7 @@ pub fn handoff(
   from_actor_id~ : String,
   to_actor_id~ : String,
   text~ : String,
-  open_message? : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   communication(
     id~,
@@ -116,7 +119,7 @@ pub fn broadcast(
   thread_id~ : String,
   from_actor_id~ : String,
   text~ : String,
-  open_message? : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   communication(
     id~,
@@ -135,8 +138,8 @@ pub fn review_request(
   from_actor_id~ : String,
   to_actor_id~ : String,
   text~ : String,
-  artifact_ref? : String = "",
-  open_message? : String = "",
+  artifact_ref~ : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   communication(
     id~,
@@ -158,8 +161,8 @@ pub fn approval(
   from_actor_id~ : String,
   to_actor_id~ : String,
   text~ : String,
-  artifact_ref? : String = "",
-  open_message? : String = "",
+  artifact_ref~ : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   communication(
     id~,
@@ -181,7 +184,7 @@ pub fn tool_result(
   from_actor_id~ : String,
   text~ : String,
   artifact_ref~ : String,
-  open_message? : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   communication(
     id~,
@@ -200,7 +203,7 @@ pub fn recovery_notice(
   thread_id~ : String,
   from_actor_id~ : String,
   text~ : String,
-  open_message? : String = "",
+  open_message~ : String = "",
 ) -> Communication {
   communication(
     id~,
@@ -285,8 +288,8 @@ pub fn communication_trace(items : Array[Communication]) -> @core.Node {
 ///|
 pub fn windowed_communication_trace(
   items : Array[Communication],
-  total_count~ : Int,
-  offset? : Int = 0,
+  total_count~ : Int32,
+  offset~ : Int32 = 0,
 ) -> @core.Node {
   let rows : Array[@core.Node] = []
   for item in items {

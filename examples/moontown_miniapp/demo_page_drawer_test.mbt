@@ -1,6 +1,6 @@
 ///|
 test "moontown miniapp generated page renders object drawer" {
-  let page = demo_wechat_page()
+  let page = @moontown_miniapp.demo_wechat_page()
   assert_true(page.wxml.contains("moontown-building-drawer"))
   assert_true(page.wxml.contains("moontown-object-header"))
   assert_true(!page.wxml.contains("Selected Place"))

@@ -1,31 +1,33 @@
 ///|
+#derive(Debug, Eq)
 pub struct SceneThreadBudget {
-  max_visible_links : Int
-  max_unread_total : Int
-  max_orphan_links : Int
-  max_links_without_open_message : Int
-} derive(Debug, Eq)
+  max_visible_links : Int32
+  max_unread_total : Int32
+  max_orphan_links : Int32
+  max_links_without_open_message : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SceneThreadPlan {
   scene_id : String
-  total_link_count : Int
-  visible_link_count : Int
-  hidden_link_count : Int
-  unread_total : Int
-  links_with_unread_count : Int
-  orphan_link_count : Int
-  links_without_open_message_count : Int
+  total_link_count : Int32
+  visible_link_count : Int32
+  hidden_link_count : Int32
+  unread_total : Int32
+  links_with_unread_count : Int32
+  orphan_link_count : Int32
+  links_without_open_message_count : Int32
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn scene_thread_budget(
-  max_visible_links? : Int = 80,
-  max_unread_total? : Int = 999,
-  max_orphan_links? : Int = 0,
-  max_links_without_open_message? : Int = 0,
+  max_visible_links~ : Int32 = 80,
+  max_unread_total~ : Int32 = 999,
+  max_orphan_links~ : Int32 = 0,
+  max_links_without_open_message~ : Int32 = 0,
 ) -> SceneThreadBudget {
   {
     max_visible_links,
@@ -96,7 +98,7 @@ fn plan_scene_threads_with_visible_pool_count(
   input : Scene,
   links : Array[SceneThreadLink],
   budget : SceneThreadBudget,
-  visible_pool_count : Int,
+  visible_pool_count : Int32,
 ) -> SceneThreadPlan {
   let visible_link_count = clamp_visible_count(
     visible_pool_count,
@@ -132,11 +134,11 @@ fn plan_scene_threads_with_visible_pool_count(
 
 ///|
 fn scene_thread_diagnostics(
-  link_count~ : Int,
-  visible_link_count~ : Int,
-  unread_total~ : Int,
-  orphan_link_count~ : Int,
-  links_without_open_message_count~ : Int,
+  link_count~ : Int32,
+  visible_link_count~ : Int32,
+  unread_total~ : Int32,
+  orphan_link_count~ : Int32,
+  links_without_open_message_count~ : Int32,
   budget~ : SceneThreadBudget,
 ) -> Array[String] {
   let diagnostics : Array[String] = []
@@ -164,7 +166,7 @@ fn scene_thread_diagnostics(
 }
 
 ///|
-fn clamp_visible_count(total : Int, max_visible_count : Int) -> Int {
+fn clamp_visible_count(total : Int32, max_visible_count : Int32) -> Int32 {
   if max_visible_count < 0 {
     0
   } else if max_visible_count < total {
@@ -175,7 +177,7 @@ fn clamp_visible_count(total : Int, max_visible_count : Int) -> Int {
 }
 
 ///|
-fn scene_thread_unread_total(links : Array[SceneThreadLink]) -> Int {
+fn scene_thread_unread_total(links : Array[SceneThreadLink]) -> Int32 {
   let mut total = 0
   for link in links {
     total += link.unread_count
@@ -184,7 +186,9 @@ fn scene_thread_unread_total(links : Array[SceneThreadLink]) -> Int {
 }
 
 ///|
-fn scene_thread_links_with_unread_count(links : Array[SceneThreadLink]) -> Int {
+fn scene_thread_links_with_unread_count(
+  links : Array[SceneThreadLink],
+) -> Int32 {
   let mut count = 0
   for link in links {
     if link.unread_count > 0 {
@@ -197,7 +201,7 @@ fn scene_thread_links_with_unread_count(links : Array[SceneThreadLink]) -> Int {
 ///|
 fn scene_thread_links_without_open_message_count(
   links : Array[SceneThreadLink],
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for link in links {
     if link.open_message == "" {
@@ -211,7 +215,7 @@ fn scene_thread_links_without_open_message_count(
 fn scene_thread_orphan_link_count(
   input : Scene,
   links : Array[SceneThreadLink],
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for link in links {
     if link.scene_id != input.id ||
@@ -227,7 +231,7 @@ fn scene_thread_links_in_viewport_count(
   input : Scene,
   viewport : SceneViewport,
   links : Array[SceneThreadLink],
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for link in links {
     if scene_thread_plan_anchor_in_viewport(
@@ -244,7 +248,7 @@ fn scene_thread_links_in_viewport_count(
 fn scene_thread_plan_anchor(
   input : Scene,
   link : SceneThreadLink,
-) -> (Int, Int)? {
+) -> (Int32, Int32)? {
   if link.scene_id != input.id {
     None
   } else {
@@ -258,7 +262,7 @@ fn scene_thread_plan_anchor(
 
 ///|
 fn scene_thread_plan_anchor_in_viewport(
-  anchor : (Int, Int)?,
+  anchor : (Int32, Int32)?,
   viewport : SceneViewport,
 ) -> Bool {
   match anchor {
@@ -275,7 +279,7 @@ fn scene_thread_plan_anchor_in_viewport(
 fn scene_thread_plan_marker_anchor(
   input : Scene,
   marker_id : String,
-) -> (Int, Int)? {
+) -> (Int32, Int32)? {
   for scene_layer in input.layers {
     for scene_marker in scene_layer.markers {
       if scene_marker.id == marker_id {
@@ -295,7 +299,7 @@ fn scene_thread_plan_marker_anchor(
 fn scene_thread_plan_region_anchor(
   input : Scene,
   region_id : String,
-) -> (Int, Int)? {
+) -> (Int32, Int32)? {
   for scene_layer in input.layers {
     for scene_region in scene_layer.regions {
       if scene_region.id == region_id {

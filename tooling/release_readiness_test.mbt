@@ -19,26 +19,28 @@ test "release readiness passes clean backend-aware project" {
     ),
     backend_contract=contract,
   )
-  let profile = profile_wechat_project(project, @core.plan_patches([]), backend_plans=[
-    @effects.plan_backend_contract(contract),
-  ])
-  let inspection = inspect_wechat_project(
+  let profile = @tooling.profile_wechat_project(
+    project,
+    @core.plan_patches([]),
+    backend_plans=[@effects.plan_backend_contract(contract)],
+  )
+  let inspection = @tooling.inspect_wechat_project(
     target="wechat",
     example="release_ready",
     project,
     project.report,
   )
-  let profile_gate = gate_build_profile(
+  let profile_gate = @tooling.gate_build_profile(
     profile,
-    build_profile_budget_for_profile("tight"),
+    @tooling.build_profile_budget_for_profile("tight"),
     budget_profile="tight",
   )
-  let inspection_gate = gate_project_inspection(
+  let inspection_gate = @tooling.gate_project_inspection(
     inspection,
-    inspection_budget_for_profile("tight"),
+    @tooling.inspection_budget_for_profile("tight"),
     budget_profile="tight",
   )
-  let release = release_readiness_report(
+  let release = @tooling.release_readiness_report(
     target="wechat",
     example="release_ready",
     budget_profile="tight",
@@ -63,24 +65,24 @@ test "release readiness blocks frontend secret markers" {
     root=@core.page([@core.text("Secret")]),
     runtime=@wechat.runtime(initial_data_json="{\"appSecret\":\"bad\"}"),
   )
-  let profile = profile_wechat_project(project, @core.plan_patches([]))
-  let inspection = inspect_wechat_project(
+  let profile = @tooling.profile_wechat_project(project, @core.plan_patches([]))
+  let inspection = @tooling.inspect_wechat_project(
     target="wechat",
     example="release_secret",
     project,
     project.report,
   )
-  let profile_gate = gate_build_profile(
+  let profile_gate = @tooling.gate_build_profile(
     profile,
-    build_profile_budget_for_profile("tight"),
+    @tooling.build_profile_budget_for_profile("tight"),
     budget_profile="tight",
   )
-  let inspection_gate = gate_project_inspection(
+  let inspection_gate = @tooling.gate_project_inspection(
     inspection,
-    inspection_budget_for_profile("tight"),
+    @tooling.inspection_budget_for_profile("tight"),
     budget_profile="tight",
   )
-  let release = release_readiness_report(
+  let release = @tooling.release_readiness_report(
     target="wechat",
     example="release_secret",
     budget_profile="tight",
@@ -114,17 +116,17 @@ test "generic miniapp release readiness passes clean project" {
       max_scene_assets=4,
     ),
   )
-  let inspection = inspect_miniapp_project(
+  let inspection = @tooling.inspect_miniapp_project(
     target="alipay",
     example="generic_release",
     project,
   )
-  let inspection_gate = gate_miniapp_inspection(
+  let inspection_gate = @tooling.gate_miniapp_inspection(
     inspection,
-    miniapp_inspection_budget_for_profile("tight"),
+    @tooling.miniapp_inspection_budget_for_profile("tight"),
     budget_profile="tight",
   )
-  let release = miniapp_release_readiness_report(
+  let release = @tooling.miniapp_release_readiness_report(
     target="alipay",
     example="generic_release",
     budget_profile="tight",
@@ -156,14 +158,14 @@ test "generic miniapp release readiness blocks target and budget diagnostics" {
       max_scene_assets=4,
     ),
   )
-  let inspection = inspect_miniapp_project(
+  let inspection = @tooling.inspect_miniapp_project(
     target="tiktok",
     example="generic_blocked",
     project,
   )
-  let inspection_gate = gate_miniapp_inspection(
+  let inspection_gate = @tooling.gate_miniapp_inspection(
     inspection,
-    miniapp_inspection_budget(
+    @tooling.miniapp_inspection_budget(
       max_pages=1,
       max_files=1,
       max_total_bytes=128,
@@ -178,7 +180,7 @@ test "generic miniapp release readiness blocks target and budget diagnostics" {
     ),
     budget_profile="tiny-custom",
   )
-  let release = miniapp_release_readiness_report(
+  let release = @tooling.miniapp_release_readiness_report(
     target="tiktok",
     example="generic_blocked",
     budget_profile="tiny-custom",

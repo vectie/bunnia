@@ -1874,7 +1874,7 @@ fn scaffold_file_content(
 }
 
 ///|
-fn counter_view(count : Int) -> @bunnia.Node {
+fn counter_view(count : Int32) -> @bunnia.Node {
   @bunnia.page([
     @bunnia.view([
       @bunnia.text("Count \{count}"),
@@ -1884,7 +1884,7 @@ fn counter_view(count : Int) -> @bunnia.Node {
 }
 
 ///|
-fn counter_update(count : Int, message : String) -> @bunnia.Step[Int] {
+fn counter_update(count : Int32, message : String) -> @bunnia.Step[Int32] {
   if message == "inc" {
     @bunnia.step(
       model=count + 1,

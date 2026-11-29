@@ -1,6 +1,6 @@
 ///|
 test "moontown miniapp renders Discover market board tab surface" {
-  let projection = demo_projection()
+  let projection = @moontown_miniapp.demo_projection()
   let discover = tab_page(projection, "discover")
   assert_true(has_no_forbidden_ordinary_copy(discover.wxml))
   assert_true(discover.wxml.contains("moontown-map-fullscreen"))

@@ -19,5 +19,5 @@ fn message_attention_row(
   action_message~ : String,
   building_id~ : String,
 ) -> MessageAttentionRow {
-  { id, title, summary, status, action_label, action_message, building_id }
+  { id, title, summary, status, action_label, action_message, building_id, }
 }

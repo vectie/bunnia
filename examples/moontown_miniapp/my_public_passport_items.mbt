@@ -38,7 +38,7 @@ fn public_passport_profile_item(
 }
 
 ///|
-fn public_passport_published_item(published : Int) -> MiniTownOwnershipItem {
+fn public_passport_published_item(published : Int32) -> MiniTownOwnershipItem {
   mini_town_ownership_item(
     id="passport-published",
     kind="building",

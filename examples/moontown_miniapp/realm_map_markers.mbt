@@ -43,7 +43,7 @@ fn map_marker(
 }
 
 ///|
-fn map_display_position(position : Int) -> Int {
+fn map_display_position(position : Int32) -> Int32 {
   position * moontown_map_display_scale()
 }
 

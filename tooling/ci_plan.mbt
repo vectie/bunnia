@@ -1,11 +1,13 @@
 ///|
+#derive(Debug, Eq)
 pub struct CiPlanStep {
   name : String
   command : String
   purpose : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct CiPlan {
   target : String
   target_known : Bool
@@ -13,46 +15,46 @@ pub struct CiPlan {
   target_generator_available : Bool
   budget_profile : String
   render_budget_profile : String
-  inspection_max_route_risk_score : Int
-  inspection_max_update_payload_bytes : Int
-  inspection_max_update_operations : Int
-  inspection_max_unwindowed_list_children : Int
-  inspection_max_unkeyed_list_children : Int
-  inspection_max_duplicate_list_keys : Int
-  inspection_max_backend_events : Int
-  inspection_max_backend_streams : Int
-  inspection_max_backend_reviews : Int
-  inspection_max_backend_cancels : Int
-  inspection_max_backend_retries : Int
-  inspection_max_scene_assets : Int
-  inspection_max_scene_remote_assets : Int
-  inspection_max_scene_package_bytes : Int
+  inspection_max_route_risk_score : Int32
+  inspection_max_update_payload_bytes : Int32
+  inspection_max_update_operations : Int32
+  inspection_max_unwindowed_list_children : Int32
+  inspection_max_unkeyed_list_children : Int32
+  inspection_max_duplicate_list_keys : Int32
+  inspection_max_backend_events : Int32
+  inspection_max_backend_streams : Int32
+  inspection_max_backend_reviews : Int32
+  inspection_max_backend_cancels : Int32
+  inspection_max_backend_retries : Int32
+  inspection_max_scene_assets : Int32
+  inspection_max_scene_remote_assets : Int32
+  inspection_max_scene_package_bytes : Int32
   inspection_gate_summary : String
-  profile_max_route_diagnostic_routes : Int
-  profile_max_route_diagnostics : Int
-  profile_max_unwindowed_list_children : Int
-  profile_max_unkeyed_list_children : Int
-  profile_max_duplicate_list_keys : Int
-  profile_max_communication_unresolved_reviews : Int
-  profile_max_tool_result_missing_acks : Int
-  profile_max_agent_duplicate_stream_chunks : Int
-  profile_max_snapshot_full_replaces : Int
-  profile_max_scene_thread_orphans : Int
-  profile_max_scene_camera_clamped : Int
-  profile_max_scene_surface_fallbacks : Int
-  profile_max_scene_insecure_remote_assets : Int
-  profile_max_scene_unapproved_remote_assets : Int
-  profile_max_scene_deferred_assets : Int
-  profile_max_scene_quality_issues : Int
-  profile_max_degraded_scenes : Int
+  profile_max_route_diagnostic_routes : Int32
+  profile_max_route_diagnostics : Int32
+  profile_max_unwindowed_list_children : Int32
+  profile_max_unkeyed_list_children : Int32
+  profile_max_duplicate_list_keys : Int32
+  profile_max_communication_unresolved_reviews : Int32
+  profile_max_tool_result_missing_acks : Int32
+  profile_max_agent_duplicate_stream_chunks : Int32
+  profile_max_snapshot_full_replaces : Int32
+  profile_max_scene_thread_orphans : Int32
+  profile_max_scene_camera_clamped : Int32
+  profile_max_scene_surface_fallbacks : Int32
+  profile_max_scene_insecure_remote_assets : Int32
+  profile_max_scene_unapproved_remote_assets : Int32
+  profile_max_scene_deferred_assets : Int32
+  profile_max_scene_quality_issues : Int32
+  profile_max_degraded_scenes : Int32
   profile_gate_summary : String
   examples : Array[String]
   snapshot_dir : String
-  step_count : Int
+  step_count : Int32
   steps : Array[CiPlanStep]
   diagnostics : Array[String]
   summary : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn ci_plan_step(
@@ -65,12 +67,12 @@ pub fn ci_plan_step(
 
 ///|
 pub fn ci_plan(
-  target? : String = "wechat",
-  budget_profile? : String = "tight",
-  render_budget_profile? : String = "",
-  examples? : Array[String] = ["agent_map"],
-  snapshot_dir? : String = "_build/bunnia/snapshots",
-  post_build_steps? : Array[CiPlanStep] = [],
+  target~ : String = "wechat",
+  budget_profile~ : String = "tight",
+  render_budget_profile~ : String = "",
+  examples~ : Array[String] = ["agent_map"],
+  snapshot_dir~ : String = "_build/bunnia/snapshots",
+  post_build_steps~ : Array[CiPlanStep] = [],
 ) -> CiPlan {
   let active_render_budget_profile = if render_budget_profile == "" {
     budget_profile
@@ -298,7 +300,7 @@ fn ci_plan_diagnostics(
 
 ///|
 fn ci_step(name : String, command : String, purpose : String) -> CiPlanStep {
-  { name, command, purpose }
+  { name, command, purpose, }
 }
 
 ///|
@@ -322,7 +324,7 @@ fn write_shell_double_quoted(out : StringBuilder, text : String) -> Unit {
     } else if code == 96 {
       out.write_string("\\`")
     } else {
-      out.write_string(text.sub(start=i, end=i + 1).to_owned())
+      out.write_string(text.exact_view(start=i, end=i + 1).to_owned())
     }
   }
   out.write_string("\"")

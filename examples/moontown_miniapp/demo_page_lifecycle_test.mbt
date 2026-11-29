@@ -1,6 +1,6 @@
 ///|
 test "moontown miniapp generated page keeps lifecycle and private ids safe" {
-  let page = demo_wechat_page()
+  let page = @moontown_miniapp.demo_wechat_page()
   assert_true(page.wxml.contains("Lifecycle Stamps"))
   assert_true(page.wxml.contains("data-object-section=\"lifecycle\""))
   assert_true(page.wxml.contains("moontown-lifecycle-stages"))
@@ -59,8 +59,8 @@ test "moontown miniapp generated page keeps lifecycle and private ids safe" {
 
 ///|
 test "moontown Realm shows only available owner actions for a private place" {
-  let projection = create_private_building(
-    demo_projection(),
+  let projection = @moontown_miniapp.create_private_building(
+    @moontown_miniapp.demo_projection(),
     "owner-drawer-test",
     "Private Agent Lab",
   )
