@@ -1,5 +1,7 @@
 # vectie/bunnia
 
+[中文文档](README_CN.md) | [Product Contract](docs/PRODUCT_CONTRACT.md)
+
 Bunnia is a MoonBit mini-app UI framework experiment with Rabbita-style
 authoring and modular platform adapters.
 
