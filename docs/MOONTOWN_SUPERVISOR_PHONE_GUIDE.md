@@ -11,15 +11,15 @@ workers. Bookkeeper owns acceptance decisions.
 Open `Home` after login. The registration kiosk is intentionally a short,
 vertical five-stop flow:
 
-1. **Identity** — enter the supervisor name, choose an avatar, and select an
+1. **Identity**: enter the supervisor name, choose an avatar, and select an
    archetype.
-2. **Purpose** — write the mission, choose a tone, and select no more than
+2. **Purpose**: write the mission, choose a tone, and select no more than
    three initial capabilities.
-3. **Place** — load and select a genuinely installed MoonBook. MoonTown derives
+3. **Place**: load and select a genuinely installed MoonBook. MoonTown derives
    the symbolic workspace/building binding; the phone never handles its path.
-4. **Review** — inspect the passport and confirm both control and Bookkeeper
+4. **Review**: inspect the passport and confirm both control and Bookkeeper
    consent statements.
-5. **Activate** — send the versioned activation command.
+5. **Activate**: send the versioned activation command.
 
 `Save Draft` is available before activation. Leaving the page does not imply
 activation or acceptance. On return, the page asks MoonTown for the current
@@ -173,7 +173,7 @@ In WeChat DevTools:
    another one.
 6. Refresh the queue after MoonDesk transports the outbox. The row advances
    from `handoff_queued` to `runtime_acknowledged`, `running`, and finally
-   `succeeded` or `failed`, using MoonClaw receipts and observations rather than
+   `succeeded` or `failed`, using MoonClaw receipts and observations instead of
    animation or optimistic UI.
 7. Open Notifications as the requester. Approval, queueing, runtime progress,
    completion, and failure remain visible only to the request participants.

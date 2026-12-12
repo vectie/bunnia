@@ -39,7 +39,7 @@ If a request fails, confirm the local backend is available, tap **Enter Town**
 if the passport says **First visit**, and retry from the same control. Successful
 refreshes use human-readable messages such as **Chats are up to date** and
 **Your inventory is up to date**. When no item needs attention, My shows
-**All Clear** rather than retaining a stale task count.
+**All Clear** instead of retaining a stale task count.
 
 Reviewer diagnostics live only behind **My → Open Reviewer Tools**. Ordinary
 town pages do not expose endpoint names, payload keys, or developer-only copy.

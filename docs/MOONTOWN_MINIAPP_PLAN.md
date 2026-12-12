@@ -212,7 +212,7 @@ Near-term build order:
    place public objects.
 4. Finish M5's actionable run/review loop because agentic communication is a
    core product behavior, but keep it in tile-styled Messages and run plaques
-   rather than turning Realm into a chat page.
+   instead of turning Realm into a chat page.
 5. Continue M6 and M7 together so owned inventory, building lifecycle, books,
    memory, review, publish, archive, and permission state stay consistent.
 6. Keep M8 green in WeChat DevTools as each product flow becomes coherent.
@@ -275,7 +275,7 @@ Purpose: make the app usable by real people instead of only demo users.
 
 Tasks:
 
-- Keep onboarding short and visual, using town/map scenes rather than generic
+- Keep onboarding short and visual, using town/map scenes instead of generic
   welcome pages.
 - Add register/login flow through dev login now and WeChat login later.
 - Store profile, role, consent, active workspace, and session state.
@@ -1387,7 +1387,7 @@ Current evidence:
   release readiness green while letting the app grow as a multi-page mini-app.
 - Setup actions, discovery filters, message channels, and ownership filters now
   emit scoped runtime patches and visible state labels on their routes, so those
-  tile controls are testable interaction contracts rather than no-op UI.
+  tile controls are testable interaction contracts instead of no-op UI.
 - The Backend Loop panel now also shows tile-style session, snapshot cache,
   mutation queue, and review-result states. The snapshot row explicitly marks
   stale-safe rendering, so backend failures do not silently disconnect the map

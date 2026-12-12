@@ -7,7 +7,7 @@ Reference: `LEPUSA_APP_RELEASE_HANDOVER.md` product/UI definition of done
 
 ## Verdict
 
-**PASS — local product UI release gate.**
+**PASS: local product UI release gate.**
 
 The updated Kimi reference was treated as a visual and interaction source, not
 merged as a second implementation. Moontown keeps its MoonBit/Bunnia
@@ -54,7 +54,7 @@ five-tab town with exactly one active navigation item.
 1. Open **Discover**.
 2. Use **Placeable**.
 3. Open Published Agent Lab.
-4. Confirm Realm opens the same building rather than the default selection.
+4. Confirm Realm opens the same building instead of the default selection.
 5. Tap **Ask**.
 6. Tap **Place**.
 

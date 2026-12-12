@@ -192,7 +192,7 @@ Acceptance checks:
 
 - No visible technical string remains unclassified.
 - Every diagnostics string has an owning gated surface.
-- The next coding pass can start with large, known edits rather than small
+- The next coding pass can start with large, known edits instead of small
   label guessing.
 
 Validation:
@@ -323,7 +323,7 @@ Current implementation note:
 
 Type: feature polish.
 
-Purpose: make Discover a public market board rather than a query debugger.
+Purpose: make Discover a public market board instead of a query debugger.
 
 Big change first:
 
@@ -510,7 +510,7 @@ Acceptance checks:
   shelf-row derivation, and shelf rendering files so ownership counts and
   actions can evolve without reopening a shelf monolith. Shelf-row decisions are
   split again by map/place shelves, publication-state shelves, and book/agent
-  work shelves so My Inventory can grow by user job rather than by one broad
+  work shelves so My Inventory can grow by user job instead of by one broad
   row factory. Workbench alerts are further split by alert model, alert
   derivation, recovery filters, and row
   rendering so My recovery tasks can evolve without reopening the workbench
@@ -874,7 +874,7 @@ Mitigation:
 
 - Reuse existing route/action structures.
 - Prefer replacing text over adding new panels.
-- Move diagnostics rather than duplicating diagnostics.
+- Move diagnostics instead of duplicating them.
 - Keep generated constants shared where possible.
 
 ## Per-Phase Done Checklist

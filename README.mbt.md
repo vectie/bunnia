@@ -18,7 +18,7 @@ core APIs.
 
 Bunnia should also support stylised map-style surfaces for large stateful apps:
 scene layers, positioned actors, status overlays, and asset-budgeted rendering
-should be framework patterns rather than one-off product code.
+should be framework patterns instead of one-off product code.
 
 Bunnia should keep a few MoonSuite lessons in mind without becoming a heavy
 suite platform: stable ids, small deltas, visible loading/error status,
@@ -448,7 +448,7 @@ Follow the platform packaging model supplied for MoonSuite deployments:
 
 Remote assets still require an explicit approved-domain policy, rights
 metadata, and a usable failure state. Subpackaging is an architectural release
-step rather than a way to hide oversized startup code.
+step, not a way to hide oversized startup code.
 
 Markers carry stable `data-hit-width` and `data-hit-height` attributes, and
 visual quality plans flag tappable markers with hit targets below the configured

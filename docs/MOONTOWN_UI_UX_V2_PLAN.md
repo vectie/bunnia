@@ -115,7 +115,7 @@ technical state only when it changes the next user action
 - align Reviewer with the ordinary town palette and type scale, removing the
   legacy beige and brown visual branch
 - keep depth concentrated in navigation, selected map objects, and drawers
-  rather than turning every page section into a floating card
+  instead of turning every page section into a floating card
 
 ## V2.7 Current Slice
 

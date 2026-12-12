@@ -223,7 +223,7 @@ ordinary page should require users to memorize Moontown-specific interaction.
 
 ## Implemented V4.5 Evidence
 
-Messages now opens directly on the familiar list rather than a task card. The
+Messages now opens directly on the familiar list instead of a task card. The
 list uses five conventional filters, seven 51px rows, one-line previews, and
 unread presence dots. Rows contain no nested action buttons; opening the row is
 the action. The priority lead and operational queues remain below the list.

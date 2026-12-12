@@ -578,7 +578,7 @@ circles, products, review demands, run events, and public posts while keeping
 private and shared-private work out of public results. Placeable discovery rows
 now carry the target layer, source, and map coordinates, and already pinned
 buildings drop out of the placeable filter so placement remains a real map-layer
-action rather than a generic button. Discover filters now include the market
+action instead of a generic button. Discover filters now include the market
 object kinds used by the district cards: products, demands, events, and posts.
 The backend search contract now mirrors those filters: kind-scoped queries,
 placeable-only search, pinned-building exclusion, filter echo metadata, and
@@ -704,7 +704,7 @@ clear it for everyone else. The
 review queue now covers both book-memory reviews and publication reviews, so
 agent output and building publication share one decision surface. Creating an
 agent now attaches it to a building thread with an audit event, so agents are
-durable town workers rather than standalone form output. Agent handoff is now a
+durable town workers instead of standalone form output. Agent handoff is now a
 first-class communication path: one agent can pass work to another through a
 building thread, producing a run, message, notification, and audit event. Tool
 results are now visible as tile-styled cards in Messages, budgeted in the
@@ -1113,7 +1113,7 @@ Before starting any phase, answer:
 - What real user job does this add around the existing map?
 - Which tile-town form fits best: building, district, drawer, plaque, signpost,
   ledger, shelf, mail board, workbench, or badge?
-- What data must be backend-owned rather than bundled in the mini-app?
+- What data must be backend-owned instead of bundled in the mini-app?
 - What list, scene, backend, agent, repeated-list, and `setData` budgets can
   this phase pressure?
 - What stale/error/retry state does the user see when the backend or agent run

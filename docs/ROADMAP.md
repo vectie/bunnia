@@ -100,7 +100,7 @@ Design implications:
   dashboard card, or tool result can open the same conversation.
 - Agent-to-agent messages should be visible and reviewable when product policy
   allows it, not hidden in logs only.
-- Handoffs and approvals should be typed events, not just text messages.
+- Handoffs and approvals should be typed events, never plain text messages.
 - Communication feeds need filtering and summarization so large apps do not
   drown the user in agent chatter.
 - The same primitives should render as compact badges, feed rows, chat bubbles,
@@ -545,7 +545,7 @@ Acceptance checks:
 - Failure/loading states do not force large page rerenders.
 - Chat streaming and tool-result updates can be represented as small deltas.
 - Handoff and approval actions are represented as typed backend effects.
-- Cancel and retry paths are represented as explicit effects rather than ad hoc
+- Cancel and retry paths are represented as explicit effects instead of ad hoc
   event strings.
 
 Current evidence:
